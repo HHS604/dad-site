@@ -1,0 +1,568 @@
+<style>
+.dad-perks{background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(68,125,255,.22),transparent 70%),linear-gradient(160deg,#0B1D59 0%,#143299 100%);padding:64px 24px 68px;margin-top:44px}
+.dad-m-in{max-width:1240px;margin:0 auto}
+.dad-m-head{text-align:center;margin-bottom:36px}
+.dad-m-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(52,230,122,.14);border:1px solid rgba(52,230,122,.35);color:#6EE7B7;font-family:var(--d-fh);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+.dad-m-head h2{font-family:var(--d-fh);font-size:clamp(28px,3.2vw,38px);font-weight:800;color:#fff;margin:0;letter-spacing:-.02em}
+.dad-m-head h2 span{color:var(--d-gold)}
+.dad-m-head p{color:rgba(255,255,255,.84);font-size:16px;margin:8px auto 0;max-width:640px;line-height:1.5}
+.dad-partners{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.dad-p{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(4,12,42,.24);border:1px solid rgba(255,255,255,.14);transition:transform .22s ease,box-shadow .22s ease}
+.dad-p:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(4,12,42,.34)}
+.dad-p-top{padding:18px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #F1F5F9}
+.dad-p-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.dad-p-cat{font-family:var(--d-fh);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.dad-p-b{padding:16px;flex:1;display:flex;flex-direction:column}
+.dad-p-offer{font-family:var(--d-fh);font-size:20px;font-weight:800;color:var(--d-blue);line-height:1.2;letter-spacing:-.01em}
+.dad-p h3{font-family:var(--d-fh);font-size:15px;font-weight:700;color:var(--d-ink);margin:8px 0 4px}
+.dad-p-desc{font-size:13px;color:var(--d-mut);line-height:1.45;margin:0 0 12px}
+.dad-p-tag{display:inline-flex;align-items:center;gap:6px;margin-top:auto;background:#F0FDF4;color:#065F46;border:1px dashed #6EE7B7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:7px;width:fit-content}
+.dad-p-btn{margin:14px 16px 16px;background:var(--d-navy);color:#fff;border:0;border-radius:10px;padding:10px 12px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s ease}
+.dad-p-btn:hover{background:var(--d-blue2)}
+/* Donations & Shelter Impact */
+.dad-imp{background:#EEF4FF;padding:52px 24px;border-bottom:1px solid #DBEAFE}
+.dad-imp-h{max-width:1240px;margin:0 auto 24px;text-align:center}
+.dad-imp-h h2{font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em}
+.dad-imp-h p{font-size:15px;color:var(--d-mut);margin:0}
+.dad-imp-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.dad-icard{background:#fff;border:1px solid #DBEAFE;border-radius:18px;padding:28px;display:flex;gap:18px;align-items:flex-start;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.dad-icard-ic{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dad-icard-lbl{display:inline-block;font-family:var(--d-fh);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--d-blue2);margin-bottom:4px}
+.dad-icard h3{font-family:var(--d-fh);font-size:20px;font-weight:800;color:var(--d-ink);margin:0 0 8px}
+.dad-icard p{font-size:14.5px;line-height:1.58;color:var(--d-mut);margin:0 0 16px}
+.dad-icard-acts{display:flex;gap:10px;flex-wrap:wrap}
+.dad-ibtn{display:inline-flex;align-items:center;gap:6px;background:var(--d-blue2);color:#fff;border:0;text-decoration:none;font-family:var(--d-fh);font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:9px;cursor:pointer;transition:background .15s ease}
+.dad-ibtn:hover{background:var(--d-navy)}
+.dad-ibtn.sec{background:#F1F5F9;color:var(--d-ink)}
+.dad-ibtn.sec:hover{background:#E2E8F0}
+/* FAQ SEO Section */
+.dad-faq{background:#fff;padding:56px 24px;border-bottom:1px solid var(--d-line)}
+.dad-faq-in{max-width:860px;margin:0 auto}
+.dad-faq-h{text-align:center;margin-bottom:28px}
+.dad-faq-h h2{font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em}
+.dad-faq-h p{color:var(--d-mut);font-size:15px;margin:0}
+.dad-faq details{border:1px solid var(--d-line);border-radius:13px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;transition:border-color .15s ease}
+.dad-faq details[open]{background:#fff;border-color:#93C5FD;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.dad-faq summary{font-family:var(--d-fh);font-size:16px;font-weight:700;color:var(--d-ink);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dad-faq summary::-webkit-details-marker{display:none}
+.dad-faq summary::after{content:'+';font-size:20px;font-weight:700;color:var(--d-blue2);line-height:1}
+.dad-faq details[open] summary::after{content:'\2212'}
+.dad-faq details p{font-size:14.5px;line-height:1.65;color:var(--d-mut);margin:12px 0 0}
+.dad-faq-link{background:none;border:0;padding:0;color:var(--d-blue2);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* Rich Local SEO Footer */
+.dad-foot{background:var(--d-navy);color:#fff;padding:48px 24px 36px}
+.dad-foot-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px}
+.dad-foot img{height:54px;width:auto;margin-bottom:12px;display:block}
+.dad-foot p{color:rgba(255,255,255,.78);font-size:14px;line-height:1.62;margin:0}
+.dad-foot h4{font-family:var(--d-fh);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--d-gold);margin:0 0 12px}
+.dad-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.dad-foot a{color:rgba(255,255,255,.84);text-decoration:none;font-size:14px}
+.dad-foot a:hover{color:var(--d-gold)}
+.dad-foot-cta{margin-top:8px;background:var(--d-gold);color:var(--d-navy);border:0;border-radius:9px;padding:10px 16px;font-family:var(--d-fh);font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.dad-foot-cta:hover{background:var(--d-gold-h)}
+/* Modals (Perk Pass + Spam-Proof Contact) */
+.dad-mod{position:fixed;inset:0;background:rgba(9,21,62,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:99999}
+.dad-mod.open{display:flex}
+.dad-mod-c{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;max-height:92vh;overflow-y:auto}
+.dad-mod-x{position:absolute;top:14px;right:14px;background:#F1F5F9;border:0;width:34px;height:34px;border-radius:999px;font-size:20px;cursor:pointer;color:var(--d-ink)}
+.dad-mod-c h3{font-family:var(--d-fh);font-size:22px;font-weight:800;color:var(--d-ink);margin:0 0 6px}
+.dad-mod-off{display:inline-block;background:#EFF6FF;color:var(--d-blue);font-family:var(--d-fh);font-weight:800;font-size:15px;padding:6px 12px;border-radius:8px;margin-bottom:14px}
+.dad-mod-c p{font-size:14.5px;line-height:1.6;color:var(--d-mut);margin:0 0 16px}
+.dad-pass{display:flex;align-items:center;gap:16px;background:#F8FAFC;border:1px solid var(--d-line);border-radius:14px;padding:14px;margin-bottom:18px}
+.dad-pass img{width:112px;height:112px;border-radius:10px;background:#fff;border:1px solid var(--d-line);padding:4px;flex-shrink:0}
+.dad-pass-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:800;color:var(--d-navy);letter-spacing:.04em;margin:4px 0 8px}
+.dad-mod-acts{display:flex;gap:10px;flex-wrap:wrap}
+/* Contact Form inside Modal (ready to swap to GHL embed URL) */
+.dad-fld{margin-bottom:12px}
+.dad-fld label{display:block;font-family:var(--d-fh);font-size:12.5px;font-weight:700;color:var(--d-ink);margin-bottom:5px}
+.dad-fld input,.dad-fld select,.dad-fld textarea{width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;font-family:var(--d-fb);font-size:14.5px;color:var(--d-ink);background:#fff;outline:0}
+.dad-fld input:focus,.dad-fld select:focus,.dad-fld textarea:focus{border-color:var(--d-blue2);box-shadow:0 0 0 3px rgba(30,68,200,.12)}
+.dad-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;pointer-events:none}
+.dad-c-note{font-size:12.5px;color:var(--d-mut);margin:10px 0 0}
+.dad-c-ok{display:none;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:12px;padding:16px;font-size:14px;line-height:1.5}
+@media(max-width:1100px){.dad-partners{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .dad-perks{padding:44px 16px 48px}
+  .dad-partners,.dad-imp-in,.dad-foot-in{grid-template-columns:1fr}
+  .dad-icard{padding:20px}
+  .dad-faq{padding:40px 16px}
+  .dad-pass{flex-direction:column;text-align:center}
+}
+</style>
+<div class="dad">
+  <section class="dad-perks" id="dad-community-perks" aria-labelledby="dad-perks-title">
+    <div class="dad-m-in">
+      <div class="dad-m-head">
+        <div class="dad-m-badge">Verified Lower Mainland Partners</div>
+        <h2 id="dad-perks-title">Community <span>Perks</span></h2>
+        <p>Trusted Lower Mainland businesses offering exclusive savings to Deals and Delivery shoppers. Grab a trackable code or scannable QR pass below.</p>
+      </div>
+      <div class="dad-partners">
+        <article class="dad-p">
+          <div class="dad-p-top" style="background:#EFF6FF"><div class="dad-p-ic" style="background:#DBEAFE;color:#1D4ED8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><span class="dad-p-cat" style="background:#DBEAFE;color:#1E40AF">Moving</span></div>
+          <div class="dad-p-b"><div class="dad-p-offer">$50 Off</div><h3>Hercules Helpers Moving</h3><p class="dad-p-desc">Save $50 on your next Metro Vancouver move or junk removal.</p><span class="dad-p-tag">CODE: DAD-MOVE50</span></div>
+          <button type="button" class="dad-p-btn" onclick="dadPerk('Hercules Helpers Moving','$50 Off Moving or Removal','DAD-MOVE50','Apply code DAD-MOVE50 when requesting your quote or show this QR pass on booking day for $50 off qualifying Lower Mainland moves.','https://herculeshelpers.ca','Visit herculeshelpers.ca')">Get Code &amp; QR &rsaquo;</button>
+        </article>
+        <article class="dad-p">
+          <div class="dad-p-top" style="background:#FEFCE8"><div class="dad-p-ic" style="background:#FEF08A;color:#A16207"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div><span class="dad-p-cat" style="background:#FEF08A;color:#854D0E">Events</span></div>
+          <div class="dad-p-b"><div class="dad-p-offer">$500 Off</div><h3>Riverside Grand Ballroom</h3><p class="dad-p-desc">Preferred savings on weddings, banquets, and private events.</p><span class="dad-p-tag">CODE: DAD-EVENT500</span></div>
+          <button type="button" class="dad-p-btn" onclick="dadPerk('Riverside Grand Ballroom','$500 Off Venue Bookings','DAD-EVENT500','Share code DAD-EVENT500 or present this QR pass when inquiring for $500 off qualifying ballroom event packages.','','')">Get Code &amp; QR &rsaquo;</button>
+        </article>
+        <article class="dad-p">
+          <div class="dad-p-top" style="background:#FFF7ED"><div class="dad-p-ic" style="background:#FED7AA;color:#C2410C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11h.01"/><path d="M11 15h.01"/><path d="M16 16h.01"/><path d="m2 16 20 6-6-20A20 20 0 0 0 2 16"/></svg></div><span class="dad-p-cat" style="background:#FFEDD5;color:#9A3412">Dining</span></div>
+          <div class="dad-p-b"><div class="dad-p-offer">20% Off</div><h3>Tony's Pizza</h3><p class="dad-p-desc">20% off fresh local pizza orders for our community shoppers.</p><span class="dad-p-tag">CODE: DAD-PIZZA20</span></div>
+          <button type="button" class="dad-p-btn" onclick="dadPerk('Tony\u2019s Pizza','20% Off Your Order','DAD-PIZZA20','Show this QR pass at pickup or reference code DAD-PIZZA20 when ordering to redeem 20% off your meal.','','')">Get Code &amp; QR &rsaquo;</button>
+        </article>
+        <article class="dad-p">
+          <div class="dad-p-top" style="background:#F0FDF4"><div class="dad-p-ic" style="background:#BBF7D0;color:#15803D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div><span class="dad-p-cat" style="background:#DCFCE7;color:#166534">Auto Care</span></div>
+          <div class="dad-p-b"><div class="dad-p-offer">Free Interior</div><h3>Shine Car Detailing</h3><p class="dad-p-desc">Complimentary interior refresh with your detailing package.</p><span class="dad-p-tag">CODE: DAD-SHINE</span></div>
+          <button type="button" class="dad-p-btn" onclick="dadPerk('Shine Car Detailing','Complimentary Interior Clean','DAD-SHINE','Use code DAD-SHINE when booking or show this QR pass on arrival for a free interior refresh with qualifying exterior detailing.','','')">Get Code &amp; QR &rsaquo;</button>
+        </article>
+        <article class="dad-p">
+          <div class="dad-p-top" style="background:#F0F9FF"><div class="dad-p-ic" style="background:#BAE6FD;color:#0369A1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg></div><span class="dad-p-cat" style="background:#E0F2FE;color:#075985">Home Care</span></div>
+          <div class="dad-p-b"><div class="dad-p-offer">15% Off</div><h3>Clear View Windows</h3><p class="dad-p-desc">15% off residential window washing across Metro Vancouver.</p><span class="dad-p-tag">CODE: DAD-CLEAR15</span></div>
+          <button type="button" class="dad-p-btn" onclick="dadPerk('Clear View Windows','15% Off Window Washing','DAD-CLEAR15','Quote code DAD-CLEAR15 or display this QR pass to receive 15% off interior or exterior window cleaning across the Lower Mainland.','','')">Get Code &amp; QR &rsaquo;</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dad-imp" aria-label="Donations and Shelter Partnerships">
+    <div class="dad-imp-h">
+      <h2>Giving Back Across the Lower Mainland</h2>
+      <p>Alongside our weekly public giveaways, we actively partner with local shelters and offer free pickup for large donations.</p>
+    </div>
+    <div class="dad-imp-in">
+      <div class="dad-icard">
+        <div class="dad-icard-ic" style="background:#DBEAFE;color:#1D4ED8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+        <div>
+          <span class="dad-icard-lbl">Donate Quality Goods</span>
+          <h3>Free Pickup for Large Donations</h3>
+          <p>Downsizing, moving, or clearing out clean, usable furniture and household items in Metro Vancouver? We provide complimentary pickup for qualifying large donations so good items stay useful and out of landfills.</p>
+          <div class="dad-icard-acts">
+            <button type="button" class="dad-ibtn" onclick="dadContact('Large Donation Pickup')">Request Free Pickup</button>
+          </div>
+        </div>
+      </div>
+      <div class="dad-icard">
+        <div class="dad-icard-ic" style="background:#DCFCE7;color:#15803D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+        <div>
+          <span class="dad-icard-lbl">Separate from Public Giveaways</span>
+          <h3>Local Shelter &amp; Charity Donations</h3>
+          <p>A core goal of Deals and Delivery is donating clean furniture and household essentials directly to Lower Mainland shelters, transition houses, and local non-profits. Represent a local shelter or know an organization in need?</p>
+          <div class="dad-icard-acts">
+            <button type="button" class="dad-ibtn" onclick="dadContact('Local Shelter / Charity Donation')">Connect a Shelter or Charity</button>
+            <a class="dad-ibtn sec" href="#available-now" data-f="free">See Public Giveaways</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dad-faq" id="dad-faq" aria-labelledby="dad-faq-title">
+    <div class="dad-faq-in">
+      <div class="dad-faq-h">
+        <h2 id="dad-faq-title">Frequently Asked Questions</h2>
+        <p>Everything you need to know about our rotating inventory, pickup, delivery, and local donations.</p>
+      </div>
+      <details open><summary>Do you sell new items as well as secondhand finds?</summary><p>Yes. Our inventory includes a rotating mix of brand-new, open-box, and quality secondhand furniture and unique household finds. Because most items are one-of-a-kind, deals rarely repeat once an item is claimed.</p></details>
+      <details><summary>Where and when is local pickup available?</summary><p>Local pickup is by appointment in <strong>North East Richmond</strong>, near North Fraser Storage. Travelling by transit? We are happy to meet riders at <strong>Bridgeport SkyTrain Station</strong> for smaller, easy-to-carry items at no extra charge. Pickup is free; delivery is available across the Lower Mainland at an extra cost.</p></details>
+      <details><summary>Where do you deliver in the Lower Mainland?</summary><p>We deliver across Metro Vancouver and the Lower Mainland, including Richmond, Vancouver, Burnaby, Surrey, New Westminster, Coquitlam, Delta, Langley, and the North Shore. <button type="button" class="dad-faq-link" onclick="dadContact('Delivery Quote')">Send us a quick message</button> for a delivery quote.</p></details>
+      <details><summary>What payment methods do you accept?</summary><p>You can check out online directly through our store or pay via Interac e-Transfer. Exact e-Transfer instructions are shared privately at checkout and in your order confirmation.</p></details>
+      <details><summary>How are Public Free Giveaways different from Shelter Donations?</summary><p>Our weekly <strong>Public Free Giveaways</strong> are listed right on the store for anyone in the community (first come, first served). Separately, we set aside needed furniture and essentials to donate directly to <strong>local shelters and charities</strong> across the Lower Mainland. <button type="button" class="dad-faq-link" onclick="dadContact('Local Shelter / Charity Donation')">Reach out here</button> to connect an organization.</p></details>
+    </div>
+  </section>
+
+  <footer class="dad-foot">
+    <div class="dad-foot-in">
+      <div>
+        <img src="https://files.catbox.moe/f9gnuv.png" alt="Deals and Delivery Logo">
+        <p>Once-in-a-lifetime deals on new, open-box, and quality secondhand furniture and unique finds &mdash; with convenient delivery across Metro Vancouver and the Lower Mainland.</p>
+      </div>
+      <div>
+        <h4>Shop &amp; Explore</h4>
+        <ul>
+          <li><a href="#available-now" data-f="all">All Available Items</a></li>
+          <li><a href="#available-now" data-f="furniture">Furniture</a></li>
+          <li><a href="#available-now" data-f="other">Unique Finds</a></li>
+          <li><a href="#available-now" data-f="free">Weekly Public Giveaways</a></li>
+          <li><a href="#dad-community-perks" data-scroll="dad-community-perks">Community Perks</a></li>
+          <li><a href="#dad-faq">Pickup &amp; Delivery FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pickup, Delivery &amp; Contact</h4>
+        <ul>
+          <li><strong>North East Richmond, BC</strong> &mdash; Pickup by Appointment (near North Fraser Storage)</li>
+          <li><strong>Bridgeport Station</strong> &mdash; Transit Meetups for Small Items, No Extra Charge</li>
+          <li><strong>Lower Mainland Delivery</strong> &mdash; Available at an Extra Cost</li>
+          <li style="color:rgba(255,255,255,.65);font-size:13px">Serving Vancouver, Richmond, Burnaby, Surrey, New Westminster, Coquitlam, Delta, Langley &amp; the North Shore.</li>
+        </ul>
+        <button type="button" class="dad-foot-cta" onclick="dadContact('General Inquiry')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Message Deals &amp; Delivery
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trackable Partner Perk Pass Modal -->
+  <div class="dad-mod" id="dadMod" role="dialog" aria-modal="true" aria-labelledby="dadModT" onclick="if(event.target===this)dadCloseMod()">
+    <div class="dad-mod-c">
+      <button type="button" class="dad-mod-x" onclick="dadCloseMod()" aria-label="Close">&times;</button>
+      <h3 id="dadModT"></h3>
+      <div class="dad-mod-off" id="dadModO"></div>
+      <div class="dad-pass">
+        <img id="dadModQR" src="" alt="Partner Perk QR Pass">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748B">Trackable Partner Code</div>
+          <div class="dad-pass-code" id="dadModCode"></div>
+          <button type="button" class="dad-ibtn" id="dadCopyBtn" onclick="dadCopyCode()">Copy Code</button>
+        </div>
+      </div>
+      <p id="dadModD"></p>
+      <div class="dad-mod-acts" id="dadModA"></div>
+    </div>
+  </div>
+
+  <!-- Spam-Proof Contact Modal (Connects to GHL Form/Webhook for Instant Phone Alert) -->
+  <div class="dad-mod" id="dadCMod" role="dialog" aria-modal="true" aria-labelledby="dadCModT" onclick="if(event.target===this)dadCloseContact()">
+    <div class="dad-mod-c">
+      <button type="button" class="dad-mod-x" onclick="dadCloseContact()" aria-label="Close">&times;</button>
+      <h3 id="dadCModT">Contact Deals &amp; Delivery</h3>
+      <p style="margin-bottom:14px">Send us a quick note below &mdash; messages go straight to our team with instant mobile notification so we can reply promptly.</p>
+      <div id="dadGhlSlot">
+        <form id="dadCForm" onsubmit="return dadSendContact(event)">
+          <input type="text" name="website_url" class="dad-hp" tabindex="-1" autocomplete="off">
+          <div class="dad-fld">
+            <label for="dadCTopic">How can we help?</label>
+            <select id="dadCTopic" name="topic">
+              <option>General Inquiry</option>
+              <option>Delivery Quote</option>
+              <option>North East Richmond / Bridgeport Pickup</option>
+              <option>Large Donation Pickup</option>
+              <option>Local Shelter / Charity Donation</option>
+              <option>Community Perks Partner Inquiry</option>
+            </select>
+          </div>
+          <div class="dad-fld"><label for="dadCName">Your Name</label><input id="dadCName" type="text" required placeholder="First &amp; last name"></div>
+          <div class="dad-fld"><label for="dadCEmail">Your Email</label><input id="dadCEmail" type="email" required placeholder="you@example.com"></div>
+          <div class="dad-fld"><label for="dadCMsg">Message</label><textarea id="dadCMsg" rows="3" required placeholder="Item name, city for delivery quote, pickup preference, or shelter details..."></textarea></div>
+          <button type="submit" class="dad-ibtn" style="width:100%;justify-content:center;padding:12px">Send Message</button>
+          <p class="dad-c-note">Protected against automated spam bots. We reply directly to your inbox.</p>
+        </form>
+        <div class="dad-c-ok" id="dadCOk"><strong>Message received!</strong> Thank you for reaching out to Deals and Delivery. We will get back to you shortly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+#dadResults{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:4px 0 8px}
+#dadResults>div{display:flex;flex-direction:column;min-width:0}
+#dadResults a.hl-product-list-item{display:flex!important;width:100%!important;height:100%!important;margin:0!important;text-decoration:none!important;background:#fff!important;border:1px solid var(--d-line,#E2E8F0)!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 2px 10px rgba(15,23,42,.05)!important;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease!important}
+#dadResults a.hl-product-list-item:hover{transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(13,34,102,.12)!important;border-color:#BFDBFE!important}
+#dadResults .hl-product-list-item-details{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;height:100%!important;padding-bottom:16px!important;overflow:hidden!important}
+#dadResults .image-wrapper{position:relative!important;aspect-ratio:4/3!important;width:100%!important;overflow:hidden!important;background:#EEF2F7!important}
+#dadResults img.hl-product-list-product-image{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .35s ease!important}
+#dadResults a.hl-product-list-item:hover img.hl-product-list-product-image{transform:scale(1.045)!important}
+#dadResults p.hl-product-list-product-name{width:auto!important;max-width:calc(100% - 32px)!important;box-sizing:border-box!important;overflow-wrap:break-word!important;font-family:var(--d-fh)!important;font-size:15.5px!important;line-height:1.38!important;font-weight:700!important;color:var(--d-ink,#0F172A)!important;margin:14px 16px 6px!important;white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+#dadResults a.hl-product-list-item:hover p.hl-product-list-product-name{color:var(--d-blue2,#2563EB)!important}
+#dadResults .ecomm-price-desktop-container{padding:4px 16px 0!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important}
+#dadResults p.hl-product-list-product-price{font-family:var(--d-fh)!important;font-size:20px!important;font-weight:800!important;color:var(--d-blue,#143299)!important;margin:0!important;letter-spacing:-.01em!important}
+#dadResults .hl-product-list-price-override{font-size:15px!important;color:var(--d-mut,#64748B)!important;text-decoration:line-through!important}
+#dadResults .hl-product-list-price-discount{font-size:13px!important;font-weight:700!important;color:#12B76A!important;background:#ECFDF3!important;padding:2px 8px!important;border-radius:999px!important}
+@media (max-width:1100px){#dadResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (max-width:900px){#dadResults{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#dadResults p.hl-product-list-product-name{font-size:13.5px!important;line-height:1.35!important;margin:10px 11px 4px!important}#dadResults p.hl-product-list-product-price{font-size:16.5px!important}#dadResults .ecomm-price-desktop-container{padding:2px 11px 0!important}}
+@media (max-width:480px){#dadResults{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+<script>
+(function(){
+  /* Paste your GHL Inbound Webhook URL here once created in GHL Workflows for instant LeadConnector phone alerts */
+  var GHL_WEBHOOK_URL='';
+  var FURN=['table','desk','chair','bookshelf','shelf','sofa','couch','dresser','cabinet','bed','bench','stool','rattan','wood','teak','nightstand','coffee table','dining','bookcase','ottoman','tv stand','coat stand','wardrobe','armchair','recliner','futon','mattress','bed frame'];
+  var LABELS={all:'All Available',furniture:'Furniture',other:'Unique Finds',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
+  var curCode='';
+  function isFurniture(txt){return FURN.some(function(k){return txt.indexOf(k)>-1;});}
+  function getWraps(){
+    return [].slice.call(document.querySelectorAll('#store-product-list-ZGEkzefx6u a.hl-product-list-item')).map(function(a){
+      return {a:a, wrap:a.closest('.relative')||a.parentElement};
+    });
+  }
+  function getPrice(a){
+    var pEl=a.querySelector('.hl-product-list-product-price');
+    var txt=(pEl?pEl.innerText:a.innerText)||'';
+    var ms=txt.match(/(?:CA)?\$\s*[\d,.]+/gi)||[];
+    var vals=ms.map(function(x){var n=x.match(/[\d,.]+$/)[0].replace(/,/g,'');return parseFloat(n);}).filter(function(v){return !isNaN(v);});
+    return vals.length?Math.min.apply(null,vals):null;
+  }
+  function listContainer(){
+    return document.querySelector('#store-product-list-ZGEkzefx6u .product-list-container:not(#dadResults)')
+        || document.querySelector('.cstore-product-list-ZGEkzefx6u .product-list-container:not(#dadResults)')
+        || document.querySelector('.product-list-container:not(#dadResults)');
+  }
+  function pageTxt(){var s=document.querySelector('.ec-pagination-container span');return s?s.innerText:'';}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function decorateCard(a){
+    var imgW=a.querySelector('.image-wrapper');
+    if(imgW){
+      var b=imgW.querySelector('.dad-card-badge');
+      if(!b){ b=document.createElement('span'); b.className='dad-card-badge'; imgW.appendChild(b); }
+      var bt=(getPrice(a)===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
+      if(b.textContent!==bt) b.textContent=bt;
+    }
+    var det=a.querySelector('.hl-product-list-item-details');
+    if(det && !det.querySelector('.dad-card-foot')){
+      var f=document.createElement('div');
+      f.className='dad-card-foot';
+      f.innerHTML='<span>Pickup or Delivery</span><span class="cta">View item &rarr;</span>';
+      det.appendChild(f);
+    }
+  }
+  function decorateCards(){getWraps().forEach(function(item){decorateCard(item.a);});}
+  function matchCard(a,f,ql){
+    var txt=(a.innerText||'').toLowerCase();
+    var p=getPrice(a);
+    var ok=true;
+    if(f==='under25') ok=(p!==null && p<25);
+    else if(f==='free') ok=(p===0 || txt.indexOf('free')>-1 || txt.indexOf('giveaway')>-1);
+    else if(f==='furniture') ok=isFurniture(txt);
+    else if(f==='other') ok=!isFurniture(txt);
+    if(ok && ql) ok=(txt.indexOf(ql)>-1);
+    return ok;
+  }
+  var FEED_URL='https://backend.leadconnectorhq.com/products/public?funnelId=EgLhJmSaKKNReRnF350q&locationId=raQQXHtjyT9kc6DXBjVO&limit=500&offset=0';
+  var ALL=null, LOADING=null, BASE=null;
+  function stripHtml(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||d.innerText||'').replace(/\s+/g,' ').trim();}
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function money(n){return 'CA$'+Number(n).toFixed(2);}
+  function productBase(){
+    if(BASE!==null) return BASE;
+    var a=document.querySelector('#store-product-list-ZGEkzefx6u a.hl-product-list-item');
+    var h=a?a.getAttribute('href'):'';
+    var m=h&&h.match(/^(.*\/product\/)/);
+    BASE=m?m[1]:'/product/';
+    return BASE;
+  }
+  function loadAll(){
+    if(ALL) return Promise.resolve(ALL);
+    if(LOADING) return LOADING;
+    LOADING=fetch(FEED_URL,{credentials:'omit'}).then(function(r){return r.json();}).then(function(d){
+      var base=productBase();
+      ALL=(d.products||[]).filter(function(p){return p && p.isAvailable!==false;}).map(function(p){
+        var name=p.name||'';
+        var amount=Number(p.amount)||0;
+        var cmp=p.compareAtPrice==null?null:Number(p.compareAtPrice);
+        return {id:p._id,name:name,price:amount,cmp:(cmp&&cmp>amount)?cmp:null,img:p.image||'',url:base+p._id,
+          txt:(name+' '+stripHtml(p.description)).toLowerCase(),nameL:name.toLowerCase()};
+      });
+      return ALL;
+    })['catch'](function(e){LOADING=null;throw e;});
+    return LOADING;
+  }
+  function cardHTML(it){
+    var badge=(it.price===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
+    var ph='<p class="hl-product-list-product-price">'+money(it.price)+'</p>';
+    var ov='';
+    if(it.cmp){var pct=Math.round((1-it.price/it.cmp)*100);ov='<span class="hl-product-list-price-override">'+money(it.cmp)+'</span><span class="hl-product-list-price-discount">'+pct+'% off</span>';}
+    return '<div class="relative"><a href="'+esc(it.url)+'" class="w-full flex justify-center mb-3 hl-product-list-item"><div class="zoom-enabled hl-product-list-item-details">'+
+      '<div class="image-wrapper" role="presentation"><img class="hl-un-optimized mw-100 h-100 w-100 hl-product-list-product-image" src="'+esc(it.img)+'" alt="'+esc(it.name)+'" style="object-fit:cover" loading="lazy"><span class="dad-card-badge">'+badge+'</span></div>'+
+      '<p class="hl-product-list-product-name truncate-text">'+esc(it.name)+'</p>'+
+      '<div><div class="ecomm-price-desktop-container">'+ph+ov+'</div></div>'+
+      '<div class="dad-card-foot"><span>Pickup or Delivery</span><span class="cta">View item &rarr;</span></div>'+
+      '</div></a></div>';
+  }
+  var RES=null;
+  function resultsBox(){
+    if(RES && document.body.contains(RES)) return RES;
+    var anchor=document.getElementById('store-product-list-ZGEkzefx6u')||listContainer();
+    if(!anchor) return null;
+    RES=document.getElementById('dadResults');
+    if(!RES){ RES=document.createElement('div'); RES.id='dadResults'; }
+    if(RES.parentNode!==anchor.parentNode || RES.previousSibling!==anchor){ anchor.parentNode.insertBefore(RES,anchor.nextSibling); }
+    return RES;
+  }
+  function setMode(scan){
+    [].slice.call(document.querySelectorAll('.product-list-container')).forEach(function(c){ if(c.id!=='dadResults') c.style.setProperty('display',scan?'none':'','important'); });
+    var pg=document.querySelector('.ec-pagination-container');
+    if(pg) pg.style.setProperty('display',scan?'none':'','important');
+    var rb=resultsBox();
+    if(rb) rb.style.setProperty('display',scan?'grid':'none','important');
+  }
+  function showBar(text){
+    var bar=document.getElementById('dadActiveBar'); var bTxt=document.getElementById('dadActiveTxt'); var emp=document.getElementById('dadEmpty');
+    if(text){ if(bar){bar.style.display='flex';} if(bTxt) bTxt.textContent=text; }
+    else if(bar){ bar.style.display='none'; }
+    if(emp) emp.style.display='none';
+  }
+  function noteHTML(t){return '<div style="grid-column:1/-1;text-align:center;padding:40px 10px;color:#0B1B5E;font-weight:600">'+esc(t)+'</div>';}
+  var RUN=0;
+  function applyFilter(f, q){
+    var MY=++RUN;
+    var ql=(q||'').trim().toLowerCase();
+    var isFiltered=(f && f!=='all' && f!=='new') || !!ql;
+    var rb=resultsBox();
+    if(!rb){ return; }
+    if(!isFiltered){
+      setMode(false); rb.innerHTML='';
+      showBar('');
+      decorateCards();
+      return;
+    }
+    var parts=[];
+    if(f && f!=='all' && f!=='new') parts.push(LABELS[f]||f);
+    if(ql) parts.push('"'+q.trim()+'"');
+    var ckey=f+'|'+ql, CACHE=window.__dadCache||(window.__dadCache={});
+    if(typeof CACHE[ckey]==='string'){ rb.innerHTML=CACHE[ckey]; setMode(true); showBar(CACHE[ckey+'_bar']); return; }
+    rb.innerHTML=noteHTML('Loading items\u2026');
+    setMode(true);
+    showBar('Loading items\u2026');
+    loadAll().then(function(list){
+      if(MY!==RUN) return;
+      var html=[], total=0;
+      list.forEach(function(it){
+        var ok=true;
+        if(f==='under25') ok=(it.price<25);
+        else if(f==='free') ok=(it.price===0);
+        else if(f==='furniture') ok=isFurniture(it.txt);
+        else if(f==='other') ok=!isFurniture(it.txt);
+        if(ok && ql) ok=(it.txt.indexOf(ql)>-1);
+        if(ok){ html.push(cardHTML(it)); total++; }
+      });
+      var barText=total?('Showing '+total+' item'+(total===1?'':'s')+' for '+parts.join(' + ')):('No items listed under '+(ql?('"'+q.trim()+'"'):(LABELS[f]||f))+' right now');
+      rb.innerHTML=total?html.join(''):noteHTML(barText.replace(/^No items listed under /,'No items listed under '));
+      setMode(true);
+      CACHE[ckey]=rb.innerHTML; CACHE[ckey+'_bar']=barText;
+      showBar(barText);
+    })['catch'](function(){
+      if(MY!==RUN) return;
+      rb.innerHTML=noteHTML('Could not load items right now. Please refresh the page and try again.');
+      showBar('');
+    });
+  }
+  window.dadReset=function(){
+    var qEl=document.getElementById('dadQ');
+    if(qEl) qEl.value='';
+    document.querySelectorAll('.dad-nav a,.dad-pills button').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('.dad-nav a[data-f="all"],.dad-pills button[data-f="all"]').forEach(function(x){x.classList.add('on');});
+    applyFilter('all','');
+  };
+  window.dadSearch=function(ev){
+    if(ev) ev.preventDefault();
+    var q=(document.getElementById('dadQ')||{}).value||'';
+    applyFilter('all', q);
+    var sec=document.getElementById('available-now');
+    if(sec) sec.scrollIntoView({behavior:'smooth'});
+    return false;
+  };
+  window.dadCart=function(){
+    var btns=document.querySelectorAll('button.nav-cart-button');
+    var b=btns.length>1?btns[1]:btns[0];
+    if(b){b.click();}
+    setTimeout(function(){
+      var d=document.querySelector('.drawer');
+      if(!d || getComputedStyle(d).display==='none'){window.location.href='/cart';}
+    },350);
+  };
+  window.dadPerk=function(title,offer,code,desc,url,label){
+    curCode=code;
+    document.getElementById('dadModT').textContent=title;
+    document.getElementById('dadModO').textContent=offer;
+    document.getElementById('dadModCode').textContent=code;
+    document.getElementById('dadCopyBtn').textContent='Copy Code';
+    var qrTarget='https://dealsanddelivery.ca/?perk='+encodeURIComponent(code)+'#dad-community-perks';
+    document.getElementById('dadModQR').src='https://quickchart.io/qr?size=180&margin=1&dark=09153E&text='+encodeURIComponent(qrTarget);
+    document.getElementById('dadModD').textContent=desc;
+    var acts=document.getElementById('dadModA');
+    acts.innerHTML=(url?'<a class="dad-ibtn" href="'+url+'" target="_blank" rel="noopener">'+label+' &rarr;</a>':'')+'<button type="button" class="dad-ibtn'+(url?' sec':'')+'" onclick="dadCloseMod();dadContact(\'Community Perks Partner Inquiry\')">Ask About This Perk</button>';
+    document.getElementById('dadMod').classList.add('open');
+  };
+  window.dadCopyCode=function(){
+    if(!curCode) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(curCode).then(function(){document.getElementById('dadCopyBtn').textContent='Copied!';});
+    }else{
+      var ta=document.createElement('textarea');ta.value=curCode;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+      document.getElementById('dadCopyBtn').textContent='Copied!';
+    }
+  };
+  window.dadCloseMod=function(){document.getElementById('dadMod').classList.remove('open');};
+  window.dadContact=function(topic){
+    var sel=document.getElementById('dadCTopic');
+    if(sel && topic){
+      for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===topic){sel.selectedIndex=i;break;}}
+    }
+    var f=document.getElementById('dadCForm');
+    var ok=document.getElementById('dadCOk');
+    if(f) f.style.display='block';
+    if(ok) ok.style.display='none';
+    document.getElementById('dadCMod').classList.add('open');
+  };
+  window.dadCloseContact=function(){document.getElementById('dadCMod').classList.remove('open');};
+  window.dadSendContact=function(ev){
+    if(ev) ev.preventDefault();
+    var form=document.getElementById('dadCForm');
+    if(form && form.website_url && form.website_url.value){return false;}
+    var payload={
+      topic:document.getElementById('dadCTopic').value,
+      name:document.getElementById('dadCName').value.trim(),
+      email:document.getElementById('dadCEmail').value.trim(),
+      message:document.getElementById('dadCMsg').value.trim(),
+      source:'dealsanddelivery.ca'
+    };
+    if(GHL_WEBHOOK_URL){
+      fetch(GHL_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+    }
+    form.reset();
+    form.style.display='none';
+    document.getElementById('dadCOk').style.display='block';
+    return false;
+  };
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'){dadCloseMod();dadCloseContact();}
+  });
+  document.querySelectorAll('.dad [data-f]').forEach(function(el){
+    el.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var f=el.getAttribute('data-f');
+      if(el.closest('.dad-nav')){
+        document.querySelectorAll('.dad-nav a').forEach(function(x){x.classList.remove('on');});
+        el.classList.add('on');
+      }
+      if(el.closest('.dad-pills')){
+        document.querySelectorAll('.dad-pills button').forEach(function(x){x.classList.remove('on');});
+        el.classList.add('on');
+      }
+      var q=(document.getElementById('dadQ')||{}).value||'';
+      applyFilter(f, f==='all'?'':q);
+      var sec=document.getElementById('available-now');
+      if(sec) sec.scrollIntoView({behavior:'smooth'});
+    });
+  });
+  document.querySelectorAll('.dad [data-scroll]').forEach(function(el){
+    el.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var t=document.getElementById(el.getAttribute('data-scroll'));
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+  var qInp=document.getElementById('dadQ');
+  if(qInp){qInp.addEventListener('input',function(){applyFilter('all', qInp.value);});}
+  function syncCart(){
+    var b=document.querySelector('#section-rXHjMJysW button.nav-cart-button');
+    var n=document.getElementById('dadCartN');
+    if(b && n){
+      var m=(b.innerText||'').match(/\d+/);
+      var cnt=m?parseInt(m[0],10):0;
+      n.textContent=cnt;
+      n.style.display=cnt>0?'inline-flex':'none';
+    }
+  }
+  decorateCards(); syncCart();
+  var pl=document.getElementById('store-product-list-ZGEkzefx6u');
+  if(pl && window.MutationObserver){
+    var dt=null;
+    new MutationObserver(function(){ if(dt) return; dt=setTimeout(function(){ dt=null; decorateCards(); if(RES && !document.body.contains(RES) && RES.innerHTML){ var a=document.getElementById('store-product-list-ZGEkzefx6u'); if(a){ a.parentNode.insertBefore(RES,a.nextSibling); } } },150); }).observe(pl.parentNode.parentNode||pl.parentNode||pl,{childList:true});
+  }
+  setInterval(syncCart, 1500);
+})();
+</script>
