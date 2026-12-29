@@ -69,16 +69,9 @@
     '@keyframes dadRev{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.dad-rev .tr{animation:none}}';
   function style(){if(document.getElementById('dadSubCss'))return;var s=document.createElement('style');s.id='dadSubCss';s.textContent=CSS+RCSS;(document.head||document.documentElement).appendChild(s);}
   /* STORE REVIEWS: edit text/name here. Add or remove lines freely; the banner scrolls them in a loop. */
-  var REVS=[
-    ['Great stuff, honest prices, and pick up was easy.','Local buyer','Facebook'],
-    ['Delivered right to my door, on time and friendly.','Lower Mainland buyer','Facebook'],
-    ['Found a perfect piece for my place at a great price.','Richmond buyer','Facebook'],
-    ['Smooth e-transfer and quick replies. Recommended.','Lower Mainland buyer','Facebook'],
-    ['Easy to deal with and everything was as described.','Vancouver buyer','Facebook'],
-    ['Good deals and no hassle. Will buy again.','Burnaby buyer','Facebook']
-  ];
+  var REVS=[/* real reviews added after KX uploads screenshots */];
   function revBanner(){
-    if(!isProduct||document.getElementById('dadRevs'))return;
+    if(!isProduct||!REVS.length||document.getElementById('dadRevs'))return;
     var h='<div class="rh">&#9733; What Lower Mainland buyers say</div><div class="tr">';
     for(var k=0;k<2;k++) for(var i=0;i<REVS.length;i++) h+='<div class="dad-rv"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>&ldquo;'+REVS[i][0]+'&rdquo;<i>&mdash; '+REVS[i][1]+' &middot; '+REVS[i][2]+'</i></div>';
     var d=document.createElement('div');d.id='dadRevs';d.className='dad-rev';d.innerHTML=h+'</div>';
