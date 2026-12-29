@@ -93,6 +93,7 @@
     for(var j=0;j<ss.length;j++){if(/You may also like/i.test(ss[j].innerText||'')&&ss[j].id!=='section-XaYU6EW7oT'){rel=ss[j];break;}}
     var ft=document.getElementById('section-XaYU6EW7oT');
     if(rel) rel.parentNode.insertBefore(d,rel); else if(ft&&ft.parentNode) ft.parentNode.insertBefore(d,ft); else document.body.appendChild(d);
+    if(!d.offsetHeight) document.body.appendChild(d);
     if(!document.getElementById('dadRevAll')){
       var m=document.createElement('div');m.id='dadRevAll';m.className='dad-rvw';
       m.innerHTML='<div class="hd"><h2>Buyer reviews <span>&#9733;</span></h2><button type="button" onclick="dadRevsClose()">&#10005; Close</button></div>'+
