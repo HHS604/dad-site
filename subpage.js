@@ -51,6 +51,7 @@
   '.dad-mod2-box h2{font-family:var(--d-fh);color:var(--d-navy);margin:0 0 6px;font-size:24px}'+
   '.dad-mod2-box .x{position:absolute;top:14px;right:14px;background:#F1F5F9;border:0;border-radius:9px;width:36px;height:36px;font-size:18px;cursor:pointer;color:var(--d-navy)}'+
   '@media(max-width:640px){.dad-card{margin:16px 12px;padding:18px}.dad-ban{padding:26px 16px}}';
+  CSS+='body.dad-sub #col-2n6aAHbWPT{display:none!important}';
 
   var T=isCart?['Your Cart','Review your items, then continue to checkout. Pickup is free by appointment; delivery is extra.']
     :isCheckout?['Secure Checkout','Online payment or Interac e-Transfer. We confirm pickup or delivery by email after your order.']
