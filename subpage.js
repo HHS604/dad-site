@@ -126,7 +126,27 @@
       card('<h2>How pickup &amp; payment work</h2><p>Pickup is free by appointment; delivery is available across the Lower Mainland at an extra cost. Prefer Interac e-Transfer? Email us your order and we will confirm the total and pickup details.</p><button class="cta" type="button" onclick="dadLocations()">See pickup locations</button>');
     }
     if(isCheckout){
-      card('<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay now online</b>, or choose Interac e-Transfer to <span class="et">info@dealsanddelivery.ca</span> and put your order number in the message.</li><li><b>We email you within 24 hours</b> to confirm an appointment for pickup, or a delivery time and quote.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on each listing.</li></ol><button class="cta" type="button" onclick="dadLocations()">Pickup &amp; delivery details</button>','#section-pRuAypC9AkN',true);
+      var html='<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay by card</b> in the secure form below, or by <b>Interac e-Transfer</b> to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li><b>We email you within 24 hours</b> to confirm an appointment for pickup, or a delivery time and quote.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on each listing.</li></ol><button class="cta" type="button" onclick="dadLocations()">Pickup &amp; delivery details</button>';
+      var tries=0;(function place(){
+        if(document.getElementById('dadCoCard')) return;
+        var t=document.getElementById('section-pRuAypC9AkN')||document.querySelector('section[id^="section-"]:not(#section-XaYU6EW7oT):not(#section-rXHjMJysW)');
+        if(t){var c=card(html);c.id='dadCoCard';t.parentNode.insertBefore(c,t);setCountry();
+          setTimeout(function(){
+            var hasCard=!!document.querySelector('iframe[title*="Secure"],iframe[name*="__private"],input[autocomplete="cc-number"],input[placeholder*="Card number"],input[placeholder*="card number"]');
+            if(!hasCard){var w=document.createElement('div');w.style.cssText='margin-top:12px;background:#FFF7D6;border:1px solid #F3DF8B;color:#5B4700;border-radius:10px;padding:12px 14px;font-weight:600';w.innerHTML='Online card payment is being activated. For now, you can complete your order and pay by Interac e-Transfer to <b>info@dealsanddelivery.ca</b> &mdash; include your name and order number in the message.';c.appendChild(w);}
+          },7000);
+          return;}
+        if(tries++<30) setTimeout(place,500);
+      })();
+    }
+    function setCountry(){
+      var n=0;(function sc(){
+        var sels=document.querySelectorAll('select');
+        for(var i=0;i<sels.length;i++){var s=sels[i];
+          for(var j=0;j<s.options.length;j++){if(/^canada$/i.test((s.options[j].text||'').trim())){if(s.selectedIndex!==j){s.selectedIndex=j;s.dispatchEvent(new Event('change',{bubbles:true}));}break;}}
+        }
+        if(n++<12) setTimeout(sc,700);
+      })();
     }
     if(isThanks){
       card('<h2>What happens next</h2><ol><li>We review your order and email a confirmation with pickup or delivery details.</li><li>Paying by Interac e-Transfer? Send it to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li>Delivery is extra and quoted before we schedule. <button class="dad-lnk" style="color:var(--d-blue);font-weight:700;background:none;border:0;cursor:pointer;padding:0" type="button" onclick="dadLocations()">Pickup locations</button></li></ol>');
