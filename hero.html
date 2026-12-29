@@ -72,9 +72,12 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-search .dad-sbtn:hover{background:var(--d-blue)}
 /* Public Giveaways Banner */
 /* Available Inventory Header */
-.dad-sec-h{background:var(--d-bg);padding:26px 24px 6px}
-.dad-sec-in{max-width:1240px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.dad-eyebrow{display:inline-flex;align-items:center;gap:7px;background:#FEF3C7;color:#92400E;font-family:var(--d-fh);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+.dad-sec-h{background:var(--d-bg);padding:22px 24px 2px;text-align:center}
+.dad-sec-in{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.dad-eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FBC815 0%,#FFD646 100%);color:var(--d-navy);font-family:var(--d-fh);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin:0 auto 10px;box-shadow:0 6px 18px rgba(251,200,21,.32)}
+.dad-eyebrow .dot{width:7px;height:7px;border-radius:999px;background:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.18);animation:dadpulse 1.6s ease-in-out infinite}
+@keyframes dadpulse{0%,100%{opacity:1}50%{opacity:.45}}
+.dad-link{background:none;border:0;padding:0;color:var(--d-gold);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dad-sec-h h2{font-family:var(--d-fh);font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--d-ink);letter-spacing:-.02em;margin:0}
 .dad-sec-h p{font-size:15px;color:var(--d-mut);margin:5px 0 0}
 .dad-active{max-width:1240px;margin:14px auto 0;display:none;align-items:center;justify-content:space-between;gap:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:var(--d-blue);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:600}
@@ -92,10 +95,11 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   .dad-sep{display:none}
   .dad-cart{margin-left:auto;padding:8px 14px;font-size:14px}
   .dad-nav{order:3;flex:0 0 100%;padding-top:4px}
+  .dad-eyebrow{font-size:11.5px;padding:7px 14px}
   .dad-hero{padding:20px 16px 26px}
   .dad-search{padding:5px 5px 5px 14px}
   .dad-search .dad-sbtn{padding:10px 16px;font-size:13.5px}
-  .dad-sec-h{padding:26px 16px 6px}
+  .dad-sec-h{padding:20px 16px 2px}
   #col-Jsx0ES0jzh{padding:0 14px!important}
   #store-product-list-ZGEkzefx6u .product-list-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   #store-product-list-ZGEkzefx6u p.hl-product-list-product-name{font-size:13.5px!important;line-height:1.35!important;margin:10px 11px 4px!important}
@@ -114,7 +118,9 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
         <a href="#available-now" data-f="furniture">Furniture</a>
         <a href="#available-now" data-f="other">Household &amp; More</a>
         <a href="#available-now" data-f="free">Free Giveaways</a>
-        <a href="#dad-community-perks" data-scroll="dad-community-perks">Community Perks</a>
+        <a href="#dad-deal-board" data-scroll="dad-deal-board">Local Deal Board</a>
+        <a href="#dad-community-perks" data-scroll="dad-community-perks">Perks</a>
+        <button type="button" class="dad-nav-btn" onclick="dadLocations()">Pickup &amp; Delivery</button>
         <button type="button" class="dad-nav-btn" onclick="dadContact('General Inquiry')">Contact Us</button>
       </nav>
       <button type="button" class="dad-cart" onclick="dadCart()" aria-label="Open shopping cart">
@@ -125,7 +131,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
     </header>
     <section class="dad-hero">
       <h1>Once-in-a-lifetime deals. <span>Delivered.</span></h1>
-      <p class="dad-sub">Quality secondhand furniture, household finds and treasures at one-of-a-kind prices. Delivery available in the Lower Mainland, or pick up in Richmond.</p>
+      <p class="dad-sub">Quality secondhand furniture, household finds and treasures at one-of-a-kind prices. Delivery available in the Lower Mainland, or pick up in Richmond. <button type="button" class="dad-link" onclick="dadLocations()">Pickup &amp; delivery details</button></p>
       <form class="dad-search" onsubmit="return dadSearch(event)" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="dadQ" type="search" placeholder="Search furniture, home goods, tools, one-off finds..." aria-label="Search available items">
@@ -136,12 +142,12 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   <div class="dad-sec-h" id="available-now">
     <div class="dad-sec-in">
       <div>
-        <div class="dad-eyebrow">Once-in-a-Lifetime Stock &bull; First Come, First Served</div>
+        <div class="dad-eyebrow"><span class="dot"></span>Once-in-a-Lifetime Stock &bull; First Come, First Served</div>
         <h2>Available Now</h2>
         <p>Quality secondhand furniture, household finds and treasures. Tap any item for photos, price and pickup or delivery details.</p>
       </div>
     </div>
-    <div class="dad-active" id="dadActiveBar"><span id="dadActiveTxt"></span><button type="button" onclick="dadReset()">Show All Items</button></div>
+    <div class="dad-active" id="dadActiveBar" style="width:calc(100% - 48px)"><span id="dadActiveTxt"></span><button type="button" onclick="dadReset()">Show All Items</button></div>
     <div class="dad-empty" id="dadEmpty">
       <h3 id="dadEmptyTitle">No matching items right now</h3>
       <p>Our stock rotates every week with one-off furniture, household finds, and public free giveaways.</p>

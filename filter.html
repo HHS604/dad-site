@@ -102,7 +102,7 @@
   <div class="dad-trust-in">
     <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Unique Finds</b><span>Quality secondhand pieces, many in like-new condition</span></div></div>
     <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div><b>Delivery Available</b><span>Lower Mainland delivery, right to your door</span></div></div>
-    <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>By-Appointment Pickup</b><span>North East Richmond, plus Bridgeport Station for small items</span></div></div>
+    <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>By-Appointment Pickup</b><span>Richmond locations, plus Bridgeport Station for small items</span><button type="button" class="dad-faq-link" style="margin-top:3px" onclick="dadLocations()">See locations &amp; map links</button></div></div>
     <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><div><b>Local Shelter Support</b><span>Dedicated donations to Lower Mainland shelters</span></div></div>
   </div>
 </div>
@@ -176,6 +176,42 @@
     </div>
   </section>
 
+  <section class="dad-db" id="dad-deal-board" aria-labelledby="dad-db-title">
+    <div class="dad-db-in">
+      <div class="dad-faq-h">
+        <div class="dad-eyebrow" style="margin:0 auto 10px">Community Board</div>
+        <h2 id="dad-db-title" style="font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em">Local Deal Board</h2>
+        <p style="color:var(--d-mut);font-size:15px;margin:0">Great deals spotted by our community across the Lower Mainland. Sort by city or type, then tap for full details.</p>
+      </div>
+      <div class="dad-db-bar">
+        <span><label for="dadDbCity">City</label><select id="dadDbCity" onchange="dadRenderDeals()"><option value="">All cities</option></select></span>
+        <span><label for="dadDbType">Type</label><select id="dadDbType" onchange="dadRenderDeals()"><option value="">All types</option><option>Food</option><option>Dining Out</option><option>Experiences</option><option>Clothes &amp; Fashion</option><option>Tools &amp; Home</option><option>Furniture &amp; Home Goods</option><option>Kids &amp; Family</option><option>Beauty &amp; Wellness</option><option>Pets</option><option>Automotive</option><option>Services</option><option>Other</option></select></span>
+        <button type="button" class="dad-ibtn" onclick="dadSubmitDeal()">+ Submit a Deal</button>
+      </div>
+      <div class="dad-deals" id="dadDeals"></div>
+    </div>
+  </section>
+
+  <section class="dad-alert" id="dad-alerts" aria-labelledby="dad-alert-title">
+    <div class="dad-alert-in">
+      <div>
+        <h2 id="dad-alert-title">Get <span>Stock Alerts</span></h2>
+        <p>Our stock is one-of-a-kind and moves fast. Join the list and we will email you when new furniture, free giveaways and great finds arrive. Tell us what you are looking for and we will keep an eye out.</p>
+      </div>
+      <form id="dadAlertForm" onsubmit="return dadJoinAlerts(event)">
+        <input type="text" name="website_url" class="dad-hp" tabindex="-1" autocomplete="off">
+        <div class="dad-row2">
+          <div class="dad-fld"><label for="dadAFirst">First Name</label><input id="dadAFirst" name="first_name" type="text" placeholder="First name"></div>
+          <div class="dad-fld"><label for="dadAEmail">Email</label><input id="dadAEmail" name="email" type="email" required placeholder="you@example.com"></div>
+        </div>
+        <div class="dad-fld"><label for="dadASeek">What are you looking for? (optional)</label><input id="dadASeek" name="seeking" type="text" placeholder="e.g. dining table, kids' bikes, free giveaways"></div>
+        <button type="submit" class="dad-ibtn" style="width:100%;justify-content:center;padding:12px">Join the Email List</button>
+        <p class="dad-c-note">No spam. We only email when new stock is posted. Unsubscribe anytime.</p>
+        <div class="dad-c-ok" id="dadAlertOk" style="margin-top:12px"><strong>You're on the list!</strong> We will email you when new deals are posted.</div>
+      </form>
+    </div>
+  </section>
+
   <section class="dad-faq" id="dad-faq" aria-labelledby="dad-faq-title">
     <div class="dad-faq-in">
       <div class="dad-faq-h">
@@ -203,14 +239,15 @@
           <li><a href="#available-now" data-f="furniture">Furniture</a></li>
           <li><a href="#available-now" data-f="other">Unique Finds</a></li>
           <li><a href="#available-now" data-f="free">Weekly Public Giveaways</a></li>
+          <li><a href="#dad-deal-board" data-scroll="dad-deal-board">Local Deal Board</a></li>
+          <li><a href="#dad-alerts" data-scroll="dad-alerts">Get Stock Alerts</a></li>
           <li><a href="#dad-community-perks" data-scroll="dad-community-perks">Community Perks</a></li>
-          <li><a href="#dad-faq">Pickup &amp; Delivery FAQ</a></li>
         </ul>
       </div>
       <div>
         <h4>Pickup, Delivery &amp; Contact</h4>
         <ul>
-          <li><strong>North East Richmond, BC</strong> &mdash; Pickup by Appointment (near North Fraser Storage)</li>
+          <li><strong>Richmond, BC</strong> &mdash; Pickup by Appointment <button type="button" class="dad-faq-link" style="color:var(--d-gold)" onclick="dadLocations()">See all locations</button></li>
           <li><strong>Bridgeport Station</strong> &mdash; Transit Meetups for Small Items, No Extra Charge</li>
           <li><strong>Lower Mainland Delivery</strong> &mdash; Available at an Extra Cost</li>
           <li style="color:rgba(255,255,255,.65);font-size:13px">Serving Vancouver, Richmond, Burnaby, Surrey, New Westminster, Coquitlam, Delta, Langley &amp; the North Shore.</li>
@@ -272,6 +309,56 @@
       </div>
     </div>
   </div>
+
+  <!-- Pickup & Delivery modal (universal) -->
+  <div class="dad-mod wide" id="dadLocMod" role="dialog" aria-modal="true" aria-labelledby="dadLocT" onclick="if(event.target===this)dadCloseLocations()">
+    <div class="dad-mod-c">
+      <button type="button" class="dad-mod-x" onclick="dadCloseLocations()" aria-label="Close">&times;</button>
+      <h3 id="dadLocT">Pickup &amp; Delivery</h3>
+      <p>We run multiple smaller storage locations instead of one large warehouse and focus on selling online. That keeps our costs low so our prices stay low. Every pickup is by appointment only, so you always get a time that works.</p>
+      <div class="dad-loc-l">
+        <div class="dad-loc"><b>Location 1 &middot; Burdette St, Richmond</b><span class="addr">1231 Burdette St, Richmond, BC</span>
+          <ul><li>By appointment only &mdash; book through Contact Us before visiting.</li><li>Furniture, bins and larger items. Bin codes (B__) on listings match this location.</li><li>Bring a vehicle that fits the item; bring help for heavy or bulky pieces.</li></ul>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=1231+Burdette+St+Richmond+BC" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>
+        <div class="dad-loc"><b>Location 2 &middot; Rover Rd, Richmond</b><span class="addr">16020 Rover Rd, Richmond, BC</span>
+          <ul><li>By appointment only &mdash; book through Contact Us before visiting.</li><li>Near North Fraser Storage, North East Richmond.</li><li>Same-day pickup can often be arranged for small items.</li></ul>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=16020+Rover+Rd+Richmond+BC" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>
+        <div class="dad-loc"><b>Bridgeport SkyTrain Station (small items)</b><span class="addr">Bridgeport Station, Richmond, BC</span>
+          <ul><li>Free transit-friendly meetup for small, easy-to-carry items only.</li><li>No extra charge. Arrange a time through Contact Us.</li></ul>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Bridgeport+Station+Richmond+BC" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>
+        <div class="dad-loc"><b>Delivery &middot; Lower Mainland</b><span class="addr">Vancouver, Richmond, Burnaby, Surrey, New Westminster, Coquitlam, Delta, Langley, North &amp; West Vancouver</span>
+          <ul><li>Delivery is available at an extra cost. Exact rate confirmed with your delivery quote.</li></ul></div>
+      </div>
+      <div class="dad-mod-acts"><button type="button" class="dad-ibtn" onclick="dadCloseLocations();dadContact('North East Richmond / Bridgeport Pickup')">Book a Pickup</button><button type="button" class="dad-ibtn sec" onclick="dadCloseLocations();dadContact('Delivery Quote')">Get a Delivery Quote</button></div>
+    </div>
+  </div>
+
+  <!-- Submit a Deal modal -->
+  <div class="dad-mod wide" id="dadDealMod" role="dialog" aria-modal="true" aria-labelledby="dadSdT" onclick="if(event.target===this)dadCloseDeal()">
+    <div class="dad-mod-c">
+      <button type="button" class="dad-mod-x" onclick="dadCloseDeal()" aria-label="Close">&times;</button>
+      <h3 id="dadSdT">Submit a Deal</h3>
+      <p>Found a great local deal? Share it with the community. Every deal is reviewed before it is posted so the board stays helpful and spam-free.</p>
+      <form id="dadDealForm" onsubmit="return dadSendDeal(event)">
+        <input type="text" name="website_url" class="dad-hp" tabindex="-1" autocomplete="off">
+        <div class="dad-fld"><label for="dadSdTitle">Deal Name *</label><input id="dadSdTitle" name="title" type="text" required maxlength="90" placeholder="e.g. Half-price pizza Thursdays"></div>
+        <div class="dad-fld"><label for="dadSdSum">Short Summary *</label><textarea id="dadSdSum" name="summary" rows="2" required maxlength="220" placeholder="What is the deal and what does it save?"></textarea></div>
+        <div class="dad-row2">
+          <div class="dad-fld"><label for="dadSdCity">City *</label><select id="dadSdCity" name="city" required><option>Vancouver</option><option>Richmond</option><option>Burnaby</option><option>Surrey</option><option>New Westminster</option><option>Coquitlam</option><option>Delta</option><option>Langley</option><option>North Vancouver</option><option>West Vancouver</option><option>Port Coquitlam</option><option>Port Moody</option><option>Maple Ridge</option><option>White Rock</option><option>Online</option></select></div>
+          <div class="dad-fld"><label for="dadSdType">Type *</label><select id="dadSdType" name="type" required><option>Food</option><option>Dining Out</option><option>Experiences</option><option>Clothes &amp; Fashion</option><option>Tools &amp; Home</option><option>Furniture &amp; Home Goods</option><option>Kids &amp; Family</option><option>Beauty &amp; Wellness</option><option>Pets</option><option>Automotive</option><option>Services</option><option>Other</option></select></div>
+        </div>
+        <div class="dad-fld"><label for="dadSdUrl">Link to Full Details (optional)</label><input id="dadSdUrl" name="url" type="url" placeholder="https://"></div>
+        <div class="dad-fld"><label for="dadSdNotes">Details *</label><textarea id="dadSdNotes" name="details" rows="2" required placeholder="Where, when, promo code, until when..."></textarea></div>
+        <div class="dad-row2">
+          <div class="dad-fld"><label for="dadSdName">Your Name (optional)</label><input id="dadSdName" name="name" type="text"></div>
+          <div class="dad-fld"><label for="dadSdEmail">Your Email (optional)</label><input id="dadSdEmail" name="email" type="email" placeholder="For updates about your deal"></div>
+        </div>
+        <button type="submit" class="dad-ibtn" style="width:100%;justify-content:center;padding:12px">Submit Deal for Review</button>
+        <p class="dad-c-note">Deals are checked for accuracy and safety before posting. Thank you for sharing!</p>
+        <div class="dad-c-ok" id="dadDealOk" style="margin-top:12px"><strong>Thanks for sharing!</strong> Your deal was sent for review and will appear on the board once approved.</div>
+      </form>
+    </div>
+  </div>
 </div>
 <style>
 #dadResults{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:4px 0 8px}
@@ -291,13 +378,68 @@
 @media (max-width:1100px){#dadResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (max-width:900px){#dadResults{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#dadResults p.hl-product-list-product-name{font-size:13.5px!important;line-height:1.35!important;margin:10px 11px 4px!important}#dadResults p.hl-product-list-product-price{font-size:16.5px!important}#dadResults .ecomm-price-desktop-container{padding:2px 11px 0!important}}
 @media (max-width:480px){#dadResults{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+<style>
+/* ===== v8 additions: categories, deal board, alerts, pickup modal ===== */
+.dad-cats{max-width:1240px;margin:18px auto 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 24px 4px;justify-content:flex-start}
+.dad-cats::-webkit-scrollbar{display:none}
+@media(min-width:1100px){.dad-cats{justify-content:center}}
+.dad-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--d-line);color:var(--d-ink);font-family:var(--d-fh);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s ease}
+.dad-chip:hover{border-color:#93C5FD;color:var(--d-blue2)}
+.dad-chip.on{background:var(--d-navy);border-color:var(--d-navy);color:#fff}
+.dad-chip b{font-weight:800;font-size:12px;background:#EFF6FF;color:var(--d-blue2);padding:2px 7px;border-radius:999px}
+.dad-chip.on b{background:rgba(255,255,255,.16);color:#fff}
+.dad-db{background:#fff;padding:60px 24px 64px;border-top:1px solid var(--d-line)}
+.dad-db-in{max-width:1240px;margin:0 auto}
+.dad-db-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:22px 0 24px}
+.dad-db-bar select{border:1px solid #CBD5E1;border-radius:10px;padding:9px 12px;font-family:var(--d-fb);font-size:14px;color:var(--d-ink);background:#fff}
+.dad-db-bar label{font-family:var(--d-fh);font-weight:700;font-size:13px;color:var(--d-mut);margin-right:2px}
+.dad-deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dad-deal{border:1px solid var(--d-line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.dad-deal:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.08);border-color:#BFDBFE}
+.dad-deal-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dad-deal-type{font-family:var(--d-fh);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px}
+.dad-deal-city{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--d-mut)}
+.dad-deal h3{font-family:var(--d-fh);font-size:16.5px;font-weight:800;color:var(--d-ink);margin:0;line-height:1.3}
+.dad-deal p{font-size:14px;line-height:1.5;color:var(--d-mut);margin:0;flex:1}
+.dad-deal-a{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
+.dad-deal-a:hover{color:var(--d-navy)}
+.dad-alert{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(68,125,255,.25),transparent 70%),linear-gradient(160deg,#0B1D59 0%,#143299 100%);padding:56px 24px}
+.dad-alert-in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.dad-alert h2{font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:-.02em}
+.dad-alert h2 span{color:var(--d-gold)}
+.dad-alert p{color:rgba(255,255,255,.86);font-size:15px;line-height:1.6;margin:0}
+.dad-alert form{background:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(4,12,42,.3)}
+.dad-alert .dad-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dad-loc-l{display:grid;gap:14px;margin-bottom:6px}
+.dad-loc{border:1px solid var(--d-line);border-radius:14px;padding:14px 16px;background:#F8FAFC}
+.dad-loc b{display:block;font-family:var(--d-fh);font-size:15px;font-weight:800;color:var(--d-ink)}
+.dad-loc .addr{display:block;font-size:13.5px;color:var(--d-ink);margin:3px 0 6px}
+.dad-loc ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--d-mut)}
+.dad-loc a{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-family:var(--d-fh);font-weight:700;font-size:13px;color:var(--d-blue2);text-decoration:none}
+.dad-loc a:hover{color:var(--d-navy)}
+.dad-mod.wide .dad-mod-c{max-width:600px}
+@media(max-width:900px){.dad-deals{grid-template-columns:repeat(2,minmax(0,1fr))}.dad-alert-in{grid-template-columns:1fr}}
+@media(max-width:600px){.dad-deals{grid-template-columns:1fr}.dad-db{padding:44px 16px}.dad-alert{padding:44px 16px}.dad-alert .dad-row2{grid-template-columns:1fr}.dad-cats{padding:2px 14px 4px}}
 </style>
 <script>
 (function(){
   /* Paste your GHL Inbound Webhook URL here once created in GHL Workflows for instant LeadConnector phone alerts */
-  var GHL_WEBHOOK_URL='';
+  var GHL_WEBHOOK_URL=''; /* Apps Script web app URL (form submissions -> master sheet + email alerts) */
+  var SHEET_HOOK='';
   var FURN=['table','desk','chair','bookshelf','shelf','sofa','couch','dresser','cabinet','bed','bench','stool','rattan','wood','teak','nightstand','coffee table','dining','bookcase','ottoman','tv stand','coat stand','wardrobe','armchair','recliner','futon','mattress','bed frame'];
   var LABELS={all:'All Deals',furniture:'Furniture',other:'Household & More',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
+  /* Category browser (chips). First match wins is NOT used: an item can be in several categories. */
+  var CATS=[
+    ['antiques','Antiques & Collectibles',['antique','vintage','collectible','collectibles','figurine','porcelain','china','crystal','brass','art','painting','print','sculpture','krystonia','clock','silver','teapot','trophy','coin','statue','decor piece','ornament']],
+    ['kitchen','Kitchen & Dining',['kitchen','cookware','pot','pan ','pans','dish','plate','bowl','mug','glassware','cutlery','appliance','coffee maker','kettle','thermos','thermometer','bakeware','serving','tray','utensil','cake','jar','canister','barware','wine']],
+    ['tools','Tools & DIY',['tool','drill','wrench','hammer','saw','screwdriver','toolbox','ladder','hardware','garden','lawn','mower','shop vac','workbench']],
+    ['kids','Kids & Toys',['toy','toys','kids','children','baby','doll','lego','game','puzzle','plush','stroller','crib']],
+    ['sports','Sports & Outdoors',['bike','bicycle','sport','camping','tent','skate','ski','hockey','golf','fishing','yoga','weights','dumbbell','exercise','treadmill']],
+    ['electronics','Electronics & Media',['tv','television','monitor','speaker','audio','stereo','camera','laptop','computer','console','gaming','headphone','microphone','dvd','cd','record','router','tablet','printer','vacuum','microwave','fridge','freezer','heater','fan ','blender','air fryer']],
+    ['decor','Decor & Home',['lamp','mirror','rug','carpet','curtain','vase','frame','cushion','pillow','bedding','linen','blanket','throw','sconce','chandelier','planter','basket','towel']],
+    ['fashion','Clothing & Accessories',['jacket','coat','shirt','pants','dress','skirt','sweater','shoes','boots','sneaker','bag','purse','wallet','scarf','hat','jewelry','necklace','bracelet','ring','watch','sunglass','sunglasses','belt','shoe']]
+  ];
+  function catsOf(txt){var out=[];if(isFurniture(txt)) out.push('furniture');CATS.forEach(function(c){if(c[2].some(function(k){return txt.indexOf(k)>-1;})) out.push(c[0]);});if(!out.length) out.push('other');return out;}
   var curCode='';
   function isFurniture(txt){return FURN.some(function(k){return txt.indexOf(k)>-1;});}
   function getWraps(){
@@ -369,8 +511,10 @@
         var name=p.name||'';
         var amount=Number(p.amount)||0;
         var cmp=p.compareAtPrice==null?null:Number(p.compareAtPrice);
-        return {id:p._id,name:name,price:amount,cmp:(cmp&&cmp>amount)?cmp:null,img:p.image||'',url:base+p._id,
+        var it={id:p._id,name:name,price:amount,cmp:(cmp&&cmp>amount)?cmp:null,img:p.image||'',url:base+p._id,
           txt:(name+' '+stripHtml(p.description)).toLowerCase(),nameL:name.toLowerCase()};
+        it.cats=catsOf(it.txt);
+        return it;
       });
       return ALL;
     })['catch'](function(e){LOADING=null;throw e;});
@@ -442,6 +586,7 @@
         else if(f==='free') ok=(it.price===0);
         else if(f==='furniture') ok=isFurniture(it.txt);
         else if(f==='other') ok=!isFurniture(it.txt);
+        else if(f==='fashion'||f==='electronics'||f==='decor'||f==='sports'||f==='kids'||f==='tools'||f==='kitchen'||f==='antiques') ok=it.cats.indexOf(f)>-1;
         if(ok && ql) ok=(it.txt.indexOf(ql)>-1);
         if(ok){ html.push(cardHTML(it)); total++; }
       });
@@ -529,14 +674,100 @@
     if(GHL_WEBHOOK_URL){
       fetch(GHL_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
     }
+    if(SHEET_HOOK){
+      var sp={form:'contact',topic:payload.topic,name:payload.name,email:payload.email,message:payload.message};
+      fetch(SHEET_HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sp)}).catch(function(){});
+    }
     form.reset();
     form.style.display='none';
     document.getElementById('dadCOk').style.display='block';
     return false;
   };
+  /* ---------- v8: category chip bar ---------- */
+  function postJSON(url,obj){
+    return fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)});
+  }
+  function buildChips(){
+    var host=document.getElementById('dadCats'); if(host) return;
+    var anchor=document.getElementById('store-product-list-ZGEkzefx6u'); if(!anchor) return;
+    var top=anchor; while(top.parentElement && top.parentElement.children.length===1) top=top.parentElement;
+    host=document.createElement('div'); host.className='dad-cats'; host.id='dadCats';
+    host.innerHTML='<button type="button" class="dad-chip on" data-f="all">All</button>'+
+      ['furniture','antiques','kitchen','tools','kids','sports','electronics','decor','fashion','other'].map(function(k){var lb=k==='other'?'Household & More':(k==='furniture'?'Furniture':(CATS.filter(function(c){return c[0]===k;})[0]||[0,LABELS.other])[1]);return '<button type="button" class="dad-chip" data-f="'+k+'"><span>'+lb+'</span><b style="display:none"></b></button>';}).join('');
+    top.parentNode.insertBefore(host,top);
+    host.addEventListener('click',function(ev){
+      var b=ev.target.closest('.dad-chip'); if(!b) return;
+      host.querySelectorAll('.dad-chip').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var f=b.getAttribute('data-f');
+      document.querySelectorAll('.dad-nav a').forEach(function(x){x.classList.remove('on');});
+      var na=document.querySelector('.dad-nav a[data-f="all"]'); if(na&&f==='all') na.classList.add('on');
+      var q=(document.getElementById('dadQ')||{}).value||'';
+      applyFilter(f, f==='all'?'':q);
+      var sec=document.getElementById('available-now'); if(sec) sec.scrollIntoView({behavior:'smooth'});
+    });
+    loadAll().then(function(list){
+      var n={all:list.length};
+      list.forEach(function(it){it.cats.forEach(function(c){n[c]=(n[c]||0)+1;});});
+      host.querySelectorAll('.dad-chip').forEach(function(b){var k=b.getAttribute('data-f');var c=n[k]||0;var el=b.querySelector('b');el.textContent=c;el.style.display='inline-block';});
+    })['catch'](function(){});
+  }
+  /* ---------- v8: pickup & delivery modal ---------- */
+  window.dadLocations=function(){var m=document.getElementById('dadLocMod'); if(m) m.classList.add('open');};
+  window.dadCloseLocations=function(){var m=document.getElementById('dadLocMod'); if(m) m.classList.remove('open');};
+  /* ---------- v8: local deal board ---------- */
+  var DEALS=null;
+  window.dadRenderDeals=function(){
+    var box=document.getElementById('dadDeals'); if(!box) return;
+    function draw(){
+      var city=(document.getElementById('dadDbCity')||{}).value||'';
+      var type=(document.getElementById('dadDbType')||{}).value||'';
+      var today=new Date().toISOString().slice(0,10);
+      var list=(DEALS||[]).filter(function(d){return !d.until || d.until>=today;}).filter(function(d){return (!city||d.city===city)&&(!type||d.type===type);});
+      if(!list.length){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:#475569">No deals posted here yet. Know a great one? <button type="button" class="dad-faq-link" onclick="dadSubmitDeal()">Submit it</button>.</div>';return;}
+      box.innerHTML=list.map(function(d){
+        return '<article class="dad-deal"><div class="dad-deal-top"><span class="dad-deal-type">'+esc(d.type||'Other')+'</span><span class="dad-deal-city"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+esc(d.city||'')+'</span></div>'+
+          '<h3>'+esc(d.title||'')+'</h3><p>'+esc(d.summary||'')+'</p>'+
+          (d.url?'<a class="dad-deal-a" href="'+esc(d.url)+'" target="_blank" rel="noopener nofollow">View full details &rarr;</a>':'')+
+          '</article>';
+      }).join('');
+    }
+    if(DEALS){draw();return;}
+    box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#475569">Loading deals\u2026</div>';
+    fetch('https://cdn.jsdelivr.net/gh/HHS604/dad-site@main/deals.json?b='+Math.floor(Date.now()/300000),{credentials:'omit'}).then(function(r){return r.json();}).then(function(d){
+      DEALS=d.deals||[];
+      var sel=document.getElementById('dadDbCity');var cities={};DEALS.forEach(function(x){if(x.city)cities[x.city]=1;});
+      Object.keys(cities).sort().forEach(function(c){var o=document.createElement('option');o.textContent=c;o.value=c;sel.appendChild(o);});
+      draw();
+    })['catch'](function(){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:#475569">Deals are loading. Please check back shortly.</div>';});
+  };
+  window.dadSubmitDeal=function(){var f=document.getElementById('dadDealForm');var ok=document.getElementById('dadDealOk');if(f){f.style.display='block';f.reset();}if(ok)ok.style.display='none';document.getElementById('dadDealMod').classList.add('open');};
+  window.dadCloseDeal=function(){document.getElementById('dadDealMod').classList.remove('open');};
+  window.dadSendDeal=function(ev){
+    if(ev) ev.preventDefault();
+    var f=document.getElementById('dadDealForm');
+    if(f.website_url.value) return false;
+    var d={form:'deal',title:f.title.value.trim(),summary:f.summary.value.trim(),city:f.city.value,dtype:f.type.value,url:f.url.value.trim(),details:f.details.value.trim(),name:f.name.value.trim(),email:f.email.value.trim()};
+    if(SHEET_HOOK) postJSON(SHEET_HOOK,d)['catch'](function(){});
+    f.style.display='none';document.getElementById('dadDealOk').style.display='block';
+    return false;
+  };
+  /* ---------- v8: email stock alerts ---------- */
+  window.dadJoinAlerts=function(ev){
+    if(ev) ev.preventDefault();
+    var f=document.getElementById('dadAlertForm');
+    if(f.website_url.value) return false;
+    var d={form:'email',first_name:f.first_name.value.trim(),email:f.email.value.trim(),seeking:f.seeking.value.trim()};
+    if(SHEET_HOOK) postJSON(SHEET_HOOK,d)['catch'](function(){});
+    f.reset();document.getElementById('dadAlertOk').style.display='block';
+    return false;
+  };
+  /* ---------- v8: contact form -> sheet hook (email + phone notification) ---------- */
   document.addEventListener('keydown',function(ev){
-    if(ev.key==='Escape'){dadCloseMod();dadCloseContact();}
+    if(ev.key==='Escape'){dadCloseMod();dadCloseContact();dadCloseLocations();dadCloseDeal();}
   });
+  buildChips();
+  if(document.getElementById('dadDealBoard') || document.getElementById('dad-deal-board')){ var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){dadRenderDeals();io.disconnect();}});}):null; if(io) io.observe(document.getElementById('dad-deal-board')); else dadRenderDeals(); }
   document.querySelectorAll('.dad [data-f]').forEach(function(el){
     el.addEventListener('click',function(ev){
       ev.preventDefault();
