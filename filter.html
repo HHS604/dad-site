@@ -97,6 +97,12 @@
 .dad-ti span{display:block;font-size:12.5px;color:var(--d-mut);margin-top:2px;line-height:1.35}
 @media(max-width:1024px){.dad-trust-in{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.dad-trust-in{grid-template-columns:1fr;gap:12px;padding:16px}}
+.dad-host{display:block;width:100%}
+.ec-filter-headline,.filter-item-wrapper .filter-text{font-family:inherit;font-weight:700;color:#0b1f5c}
+.filter-item-wrapper{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-item-wrapper .ec-filter-item{border:1.5px solid #dfe5f1;border-radius:999px;padding:7px 14px;background:#fff;color:#0b1f5c;font-weight:600}
+.filter-item-wrapper .ec-filter-item:hover{border-color:#ffc20e;background:#fff8dd}
+.ec-sort-inline{color:#0b1f5c}
 </style>
 <div class="dad-trust">
   <div class="dad-trust-in">
@@ -426,6 +432,29 @@
   /* Paste your GHL Inbound Webhook URL here once created in GHL Workflows for instant LeadConnector phone alerts */
   var GHL_WEBHOOK_URL=''; /* Apps Script web app URL (form submissions -> master sheet + email alerts) */
   var SHEET_HOOK='https://script.google.com/macros/s/AKfycbyMe0VjtzKgLm6WdtiagdPnFygp0E9c8tY0bLv69syEpiyIu-IpgjrM7q74BNltPFfc/exec';
+
+  /* ---------- v10: keep our content alive when GHL re-renders the block ---------- */
+  (function stabilize(){
+    var host=document.getElementById('dadHost');
+    if(!host){host=document.createElement('div');host.id='dadHost';host.className='dad-host';}
+    function mountSec(){var m=document.getElementById('dad-mount-filter');if(!m)return null;var s=m;for(var i=0;i<10&&s&&!/c-section/.test(s.className||'');i++)s=s.parentElement;return s||m;}
+    function place(){var s=mountSec();if(s&&s.parentNode){if(host.nextElementSibling!==s||host.parentNode!==s.parentNode)s.parentNode.insertBefore(host,s);return true;}
+      var m=document.getElementById('dad-mount-filter');if(m&&m.parentNode){m.parentNode.appendChild(host);return true;}return false;}
+    var m0=document.getElementById('dad-mount-filter');
+    if(m0&&!host.parentNode){var s0=mountSec();if(s0&&s0.parentNode)s0.parentNode.insertBefore(host,s0);}
+    while(m0&&m0.firstChild){host.appendChild(m0.firstChild);}
+    if(!window.__dadMO){
+      var mo=new MutationObserver(function(){
+        clearTimeout(window.__dadMOt);
+        window.__dadMOt=setTimeout(function(){
+          if(!place()&&!host.isConnected)document.body.appendChild(host);
+          if(!document.getElementById('dadCats')){clearTimeout(window.__dadCT);window.__dadCT=setTimeout(function(){try{buildChips();}catch(e){}},700);}
+        },120);
+      });
+      mo.observe(document.body,{childList:true,subtree:true});
+      window.__dadMO=mo;
+    }
+  })();
   var FURN=['table','desk','chair','bookshelf','shelf','sofa','couch','dresser','cabinet','bed','bench','stool','rattan','wood','teak','nightstand','coffee table','dining','bookcase','ottoman','tv stand','coat stand','wardrobe','armchair','recliner','futon','mattress','bed frame'];
   var LABELS={all:'All Deals',furniture:'Furniture',other:'Household & More',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
   /* Category browser (chips). First match wins is NOT used: an item can be in several categories. */
