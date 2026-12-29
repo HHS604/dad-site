@@ -160,7 +160,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 <script>
 (function(){
   if(window.__dadBootFilter) return; window.__dadBootFilter=1; window.__dadFilterMounted=1;
-  var URL='https://raw.githubusercontent.com/HHS604/dad-site/main/filter.html?b='+Math.floor(Date.now()/300000);
+  var URL='https://raw.githubusercontent.com/HHS604/dad-site/main/filter.html?t='+Date.now()+'-'+Math.floor(Math.random()*1e6);
   var host=document.createElement('div');host.id='dadHost';host.className='dad-host';
   function inject(n){
     fetch(URL,{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
@@ -173,6 +173,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   var tries=0;(function wait(){if(document.body){if(host.parentNode!==document.body)document.body.appendChild(host);inject(0);}else if(tries++<80)setTimeout(wait,100);})();
   var reinj=0;setInterval(function(){
     if(host.parentNode!==document.body){try{document.body.appendChild(host);}catch(e){}}
+    if(window.__dadBootInject!==1)return;
     if(!document.getElementById('dad-deal-board')||!document.getElementById('dad-alerts')){
       if(reinj++<8){['dadCats','dadResults','dadActiveBar','dadEmpty'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});
         var old=document.querySelectorAll('#dadFilterBox');for(var i=0;i<old.length;i++)old[i].remove();
