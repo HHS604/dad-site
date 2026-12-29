@@ -795,3 +795,42 @@
   setInterval(syncCart, 1500);
 })();
 </script>
+
+<script id="dadRevAllJS">
+(function(){
+if(window.__dadRvAll)return;window.__dadRvAll=1;
+var B='https://raw.githubusercontent.com/HHS604/dad-site/main/reviews/r';
+var IMG=[];for(var i=1;i<=23;i++)IMG.push(B+(i<10?'0':'')+i+'.jpg');
+function card(u){return '<div style="flex:0 0 auto;width:250px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;position:relative" onclick="window.open(\''+u+'\',\'_blank\')"><img loading="lazy" src="'+u+'" alt="Facebook review" style="display:block;width:250px;height:212px;object-fit:contain;object-position:top;background:#fff"></div>';}
+function row(dir){var h='';for(var i=0;i<IMG.length;i++)h+=card(IMG[i]);return '<div style="display:flex;gap:14px;width:max-content;padding:10px 7px;animation:dadRvMove 90s linear infinite'+(dir?';animation-direction:reverse':'')+'">'+h+h+'</div>';}
+function build(){
+ if(document.getElementById('dadRevsAll'))return;
+ if(!document.getElementById('dadRvCss')){var st=document.createElement('style');st.id='dadRvCss';
+  st.textContent='@keyframes dadRvMove{to{transform:translateX(-50%)}}.dad-rvb{max-width:1200px;margin:40px auto;background:#09153E;color:#fff;border-radius:16px;overflow:hidden;padding:16px 0}'
+  +'.dad-rvb .rh{text-align:center;font:700 13px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FBC815;margin-bottom:12px}'
+  +'.dad-rvb .row{display:flex;gap:14px;width:max-content;padding:0 7px;animation:dadRvMove 70s linear infinite}.dad-rvb:hover .row{animation-play-state:paused}'
+  +'.dad-rvb .row>div:after{content:"Facebook review";position:absolute;right:8px;top:8px;background:#FBC815;color:#09153E;font:700 10px/1 "Plus Jakarta Sans",Inter,sans-serif;padding:5px 7px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}'
+  +'.dad-rvb .more{display:flex;justify-content:center;margin-top:14px}.dad-rvb button{background:#FBC815;color:#09153E;border:0;border-radius:999px;padding:11px 22px;font:700 15px "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer}'
+  +'#dadRevsAll{position:fixed;inset:0;z-index:2147483000;background:#09153E;overflow:auto;padding:18px 0 40px;display:none}#dadRevsAll.on{display:block}'
+  +'#dadRevsAll .hd{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto 6px;padding:0 16px}#dadRevsAll h2{margin:0;font:800 26px "Plus Jakarta Sans",Inter,sans-serif;color:#fff}#dadRevsAll h2 span{color:#FBC815}'
+  +'#dadRevsAll .hd button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;font:700 14px "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer}'
+  +'#dadRevsAll .sb{max-width:1200px;margin:0 auto 18px;padding:0 16px;color:#CBD5E1;font:400 15px Inter,sans-serif}'
+  +'@media(prefers-reduced-motion:reduce){#dadRvAllJS *,#dadRevsAll *{animation:none!important}}';
+  document.head.appendChild(st);}
+ var w=document.createElement('div');w.id='dadRevsAll';w.className='dad-rvb';
+ w.innerHTML='<div class="rh">&#9733; 23 five-star reviews on Facebook</div><div class="row">'+row(0).replace(/^<div style="([^"]*)"/,'<div style="$1"').replace('display:flex;gap:14px;width:max-content;padding:10px 7px;','display:flex;gap:14px;width:max-content;padding:0 7px;')+'</div><div class="more"><button type="button" onclick="dadRevsAllOpen()">See all 23 reviews &rarr;</button></div>';
+ var ft=document.getElementById('section-XaYU6EW7oT');
+ if(ft&&ft.parentNode)ft.parentNode.insertBefore(w,ft);else document.body.appendChild(w);
+ setTimeout(function(){if(!w.offsetHeight)document.body.appendChild(w);},2500);
+ var m=document.createElement('div');m.id='dadRevsAll';
+ m.innerHTML='<div class="hd"><h2>Buyer reviews <span>&#9733;</span></h2><button type="button" onclick="dadRevsAllClose()">&#10005; Close</button></div><div class="sb">23 verified Facebook reviews from Kev Deals. Click any review to open it full size. Serving Richmond and the Lower Mainland.</div>'+row(0)+row(1)+'<div style="text-align:center;margin-top:24px"><button type="button" style="background:#FBC815;color:#09153E;border:0;border-radius:999px;padding:11px 22px;font:700 15px Inter,sans-serif;cursor:pointer" onclick="dadRevsAllClose()">Back to shopping</button></div>';
+ m.querySelectorAll('.row,div[style*=animation]').forEach(function(r){r.style.animation='dadRvMove 90s linear infinite';});
+ document.body.appendChild(m);
+}
+window.dadRevsAllOpen=function(e){if(e)e.preventDefault();var m=document.getElementById('dadRevsAll');if(!m)return false;m.classList.add('on');document.body.style.overflow='hidden';if(history.replaceState)history.replaceState(null,'','#reviews');return false;};
+window.dadRevsAllClose=function(){var m=document.getElementById('dadRevsAll');if(m){m.classList.remove('on');document.body.style.overflow='';}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.dadRevsAllClose();});
+function go(){build();setTimeout(build,3000);}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+})();
+</script>

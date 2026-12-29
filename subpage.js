@@ -86,7 +86,7 @@
     m.classList.add('on');document.body.classList.add('dad-lock');if(history.replaceState)history.replaceState(null,'','#reviews');return false;};
   window.dadRevsClose=function(){var m=document.getElementById('dadRevAll');if(m){m.classList.remove('on');document.body.classList.remove('dad-lock');}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
   function revBanner(){
-    if(!isProduct||document.getElementById('dadRevs'))return;
+    if(document.getElementById('dadRevs'))return;
     var d=document.createElement('div');d.id='dadRevs';d.className='dad-rev';
     d.innerHTML='<div class="rh">&#9733; '+RIMG.length+' five-star reviews on Facebook</div>'+row()+'<div class="more"><button type="button" class="dad-cta2" onclick="dadRevsOpen(event)">See all '+RIMG.length+' reviews &rarr;</button></div>';
     var rel=null,ss=document.querySelectorAll('section');
@@ -243,5 +243,6 @@
   ready(function(){
     document.body.classList.add('dad-sub');
     style(); installFallbacks(); modals(); pages(); footer(); loadHeader();
+    if(!isProduct){revBanner();var hk2=0;hk2=setInterval(function(){revBanner();if(++hk2>15)clearInterval(hk2);},700);}
   });
 })();
