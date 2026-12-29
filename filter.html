@@ -817,7 +817,7 @@ function build(){
   +'#dadRevsAll .sb{max-width:1200px;margin:0 auto 18px;padding:0 16px;color:#CBD5E1;font:400 15px Inter,sans-serif}'
   +'@media(prefers-reduced-motion:reduce){#dadRvAllJS *,#dadRevsAll *{animation:none!important}}';
   document.head.appendChild(st);}
- var w=document.createElement('div');w.id='dadRevsAll';w.className='dad-rvb';
+ var w=document.createElement('div');w.id='dadRevsShop';w.className='dad-rvb';
  w.innerHTML='<div class="rh">&#9733; 23 five-star reviews on Facebook</div><div class="row">'+row(0).replace(/^<div style="([^"]*)"/,'<div style="$1"').replace('display:flex;gap:14px;width:max-content;padding:10px 7px;','display:flex;gap:14px;width:max-content;padding:0 7px;')+'</div><div class="more"><button type="button" onclick="dadRevsAllOpen()">See all 23 reviews &rarr;</button></div>';
  var ft=document.getElementById('section-XaYU6EW7oT');
  if(ft&&ft.parentNode)ft.parentNode.insertBefore(w,ft);else document.body.appendChild(w);
