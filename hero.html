@@ -172,6 +172,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   }
   var tries=0;(function wait(){if(document.body){if(host.parentNode!==document.body)document.body.appendChild(host);inject(0);}else if(tries++<80)setTimeout(wait,100);})();
   var reinj=0;setInterval(function(){
+    try{Array.prototype.forEach.call(document.querySelectorAll('.c-custom-code .dad,.c-custom-code .dad-trust,#dad-mount-hero .dad,#dad-mount-hero .dad-trust,#dadHost > .dad-trust,#dadHost > style:not(#dadFilterBox style)'),function(e){e.remove();});}catch(e){}
     if(host.parentNode!==document.body){try{document.body.appendChild(host);}catch(e){}}
     if(window.__dadBootInject!==1)return;
     if(!document.getElementById('dad-deal-board')||!document.getElementById('dad-alerts')){
