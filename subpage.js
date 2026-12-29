@@ -64,7 +64,7 @@
     '.dad-rev .tr{display:flex;gap:14px;width:max-content;padding:0 7px;animation:dadRev 70s linear infinite}'+
     '.dad-rev:hover .tr,.dad-rvw .tr:hover{animation-play-state:paused}'+
     '.dad-rv{flex:0 0 auto;width:250px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;position:relative}'+
-    '.dad-rv img{display:block;width:100%;height:212px;object-fit:cover;object-position:top}'+
+    '.dad-rv img{display:block;width:100%!important;height:230px!important;max-height:none!important;object-fit:cover!important;object-position:top center!important;margin:0!important;border-radius:0!important}'+
     '.dad-rv:after{content:"Facebook review";position:absolute;right:8px;top:8px;background:var(--d-gold);color:var(--d-navy);font:700 10px/1 var(--d-fh);padding:5px 7px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}'+
     '.dad-rev .more{display:flex;justify-content:center;margin-top:14px}'+
     '.dad-cta2{background:var(--d-gold);color:var(--d-navy);border:0;border-radius:999px;padding:11px 22px;font:700 15px var(--d-fh);cursor:pointer}.dad-cta2:hover{background:var(--d-gold-h)}'+
@@ -91,7 +91,8 @@
     d.innerHTML='<div class="rh">&#9733; '+RIMG.length+' five-star reviews on Facebook</div>'+row()+'<div class="more"><button type="button" class="dad-cta2" onclick="dadRevsOpen(event)">See all '+RIMG.length+' reviews &rarr;</button></div>';
     var rel=null,ss=document.querySelectorAll('section');
     for(var j=0;j<ss.length;j++){if(/You may also like/i.test(ss[j].innerText||'')&&ss[j].id!=='section-XaYU6EW7oT'){rel=ss[j];break;}}
-    if(rel) rel.parentNode.insertBefore(d,rel); else document.body.appendChild(d);
+    var ft=document.getElementById('section-XaYU6EW7oT');
+    if(rel) rel.parentNode.insertBefore(d,rel); else if(ft&&ft.parentNode) ft.parentNode.insertBefore(d,ft); else document.body.appendChild(d);
     if(!document.getElementById('dadRevAll')){
       var m=document.createElement('div');m.id='dadRevAll';m.className='dad-rvw';
       m.innerHTML='<div class="hd"><h2>Buyer reviews <span>&#9733;</span></h2><button type="button" onclick="dadRevsClose()">&#10005; Close</button></div>'+
