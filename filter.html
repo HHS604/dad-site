@@ -212,7 +212,6 @@
           <li><a href="#available-now" data-f="free">Weekly Public Giveaways</a></li>
           <li><a href="#dad-deal-board" data-scroll="dad-deal-board">Deal Forum</a></li>
           <li><a href="#dad-alerts" data-scroll="dad-alerts">Get Stock Alerts</a></li>
-          <li><a href="#dad-community-perks" data-scroll="dad-community-perks">Community Perks</a></li>
         </ul>
       </div>
       <div>
@@ -267,7 +266,7 @@
               <option>North East Richmond / Bridgeport Pickup</option>
               <option>Large Donation Pickup</option>
               <option>Local Shelter / Charity Donation</option>
-              <option>Community Perks Partner Inquiry</option>
+              <option>Deal Forum - Submit a Deal</option>
             </select>
           </div>
           <div class="dad-fld"><label for="dadCName">Your Name</label><input id="dadCName" type="text" required placeholder="First &amp; last name"></div>
@@ -617,7 +616,7 @@
     document.getElementById('dadModQR').src='https://quickchart.io/qr?size=180&margin=1&dark=09153E&text='+encodeURIComponent(qrTarget);
     document.getElementById('dadModD').textContent=desc;
     var acts=document.getElementById('dadModA');
-    acts.innerHTML=(url?'<a class="dad-ibtn" href="'+url+'" target="_blank" rel="noopener">'+label+' &rarr;</a>':'')+'<button type="button" class="dad-ibtn'+(url?' sec':'')+'" onclick="dadCloseMod();dadContact(\'Community Perks Partner Inquiry\')">Ask About This Perk</button>';
+    acts.innerHTML=(url?'<a class="dad-ibtn" href="'+url+'" target="_blank" rel="noopener">'+label+' &rarr;</a>':'')+'<button type="button" class="dad-ibtn'+(url?' sec':'')+'" onclick="dadCloseMod();dadContact(\'Deal Forum - Submit a Deal\')">Ask About This Perk</button>';
     document.getElementById('dadMod').classList.add('open');
   };
   window.dadCopyCode=function(){
