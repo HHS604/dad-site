@@ -440,8 +440,8 @@
     var host=document.getElementById('dadHost');
     if(!host){host=document.createElement('div');host.id='dadHost';host.className='dad-host';}
     function mountSec(){var m=document.getElementById('dad-mount-filter');if(!m)return null;var s=m;for(var i=0;i<10&&s&&!/c-section/.test(s.className||'');i++)s=s.parentElement;return s||m;}
-    function place(){var s=mountSec();if(s&&s.parentNode){if(host.nextElementSibling!==s||host.parentNode!==s.parentNode)s.parentNode.insertBefore(host,s);return true;}
-      var m=document.getElementById('dad-mount-filter');if(m&&m.parentNode){m.parentNode.appendChild(host);return true;}return false;}
+    function place(){var s=mountSec();if(s&&s.parentNode){var p=s.parentNode;if(host.contains(s)){p.insertBefore(host,s.nextSibling);return true;}if(host.nextElementSibling!==s||host.parentNode!==p)p.insertBefore(host,s);return true;}
+      var m=document.getElementById('dad-mount-filter');if(m&&m.parentNode){m.parentNode.appendChild(host);return true;}return host.isConnected;}
     var m0=document.getElementById('dad-mount-filter');
     if(m0&&!host.parentNode){var s0=mountSec();if(s0&&s0.parentNode)s0.parentNode.insertBefore(host,s0);}
     while(m0&&m0.firstChild){host.appendChild(m0.firstChild);}

@@ -163,7 +163,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   var URL='https://raw.githubusercontent.com/HHS604/dad-site/main/filter.html?b='+Math.floor(Date.now()/300000);
   function mountSec(){var m=document.getElementById('dad-mount-filter');if(!m)return null;var s=m;for(var i=0;i<10&&s&&!/c-section/.test(s.className||'');i++)s=s.parentElement;return s||m;}
   var host=document.createElement('div');host.id='dadHost';host.className='dad-host';
-  function place(){var s=mountSec();if(s&&s.parentNode){if(host.nextElementSibling!==s||host.parentNode!==s.parentNode)s.parentNode.insertBefore(host,s);return true;}return host.isConnected;}
+  function place(){var s=mountSec();if(s&&s.parentNode){var p=s.parentNode;if(host.contains(s)){p.insertBefore(host,s.nextSibling);return true;}if(host.nextElementSibling!==s||host.parentNode!==p)p.insertBefore(host,s);return true;}return host.isConnected;}
   function inject(n){
     fetch(URL,{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
       var tpl=document.createElement('template');tpl.innerHTML=t;host.appendChild(tpl.content);window.__dadBootInject=1;
@@ -171,6 +171,10 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
       new MutationObserver(function(){clearTimeout(window.__dadMt);window.__dadMt=setTimeout(function(){if(!place()&&!host.isConnected)document.body.appendChild(host);},150);}).observe(document.body,{childList:true,subtree:true});
     })['catch'](function(){if((n||0)<10)setTimeout(function(){inject((n||0)+1);},3000);});
   }
-  var tries=0;(function wait(){if(mountSec()||document.querySelector('.c-section')){place();inject(0);}else if(tries++<80)setTimeout(wait,400);})();
+  var tries=0,reinj=0;(function wait(){if(mountSec()||document.querySelector('.c-section')){place();inject(0);}else if(tries++<80)setTimeout(wait,400);})();
+  setInterval(function(){try{if(!host.isConnected&&document.body)document.body.appendChild(host);}catch(e){}
+    if(!document.getElementById('dad-deal-board')||!document.getElementById('dad-alerts')){
+      if(reinj++<8){var d=host.querySelector('.dad');if(d)d.remove();var c=document.getElementById('dadCats');if(c)c.remove();window.__dadFilterMounted=0;inject(0);}
+    }},2000);
 })();
 </script>
