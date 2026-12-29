@@ -98,6 +98,7 @@
         '<div class="sb">'+RIMG.length+' verified Facebook reviews from Kev Deals. Click any review to open it full size. Serving Richmond and the Lower Mainland.</div>'+
         row()+row(' rev')+'<div class="more" style="text-align:center;margin-top:24px"><button type="button" class="dad-cta2" onclick="dadRevsClose()">Back to shopping</button></div>';
       document.body.appendChild(m);
+      if(/reviews/.test(location.hash)) window.dadRevsOpen();
     }
   }
   document.addEventListener('keydown',function(e){if(e.key==='Escape')window.dadRevsClose&&window.dadRevsClose();});
