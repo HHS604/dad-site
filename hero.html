@@ -160,6 +160,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 <script>
 (function(){
   if(window.__dadBootFilter) return; window.__dadBootFilter=1; window.__dadFilterMounted=1;
+  var _hm=document.getElementById('dad-mount-hero');if(_hm&&document.body&&_hm.parentNode!==document.body){try{document.body.insertBefore(_hm,document.body.firstChild);}catch(e){}}
   var URL='https://raw.githubusercontent.com/HHS604/dad-site/main/filter.html?t='+Date.now()+'-'+Math.floor(Math.random()*1e6);
   var host=document.createElement('div');host.id='dadHost';host.className='dad-host';
   function inject(n){
