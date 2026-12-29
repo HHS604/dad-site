@@ -439,23 +439,9 @@
   (function stabilize(){
     var host=document.getElementById('dadHost');
     if(!host){host=document.createElement('div');host.id='dadHost';host.className='dad-host';}
-    function mountSec(){var m=document.getElementById('dad-mount-filter');if(!m)return null;var s=m;for(var i=0;i<10&&s&&!/c-section/.test(s.className||'');i++)s=s.parentElement;return s||m;}
-    function place(){var s=mountSec();if(s&&s.parentNode){var p=s.parentNode;if(host.contains(s)){p.insertBefore(host,s.nextSibling);return true;}if(host.nextElementSibling!==s||host.parentNode!==p)p.insertBefore(host,s);return true;}
-      var m=document.getElementById('dad-mount-filter');if(m&&m.parentNode){m.parentNode.appendChild(host);return true;}return host.isConnected;}
+    try{if(host.parentNode!==document.body)document.body.appendChild(host);}catch(e){}
     var m0=document.getElementById('dad-mount-filter');
-    if(m0&&!host.parentNode){var s0=mountSec();if(s0&&s0.parentNode)s0.parentNode.insertBefore(host,s0);}
     while(m0&&m0.firstChild){host.appendChild(m0.firstChild);}
-    if(!window.__dadMO){
-      var mo=new MutationObserver(function(){
-        clearTimeout(window.__dadMOt);
-        window.__dadMOt=setTimeout(function(){
-          if(!place()&&!host.isConnected)document.body.appendChild(host);
-          if(!document.getElementById('dadCats')){clearTimeout(window.__dadCT);window.__dadCT=setTimeout(function(){try{buildChips();}catch(e){}},700);}
-        },120);
-      });
-      mo.observe(document.body,{childList:true,subtree:true});
-      window.__dadMO=mo;
-    }
   })();
   var FURN=['table','desk','chair','bookshelf','shelf','sofa','couch','dresser','cabinet','bed','bench','stool','rattan','wood','teak','nightstand','coffee table','dining','bookcase','ottoman','tv stand','coat stand','wardrobe','armchair','recliner','futon','mattress','bed frame'];
   var LABELS={all:'All Deals',furniture:'Furniture',other:'Household & More',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
