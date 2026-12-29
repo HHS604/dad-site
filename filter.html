@@ -88,7 +88,24 @@
   .dad-faq{padding:40px 16px}
   .dad-pass{flex-direction:column;text-align:center}
 }
+/* Trust Strip (sits below the product grid) */
+.dad-trust{background:#fff;border-bottom:1px solid var(--d-line);margin-top:36px}
+.dad-trust-in{max-width:1240px;margin:0 auto;padding:18px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dad-ti{display:flex;align-items:center;gap:12px}
+.dad-ti-ic{width:40px;height:40px;border-radius:11px;background:#EFF6FF;color:var(--d-blue2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dad-ti b{display:block;font-family:var(--d-fh);font-size:14px;font-weight:700;color:var(--d-ink);line-height:1.25}
+.dad-ti span{display:block;font-size:12.5px;color:var(--d-mut);margin-top:2px;line-height:1.35}
+@media(max-width:1024px){.dad-trust-in{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.dad-trust-in{grid-template-columns:1fr;gap:12px;padding:16px}}
 </style>
+<div class="dad-trust">
+  <div class="dad-trust-in">
+    <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Unique Finds</b><span>Quality secondhand pieces, many in like-new condition</span></div></div>
+    <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div><b>Delivery Available</b><span>Lower Mainland delivery, right to your door</span></div></div>
+    <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>By-Appointment Pickup</b><span>North East Richmond, plus Bridgeport Station for small items</span></div></div>
+    <div class="dad-ti"><div class="dad-ti-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><div><b>Local Shelter Support</b><span>Dedicated donations to Lower Mainland shelters</span></div></div>
+  </div>
+</div>
 <div class="dad">
   <section class="dad-perks" id="dad-community-perks" aria-labelledby="dad-perks-title">
     <div class="dad-m-in">
@@ -165,7 +182,7 @@
         <h2 id="dad-faq-title">Frequently Asked Questions</h2>
         <p>Everything you need to know about our rotating inventory, pickup, delivery, and local donations.</p>
       </div>
-      <details open><summary>Do you sell new items as well as secondhand finds?</summary><p>Yes. Our inventory includes a rotating mix of brand-new, open-box, and quality secondhand furniture and unique household finds. Because most items are one-of-a-kind, deals rarely repeat once an item is claimed.</p></details>
+      <details open><summary>What kind of items do you sell?</summary><p>A rotating mix of quality secondhand furniture, household finds and one-of-a-kind items. Many pieces are in like-new condition. Because most items are one-of-a-kind, deals rarely repeat once an item is claimed.</p></details>
       <details><summary>Where and when is local pickup available?</summary><p>Local pickup is by appointment in <strong>North East Richmond</strong>, near North Fraser Storage. Travelling by transit? We are happy to meet riders at <strong>Bridgeport SkyTrain Station</strong> for smaller, easy-to-carry items at no extra charge. Pickup is free; delivery is available across the Lower Mainland at an extra cost.</p></details>
       <details><summary>Where do you deliver in the Lower Mainland?</summary><p>We deliver across Metro Vancouver and the Lower Mainland, including Richmond, Vancouver, Burnaby, Surrey, New Westminster, Coquitlam, Delta, Langley, and the North Shore. <button type="button" class="dad-faq-link" onclick="dadContact('Delivery Quote')">Send us a quick message</button> for a delivery quote.</p></details>
       <details><summary>What payment methods do you accept?</summary><p>You can check out online directly through our store or pay via Interac e-Transfer. Exact e-Transfer instructions are shared privately at checkout and in your order confirmation.</p></details>
@@ -177,7 +194,7 @@
     <div class="dad-foot-in">
       <div>
         <img src="https://files.catbox.moe/f9gnuv.png" alt="Deals and Delivery Logo">
-        <p>Once-in-a-lifetime deals on new, open-box, and quality secondhand furniture and unique finds &mdash; with convenient delivery across Metro Vancouver and the Lower Mainland.</p>
+        <p>Once-in-a-lifetime deals on quality secondhand furniture, household finds and unique finds &mdash; with convenient delivery across Metro Vancouver and the Lower Mainland.</p>
       </div>
       <div>
         <h4>Shop &amp; Explore</h4>
@@ -280,7 +297,7 @@
   /* Paste your GHL Inbound Webhook URL here once created in GHL Workflows for instant LeadConnector phone alerts */
   var GHL_WEBHOOK_URL='';
   var FURN=['table','desk','chair','bookshelf','shelf','sofa','couch','dresser','cabinet','bed','bench','stool','rattan','wood','teak','nightstand','coffee table','dining','bookcase','ottoman','tv stand','coat stand','wardrobe','armchair','recliner','futon','mattress','bed frame'];
-  var LABELS={all:'All Available',furniture:'Furniture',other:'Unique Finds',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
+  var LABELS={all:'All Deals',furniture:'Furniture',other:'Household & More',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
   var curCode='';
   function isFurniture(txt){return FURN.some(function(k){return txt.indexOf(k)>-1;});}
   function getWraps(){
