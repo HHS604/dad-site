@@ -64,7 +64,7 @@
     '.dad-rev .tr{display:flex;gap:14px;width:max-content;padding:0 7px;animation:dadRev 70s linear infinite}'+
     '.dad-rev:hover .tr,.dad-rvw .tr:hover{animation-play-state:paused}'+
     '.dad-rv{flex:0 0 auto;width:250px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;position:relative}'+
-    '.dad-rv img{display:block;width:100%!important;height:230px!important;max-height:none!important;object-fit:cover!important;object-position:top center!important;margin:0!important;border-radius:0!important}'+
+    '.dad-rv img{display:block;width:100%!important;height:230px!important;max-height:none!important;object-fit:contain!important;object-position:top center!important;background:#fff!important;margin:0!important;border-radius:0!important}'+
     '.dad-rv:after{content:"Facebook review";position:absolute;right:8px;top:8px;background:var(--d-gold);color:var(--d-navy);font:700 10px/1 var(--d-fh);padding:5px 7px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}'+
     '.dad-rev .more{display:flex;justify-content:center;margin-top:14px}'+
     '.dad-cta2{background:var(--d-gold);color:var(--d-navy);border:0;border-radius:999px;padding:11px 22px;font:700 15px var(--d-fh);cursor:pointer}.dad-cta2:hover{background:var(--d-gold-h)}'+
