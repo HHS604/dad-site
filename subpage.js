@@ -243,6 +243,6 @@
   ready(function(){
     document.body.classList.add('dad-sub');
     style(); installFallbacks(); modals(); pages(); footer(); loadHeader();
-    if(!isProduct){revBanner();var hk2=0;hk2=setInterval(function(){revBanner();if(++hk2>15)clearInterval(hk2);},700);}
+    if(isCart){revBanner();var hk2=0;hk2=setInterval(function(){revBanner();if(++hk2>15)clearInterval(hk2);},700);}
   });
 })();
