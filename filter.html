@@ -819,9 +819,7 @@ function build(){
   document.head.appendChild(st);}
  var w=document.createElement('div');w.id='dadRevsShop';w.className='dad-rvb';
  w.innerHTML='<div class="dad-rvh">&#9733; 23 five-star reviews on Facebook</div><div class="dad-rvr">'+row(0).replace(/^<div style="([^"]*)"/,'<div style="$1"').replace('display:flex;gap:14px;width:max-content;padding:10px 7px;','display:flex;gap:14px;width:max-content;padding:0 7px;')+'</div><div class="dad-rvm"><button type="button" onclick="dadRevsAllOpen()">See all 23 reviews &rarr;</button></div>';
- var ft=document.getElementById('section-XaYU6EW7oT');
- if(ft&&ft.parentNode)ft.parentNode.insertBefore(w,ft);else document.body.appendChild(w);
- setTimeout(function(){if(!w.offsetHeight)document.body.appendChild(w);},2500);
+ document.body.appendChild(w);
  var m=document.createElement('div');m.id='dadRevsAll';
  m.innerHTML='<div class="hd"><h2>Buyer reviews <span>&#9733;</span></h2><button type="button" onclick="dadRevsAllClose()">&#10005; Close</button></div><div class="sb">23 verified Facebook reviews from Kev Deals. Click any review to open it full size. Serving Richmond and the Lower Mainland.</div>'+row(0)+row(1)+'<div style="text-align:center;margin-top:24px"><button type="button" style="background:#FBC815;color:#09153E;border:0;border-radius:999px;padding:11px 22px;font:700 15px Inter,sans-serif;cursor:pointer" onclick="dadRevsAllClose()">Back to shopping</button></div>';
  m.querySelectorAll('.dad-rvr').forEach(function(r){r.style.animation='dadRvMove 90s linear infinite';});
