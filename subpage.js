@@ -59,7 +59,42 @@
     :isContact?['Contact Us','Questions about an item, delivery, or donations? Send us a message and we will reply by email.']
     :['Item Details','Pickup and delivery details are shown below the listing.'];
 
-  function style(){if(document.getElementById('dadSubCss'))return;var s=document.createElement('style');s.id='dadSubCss';s.textContent=CSS;(document.head||document.documentElement).appendChild(s);}
+  var RCSS='.dad-rev{max-width:1200px;margin:26px auto 8px;background:var(--d-navy);color:#fff;border-radius:16px;overflow:hidden;padding:16px 0 18px;position:relative}'+
+    '.dad-rev .rh{text-align:center;font:700 13px/1 var(--d-fh);letter-spacing:.12em;text-transform:uppercase;color:var(--d-gold);margin-bottom:12px}'+
+    '.dad-rev .tr{display:flex;gap:14px;width:max-content;padding:0 7px;animation:dadRev 50s linear infinite}'+
+    '.dad-rev:hover .tr{animation-play-state:paused}'+
+    '.dad-rv{flex:0 0 auto;width:300px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;font:400 14px/1.45 var(--d-fb)}'+
+    '.dad-rv b{display:block;color:var(--d-gold);font:700 14px var(--d-fh);margin-bottom:4px;letter-spacing:1px}'+
+    '.dad-rv i{display:block;margin-top:6px;font-style:normal;opacity:.75;font-size:12px}'+
+    '@keyframes dadRev{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.dad-rev .tr{animation:none}}';
+  function style(){if(document.getElementById('dadSubCss'))return;var s=document.createElement('style');s.id='dadSubCss';s.textContent=CSS+RCSS;(document.head||document.documentElement).appendChild(s);}
+  /* STORE REVIEWS: edit text/name here. Add or remove lines freely; the banner scrolls them in a loop. */
+  var REVS=[
+    ['Great stuff, honest prices, and pick up was easy.','Local buyer','Facebook'],
+    ['Delivered right to my door, on time and friendly.','Lower Mainland buyer','Facebook'],
+    ['Found a perfect piece for my place at a great price.','Richmond buyer','Facebook'],
+    ['Smooth e-transfer and quick replies. Recommended.','Lower Mainland buyer','Facebook'],
+    ['Easy to deal with and everything was as described.','Vancouver buyer','Facebook'],
+    ['Good deals and no hassle. Will buy again.','Burnaby buyer','Facebook']
+  ];
+  function revBanner(){
+    if(!isProduct||document.getElementById('dadRevs'))return;
+    var h='<div class="rh">&#9733; What Lower Mainland buyers say</div><div class="tr">';
+    for(var k=0;k<2;k++) for(var i=0;i<REVS.length;i++) h+='<div class="dad-rv"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>&ldquo;'+REVS[i][0]+'&rdquo;<i>&mdash; '+REVS[i][1]+' &middot; '+REVS[i][2]+'</i></div>';
+    var d=document.createElement('div');d.id='dadRevs';d.className='dad-rev';d.innerHTML=h+'</div>';
+    var rel=null,ss=document.querySelectorAll('section');
+    for(var j=0;j<ss.length;j++){if(/You may also like/i.test(ss[j].innerText||'')&&ss[j].id!=='section-XaYU6EW7oT'){rel=ss[j];break;}}
+    if(rel) rel.parentNode.insertBefore(d,rel); else document.body.appendChild(d);
+  }
+  function hideProdRevs(){
+    if(!isProduct)return;
+    [].forEach.call(document.querySelectorAll('section,div[id^="row-"]'),function(s){
+      if(/Average Ratings/i.test(s.innerText||'')&&!/You may also like/i.test(s.innerText||'')){
+        var t=s; while(t.tagName!=='SECTION'&&t.parentNode&&t.parentNode!==document.body) t=t.parentNode;
+        t.style.setProperty('display','none','important');
+      }
+    });
+  }
   function banner(){
     if(document.getElementById('dadBan')) return;
     var head=document.querySelector('#dad-mount-hero .dad-head'); if(!head) return;
@@ -158,7 +193,9 @@
         var c=card('<h2>Pickup &amp; Delivery</h2><p>Pickup location for this item is listed above. Pickup is free by appointment; transit riders can meet us at Bridgeport Station for small items. Delivery is available across the Lower Mainland at an extra cost.</p>'+locHtml);
         c.classList.add('dad-prodnote');
         var s=document.querySelector('section[id^="section-"]'); if(s) s.appendChild(c);
+        revBanner();
       },1000);
+      var hk=0; hk=setInterval(function(){hideProdRevs();revBanner();if(++hk>20)clearInterval(hk);},600);
     }
     if(isContact){
       card('<h2>Send us a message</h2><p>We usually reply within one business day. We do not publish a plain email address to protect our inbox from spam &mdash; this form reaches us directly.</p>'+
