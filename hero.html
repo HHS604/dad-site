@@ -166,7 +166,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   function place(){var s=mountSec();if(s&&s.parentNode){if(host.nextElementSibling!==s||host.parentNode!==s.parentNode)s.parentNode.insertBefore(host,s);return true;}return host.isConnected;}
   function inject(n){
     fetch(URL,{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
-      var tpl=document.createElement('template');tpl.innerHTML=t;host.appendChild(tpl.content);
+      var tpl=document.createElement('template');tpl.innerHTML=t;host.appendChild(tpl.content);window.__dadBootInject=1;
       Array.prototype.forEach.call(host.querySelectorAll('script'),function(s){var x=document.createElement('script');if(s.src){x.src=s.src}else{x.textContent=s.textContent}s.parentNode.replaceChild(x,s);});
       new MutationObserver(function(){clearTimeout(window.__dadMt);window.__dadMt=setTimeout(function(){if(!place()&&!host.isConnected)document.body.appendChild(host);},150);}).observe(document.body,{childList:true,subtree:true});
     })['catch'](function(){if((n||0)<10)setTimeout(function(){inject((n||0)+1);},3000);});

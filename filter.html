@@ -429,8 +429,8 @@
 </style>
 <script>
 (function(){
-  if(window.__dadFilterMounted){try{var _m=document.getElementById('dad-mount-filter');if(_m&&_m.parentNode&&_m.parentNode.closest&&_m.parentNode.closest('.c-custom-code'))_m.innerHTML='';}catch(e){}return;}
-  window.__dadFilterMounted=1;
+  if(window.__dadFilterMounted&&!window.__dadBootInject){try{var _m=document.getElementById('dad-mount-filter');if(_m&&_m.parentNode&&_m.parentNode.closest&&_m.parentNode.closest('.c-custom-code'))_m.innerHTML='';}catch(e){}return;}
+  window.__dadFilterMounted=1;window.__dadBootInject=0;
   /* Paste your GHL Inbound Webhook URL here once created in GHL Workflows for instant LeadConnector phone alerts */
   var GHL_WEBHOOK_URL=''; /* Apps Script web app URL (form submissions -> master sheet + email alerts) */
   var SHEET_HOOK='https://script.google.com/macros/s/AKfycbyMe0VjtzKgLm6WdtiagdPnFygp0E9c8tY0bLv69syEpiyIu-IpgjrM7q74BNltPFfc/exec';
