@@ -106,10 +106,11 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')window.dadRevsClose&&window.dadRevsClose();});
   function hideProdRevs(){
     if(!isProduct)return;
-    [].forEach.call(document.querySelectorAll('section,div[id^="row-"]'),function(s){
-      if(/Average Ratings/i.test(s.innerText||'')&&!/You may also like/i.test(s.innerText||'')){
-        var t=s; while(t.tagName!=='SECTION'&&t.parentNode&&t.parentNode!==document.body) t=t.parentNode;
-        t.style.setProperty('display','none','important');
+    [].forEach.call(document.querySelectorAll('div[id^="row-"]'),function(r){
+      if(/Average Ratings/i.test(r.innerText||'')&&!/You may also like/i.test(r.innerText||'')){
+        var s=r.closest('section');
+        if(s&&s.id!=='section-XaYU6EW7oT'&&s.querySelectorAll('img').length<=1) s.style.setProperty('display','none','important');
+        else r.style.setProperty('display','none','important');
       }
     });
   }
