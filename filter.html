@@ -619,15 +619,14 @@
   function markTag(f){ document.querySelectorAll('#dadBurg .dad-tg').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tf')===f);}); }
   var FREEID=null, LIST=null;
   function condOf(t){
-    var m=t.match(/condition:\s*new/);
-    if(m) return 'new';
-    m=t.match(/condition:\s*used\s*[-\u2013]\s*(like new|good|fair|poor|for parts)/);
+    var m=t.match(/condition:\s*([a-z]+(?:\s*[-\u2013]\s*(?:like\s+)?[a-z]+)?)/);
     if(!m) return '';
-    var g=m[1];
-    if(g==='like new') return 'like';
-    if(g==='fair'||g==='poor') return 'fair';
-    if(g==='for parts') return 'fair';
-    return 'good';
+    var g=m[1].replace(/\s*[-\u2013]\s*/g,' ').replace(/\s+/g,' ').trim();
+    if(g.indexOf('used like new')===0) return 'like';
+    if(g.indexOf('used good')===0) return 'good';
+    if(g.indexOf('used fair')===0||g.indexOf('used poor')===0||g.indexOf('used for parts')===0) return 'fair';
+    if(g==='new') return 'new';
+    return '';
   }
   function buildBurger(){ renderTags(null); renderConds(null); }
   function renderTags(list){
