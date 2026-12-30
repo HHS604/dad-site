@@ -1,4 +1,13 @@
 {
  "updated": "2026-12-30",
- "deals": []
+ "deals": [
+  {
+   "title": "10% Off Moves, Delivery & Junk Removal",
+   "summary": "Hercules Helpers takes 10% off any move, delivery or junk removal when you mention DealsAndDelivery.ca at the time of booking.",
+   "city": "Lower Mainland",
+   "type": "Home Services",
+   "url": "https://herculeshelpers.ca",
+   "until": "2027-01-31"
+  }
+ ]
 }
