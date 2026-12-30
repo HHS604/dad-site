@@ -129,7 +129,29 @@
     </div>
   </section>
 
-  <section class="dad-imp" aria-label="Donations and Shelter Partnerships">
+  <section class="dad-about" id="about-us" aria-labelledby="dadAboutT">
+    <div class="dad-about-in">
+      <div>
+        <span class="eyebrow">About Deals &amp; Delivery</span>
+        <h2 id="dadAboutT">Your neighbourhood online deals store.</h2>
+        <p>We're a small, local team in Richmond that rescues quality secondhand furniture, household finds and one-off treasures, and passes them on at once-in-a-lifetime prices. You never know what will show up next, so it's always worth a look.</p>
+        <ul>
+          <li><b>&#10003;</b><span>Online-first, from multiple storage spots, so we never pay for an expensive storefront and the savings go straight to you.</span></li>
+          <li><b>&#10003;</b><span>Every item photographed and its condition shown honestly, so there are no surprises.</span></li>
+          <li><b>&#10003;</b><span>Easy pickup by appointment in Richmond, or delivery across the Lower Mainland.</span></li>
+        </ul>
+        <div class="acts"><button type="button" onclick="var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'})">Browse Today's Deals</button><button type="button" class="sec" onclick="dadContact('General Inquiry')">Say Hello</button></div>
+      </div>
+      <div class="dad-about-card" id="dadSeacanAd">
+        <span class="tag">How we keep prices low</span>
+        <h3>Seacan storage. <span>Not a storefront.</span></h3>
+        <p>Our stock lives in secure seacan storage across Richmond. We buy smart, keep our costs down and deliver the savings to you. Part of what we find also goes to local shelters and families who need it most.</p>
+        <div class="acts"><a class="dad-about-link" href="#giving-back" data-scroll="giving-back" style="align-self:center;color:var(--d-gold);font-weight:700;font-family:var(--d-fh);text-decoration:none">See how we give back &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dad-imp" id="giving-back" aria-label="Donations and Shelter Partnerships">
     <div class="dad-imp-h">
       <h2>Giving Back Across the Lower Mainland</h2>
       <p>Alongside our weekly public giveaways, we actively partner with local shelters and offer free pickup for large donations.</p>
@@ -495,6 +517,7 @@
         var it={id:p._id,name:name,price:amount,cmp:(cmp&&cmp>amount)?cmp:null,img:p.image||'',url:base+p._id,
           txt:(name+' '+stripHtml(p.description)).toLowerCase(),nameL:name.toLowerCase()};
         it.cats=catsOf(it.txt);
+        it.cids=p.collectionIds||[];
         return it;
       });
       return ALL;
@@ -551,7 +574,7 @@
       return;
     }
     var parts=[];
-    if(f && f!=='all' && f!=='new') parts.push(LABELS[f]||f);
+    if(f && f!=='all' && f!=='new') parts.push(tagName(f)||LABELS[f]||f);
     if(ql) parts.push('"'+q.trim()+'"');
     var ckey=f+'|'+ql, CACHE=window.__dadCache||(window.__dadCache={});
     if(typeof CACHE[ckey]==='string'){ rb.innerHTML=CACHE[ckey]; setMode(true); showBar(CACHE[ckey+'_bar']); return; }
@@ -567,11 +590,12 @@
         else if(f==='free') ok=(it.price===0);
         else if(f==='furniture') ok=isFurniture(it.txt);
         else if(f==='other') ok=!isFurniture(it.txt);
+        else if(f.indexOf('tag:')===0) ok=it.cids.indexOf(f.slice(4))>-1;
         else if(f==='fashion'||f==='electronics'||f==='decor'||f==='sports'||f==='kids'||f==='tools'||f==='kitchen'||f==='antiques') ok=it.cats.indexOf(f)>-1;
         if(ok && ql) ok=(it.txt.indexOf(ql)>-1);
         if(ok){ html.push(cardHTML(it)); total++; }
       });
-      var barText=total?('Showing '+total+' item'+(total===1?'':'s')+' for '+parts.join(' + ')):('No items listed under '+(ql?('"'+q.trim()+'"'):(LABELS[f]||f))+' right now');
+      var barText=total?('Showing '+total+' item'+(total===1?'':'s')+' for '+parts.join(' + ')):('No items listed under '+(ql?('"'+q.trim()+'"'):(tagName(f)||LABELS[f]||f))+' right now');
       rb.innerHTML=total?html.join(''):noteHTML(barText.replace(/^No items listed under /,'No items listed under '));
       setMode(true);
       CACHE[ckey]=rb.innerHTML; CACHE[ckey+'_bar']=barText;
@@ -582,11 +606,50 @@
       showBar('');
     });
   }
+  /* ---------- Tag menu (left burger) + About Us ---------- */
+  var TAGS=null;
+  function tagName(f){ if(f&&f.indexOf('tag:')===0){ var id=f.slice(4); if(TAGS){ for(var k in TAGS.collections){ if(k===id) return TAGS.collections[k]; } } return 'selected tag'; } return ''; }
+  function loadTags(){ if(TAGS) return Promise.resolve(TAGS); return fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/tags.json?b='+Math.floor(Date.now()/300000)).then(function(r){return r.json();}).then(function(d){TAGS=d;return d;}); }
+  function markTag(f){ document.querySelectorAll('#dadBurg .dad-tg').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tf')===f);}); }
+  function buildBurger(){
+    var box=document.getElementById('dadBurgBody'); if(!box) return;
+    box.innerHTML='<button type="button" class="dad-burg-all" data-tf="all">All Deals <span>&rarr;</span></button>'+
+      '<div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:12px 6px">Loading tags\u2026</div></div>';
+    box.addEventListener('click',function(ev){
+      var g=ev.target.closest?ev.target.closest('.dad-bg-h'):null;
+      if(g){ g.parentNode.classList.toggle('open'); return; }
+      var b=ev.target.closest?ev.target.closest('[data-tf]'):null; if(!b) return;
+      var f=b.getAttribute('data-tf');
+      markTag(f);
+      applyFilter(f,'');
+      if(window.dadBurgerClose) dadBurgerClose();
+      var sec=document.getElementById('available-now'); if(sec) sec.scrollIntoView({behavior:'smooth'});
+    });
+    loadTags().then(function(d){
+      var h='<button type="button" class="dad-tg" style="width:100%;justify-content:center;margin-bottom:4px;background:#DCFCE7;color:#14532D;border-color:#86EFAC;font-weight:800" data-tf="free">Free Giveaways</button>';
+      h+='<div class="dad-burg-lbl">Browse by tag</div>';
+      d.groups.forEach(function(g){
+        h+='<div class="dad-bg"><button type="button" class="dad-bg-h">'+esc(g.name)+'<i>+</i></button><div class="dad-bg-t">'+
+           g.tags.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+t[2]+'</em></button>';}).join('')+'</div></div>';
+      });
+      var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML=h;
+      var hash=decodeURIComponent((location.hash||'').slice(1));
+      if(hash.indexOf('tag:')===0) markTag(hash);
+    })['catch'](function(){ var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML='<div style="color:rgba(255,255,255,.7);font-size:14px;padding:12px 6px">Tags are unavailable right now. Try the search bar.</div>'; });
+  }
+  function applyHash(){
+    var h=decodeURIComponent((location.hash||'').slice(1)); if(!h) return;
+    if(h.indexOf('tag:')===0){ applyFilter(h,''); var sec=document.getElementById('available-now'); if(sec) setTimeout(function(){sec.scrollIntoView({behavior:'smooth'});},400); return; }
+    if(h==='free'||h==='furniture'||h==='all'){ applyFilter(h,h==='all'?'':''); var s2=document.getElementById('available-now'); if(s2) setTimeout(function(){s2.scrollIntoView({behavior:'smooth'});},400); return; }
+    var t=document.getElementById(h);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); },1200);
+  }
   window.dadReset=function(){
     var qEl=document.getElementById('dadQ');
     if(qEl) qEl.value='';
     document.querySelectorAll('.dad-nav a,.dad-pills button').forEach(function(x){x.classList.remove('on');});
     document.querySelectorAll('.dad-nav a[data-f="all"],.dad-pills button[data-f="all"]').forEach(function(x){x.classList.add('on');});
+    markTag('all');
     applyFilter('all','');
   };
   window.dadSearch=function(ev){
@@ -748,6 +811,9 @@
     if(ev.key==='Escape'){dadCloseMod();dadCloseContact();dadCloseLocations();dadCloseDeal();}
   });
   buildChips();
+  buildBurger();
+  window.addEventListener('hashchange',function(){ applyHash(); });
+  setTimeout(applyHash,900);
   if(document.getElementById('dadDealBoard') || document.getElementById('dad-deal-board')){ var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){dadRenderDeals();io.disconnect();}});}):null; if(io) io.observe(document.getElementById('dad-deal-board')); else dadRenderDeals(); }
   document.querySelectorAll('.dad [data-f]').forEach(function(el){
     el.addEventListener('click',function(ev){

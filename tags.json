@@ -1,0 +1,425 @@
+{
+"updated": "2026-12-30 12:37 UTC",
+"free": "6b320bed37a42116bd7fdaf4",
+"groups": [
+{
+"name": "Furniture",
+"tags": [
+[
+"6b319bbc66ab9fef78a2d94d",
+"Furniture",
+18
+],
+[
+"6b319bbfe9d63411b4fbcd68",
+"Glass",
+12
+],
+[
+"6b319bceb0dae44daa41f7df",
+"Metal",
+12
+],
+[
+"6b319be637a42116bd58242a",
+"Wooden",
+7
+],
+[
+"6b319bb966ab9fef78a2d859",
+"Fabric",
+3
+],
+[
+"6b319bc8b0dae44daa41f581",
+"Marble",
+2
+],
+[
+"6b319bdff2897b92f5d6d9d9",
+"Upholstered",
+1
+]
+]
+},
+{
+"name": "Car Parts",
+"tags": [
+[
+"6b319baa66ab9fef78a2d552",
+"Car Parts",
+3
+],
+[
+"6b32025c4f93f75cf31478b2",
+"Car Parts and Accessories",
+3
+]
+]
+},
+{
+"name": "Apparel & Shoes",
+"tags": [
+[
+"6b319be466ab9fef78a2e57c",
+"Women's Footwear",
+21
+],
+[
+"6b319bb066ab9fef78a2d667",
+"Designer",
+3
+],
+[
+"6b319b9a66ab9fef78a2d14d",
+"Accessory",
+2
+],
+[
+"6b319ba1b0dae44daa41ea94",
+"Bags",
+2
+],
+[
+"6b320256b0dae44daa669130",
+"Bags and Accessories",
+2
+],
+[
+"6b319bdd4f93f75cf3efe882",
+"Unisex Footwear",
+2
+],
+[
+"6b319bcde9d63411b4fbd194",
+"Men's Footwear",
+1
+]
+]
+},
+{
+"name": "Kitchen & Appliances",
+"tags": [
+[
+"6b319bc537a42116bd5819f3",
+"Kitchenware",
+15
+],
+[
+"6b320251b0dae44daa668eab",
+"Kitchen",
+10
+],
+[
+"6b32024db0dae44daa668da8",
+"Appliances",
+8
+]
+]
+},
+{
+"name": "Electronics",
+"tags": [
+[
+"6b319bb5e9d63411b4fbca3d",
+"Electronics",
+13
+],
+[
+"6b319bcb66ab9fef78a2de50",
+"Media",
+8
+],
+[
+"6b319ba837a42116bd58118c",
+"Camera Equipment",
+3
+]
+]
+},
+{
+"name": "Comics & Anime",
+"tags": [
+[
+"6b3202584f93f75cf31476f7",
+"Books and Comics",
+13
+],
+[
+"6b319b9cb0dae44daa41e91a",
+"Anime",
+11
+],
+[
+"6b319bad37a42116bd581275",
+"Comics",
+6
+]
+]
+},
+{
+"name": "Video Games",
+"tags": [
+[
+"6b319bd137a42116bd581cc2",
+"Nintendo",
+5
+],
+[
+"6b32026266ab9fef78c78120",
+"Toys and Games",
+1
+]
+]
+},
+{
+"name": "Toys & Kids",
+"tags": [
+[
+"6b319b9ff2897b92f5d6c71e",
+"Baby",
+2
+],
+[
+"6b319bdb66ab9fef78a2e2e1",
+"Toys",
+2
+],
+[
+"6b319bc337a42116bd58199c",
+"Kids",
+1
+]
+]
+},
+{
+"name": "Collectibles & Art",
+"tags": [
+[
+"6b32024f4f93f75cf3147321",
+"Decorations and Art",
+16
+],
+[
+"6b319be14f93f75cf3efe94a",
+"Vintage",
+14
+],
+[
+"6b319b9e4f93f75cf3efd654",
+"Art",
+7
+],
+[
+"6b32024c37a42116bd7cb549",
+"Collectables",
+6
+],
+[
+"6b319babf2897b92f5d6ca7c",
+"Collectible",
+6
+],
+[
+"6b319b93e9d63411b4fbc1a3",
+"Antique",
+2
+],
+[
+"6b319bd8e9d63411b4fbd52b",
+"Star Wars",
+2
+],
+[
+"6b319bb237a42116bd5813ef",
+"Disney",
+1
+],
+[
+"6b319bd337a42116bd581d5d",
+"Retro",
+1
+]
+]
+},
+{
+"name": "Decor & Home",
+"tags": [
+[
+"6b319baf66ab9fef78a2d631",
+"Decoration",
+12
+],
+[
+"6b319bc1b0dae44daa41f36a",
+"Household",
+12
+],
+[
+"6b32025ab0dae44daa6692d2",
+"House Items",
+9
+]
+]
+},
+{
+"name": "Books & Movies",
+"tags": [
+[
+"6b32025ee9d63411b4206e2b",
+"Movies and Music",
+8
+],
+[
+"6b319ba437a42116bd58106a",
+"Books",
+7
+],
+[
+"6b319bb337a42116bd581424",
+"DVD",
+7
+]
+]
+},
+{
+"name": "Sports & Fitness",
+"tags": [
+[
+"6b320252f2897b92f5fb29de",
+"Sports and Fitness",
+8
+],
+[
+"6b319bd6f2897b92f5d6d6d8",
+"Sport",
+5
+],
+[
+"6b319bbab0dae44daa41f0fb",
+"Fitness",
+3
+]
+]
+},
+{
+"name": "Outdoor & Garden",
+"tags": [
+[
+"6b32026337a42116bd7cc095",
+"Outdoor Items",
+1
+]
+]
+},
+{
+"name": "Tools, Car & Hardware",
+"tags": [
+[
+"6b3202604f93f75cf3147a38",
+"Building Materials and Paint",
+6
+],
+[
+"6b319bda66ab9fef78a2e224",
+"Tool",
+3
+],
+[
+"6b320254b0dae44daa668ff4",
+"Tools and Hardware",
+2
+]
+]
+},
+{
+"name": "More Tags",
+"tags": [
+[
+"6b319ba5e9d63411b4fbc6e0",
+"Brand Name",
+32
+],
+[
+"6b319bd5f2897b92f5d6d623",
+"Set",
+7
+],
+[
+"6b319bc666ab9fef78a2dd56",
+"Leather",
+6
+],
+[
+"6b319bc9e9d63411b4fbd0a1",
+"Material",
+6
+],
+[
+"6b319bd0b0dae44daa41f865",
+"New in Box",
+2
+]
+]
+}
+],
+"collections": {
+"6b319bbc66ab9fef78a2d94d": "Furniture",
+"6b319bceb0dae44daa41f7df": "Metal",
+"6b319bc666ab9fef78a2dd56": "Leather",
+"6b319be637a42116bd58242a": "Wooden",
+"6b319be466ab9fef78a2e57c": "Women's Footwear",
+"6b319babf2897b92f5d6ca7c": "Collectible",
+"6b32024c37a42116bd7cb549": "Collectables",
+"6b319baf66ab9fef78a2d631": "Decoration",
+"6b319bbfe9d63411b4fbcd68": "Glass",
+"6b32024f4f93f75cf3147321": "Decorations and Art",
+"6b319ba5e9d63411b4fbc6e0": "Brand Name",
+"6b319bb5e9d63411b4fbca3d": "Electronics",
+"6b319bc1b0dae44daa41f36a": "Household",
+"6b32024db0dae44daa668da8": "Appliances",
+"6b319bc537a42116bd5819f3": "Kitchenware",
+"6b320251b0dae44daa668eab": "Kitchen",
+"6b319be14f93f75cf3efe94a": "Vintage",
+"6b319b9a66ab9fef78a2d14d": "Accessory",
+"6b319bd5f2897b92f5d6d623": "Set",
+"6b320252f2897b92f5fb29de": "Sports and Fitness",
+"6b319bb066ab9fef78a2d667": "Designer",
+"6b319bbab0dae44daa41f0fb": "Fitness",
+"6b319bda66ab9fef78a2e224": "Tool",
+"6b320254b0dae44daa668ff4": "Tools and Hardware",
+"6b319ba437a42116bd58106a": "Books",
+"6b3202584f93f75cf31476f7": "Books and Comics",
+"6b319ba1b0dae44daa41ea94": "Bags",
+"6b320256b0dae44daa669130": "Bags and Accessories",
+"6b319bd0b0dae44daa41f865": "New in Box",
+"6b319b93e9d63411b4fbc1a3": "Antique",
+"6b319b9cb0dae44daa41e91a": "Anime",
+"6b319bad37a42116bd581275": "Comics",
+"6b319b9e4f93f75cf3efd654": "Art",
+"6b319ba837a42116bd58118c": "Camera Equipment",
+"6b32025ab0dae44daa6692d2": "House Items",
+"6b319bd6f2897b92f5d6d6d8": "Sport",
+"6b319bdd4f93f75cf3efe882": "Unisex Footwear",
+"6b319bc8b0dae44daa41f581": "Marble",
+"6b319bb337a42116bd581424": "DVD",
+"6b319bcb66ab9fef78a2de50": "Media",
+"6b32025ee9d63411b4206e2b": "Movies and Music",
+"6b319baa66ab9fef78a2d552": "Car Parts",
+"6b32025c4f93f75cf31478b2": "Car Parts and Accessories",
+"6b319bc9e9d63411b4fbd0a1": "Material",
+"6b3202604f93f75cf3147a38": "Building Materials and Paint",
+"6b319bb237a42116bd5813ef": "Disney",
+"6b319bdb66ab9fef78a2e2e1": "Toys",
+"6b32026266ab9fef78c78120": "Toys and Games",
+"6b319bd137a42116bd581cc2": "Nintendo",
+"6b319bd337a42116bd581d5d": "Retro",
+"6b319bd8e9d63411b4fbd52b": "Star Wars",
+"6b32026337a42116bd7cc095": "Outdoor Items",
+"6b319bc337a42116bd58199c": "Kids",
+"6b319bb966ab9fef78a2d859": "Fabric",
+"6b319bcde9d63411b4fbd194": "Men's Footwear",
+"6b319bdff2897b92f5d6d9d9": "Upholstered",
+"6b319b9ff2897b92f5d6c71e": "Baby"
+}
+}

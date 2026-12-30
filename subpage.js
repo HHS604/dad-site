@@ -142,10 +142,31 @@
     if(!window.dadContact) window.dadContact=function(){location.href='/contact-us';};
   }
   function fixNav(){
-    document.querySelectorAll('#dad-mount-hero .dad-nav a').forEach(function(a){
+    document.querySelectorAll('#dad-mount-hero .dad-nav a,#dad-mount-hero .dad-dd-m a').forEach(function(a){
       var h=a.getAttribute('href')||'';
       if(h.indexOf('#')===0) a.setAttribute('href','/products-list'+h);
     });
+  }
+  function burgerMenu(){
+    var box=document.getElementById('dadBurgBody'); if(!box || box.getAttribute('data-built')) return; box.setAttribute('data-built','1');
+    function link(f,label,count){return '<button type="button" class="dad-tg" data-tf="'+f+'" style="width:100%;justify-content:space-between">'+label+' <em>'+(count||'')+'</em></button>';}
+    box.innerHTML='<a href="/products-list" class="dad-burg-all" style="text-decoration:none">All Deals <span>&rarr;</span></a>'+
+      '<a href="/products-list#free" class="dad-tg" style="width:100%;justify-content:center;margin-bottom:4px;background:#DCFCE7;color:#14532D;border-color:#86EFAC;font-weight:800;text-decoration:none">Free Giveaways</a>'+
+      '<div class="dad-burg-lbl">Browse by tag</div><div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:12px 6px">Loading tags\u2026</div></div>';
+    box.addEventListener('click',function(ev){
+      var g=ev.target.closest?ev.target.closest('.dad-bg-h'):null;
+      if(g){ g.parentNode.classList.toggle('open'); return; }
+      var b=ev.target.closest?ev.target.closest('[data-tf]'):null; if(!b) return;
+      location.href='/products-list#'+b.getAttribute('data-tf');
+    });
+    fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/tags.json?b='+Math.floor(Date.now()/300000)).then(function(r){return r.json();}).then(function(d){
+      var h='';
+      d.groups.forEach(function(g){
+        h+='<div class="dad-bg"><button type="button" class="dad-bg-h">'+g.name.replace(/&/g,'&amp;')+'<i>+</i></button><div class="dad-bg-t">'+
+           g.tags.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+t[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+' <em>'+t[2]+'</em></button>';}).join('')+'</div></div>';
+      });
+      var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML=h;
+    })['catch'](function(){ var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML='<div style="color:rgba(255,255,255,.7);font-size:14px;padding:12px 6px">Tags are unavailable right now.</div>'; });
   }
   function footer(){
     if(document.getElementById('dadSFoot')) return;
@@ -235,7 +256,7 @@
     fetch(URL,{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
       var tpl=document.createElement('template'); tpl.innerHTML=t; host.appendChild(tpl.content);
       Array.prototype.forEach.call(host.querySelectorAll('script'),function(s){var x=document.createElement('script');x.textContent=s.textContent;s.parentNode.replaceChild(x,s);});
-      setTimeout(function(){banner();fixNav();},50);
+      setTimeout(function(){banner();fixNav();burgerMenu();},50);
     })['catch'](function(){});
     setInterval(function(){if(host.parentNode!==document.body||document.body.firstChild!==host){try{document.body.insertBefore(host,document.body.firstChild);}catch(e){}}},2000);
   }
