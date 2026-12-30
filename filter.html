@@ -682,6 +682,7 @@
   }
   /* Deals of the Week: manual SKUs (week.json, set every Monday) or auto = 2 biggest discounts + 2 slowest movers (age.json). Cards shown first on the homepage. */
   var WEEK=null, WKCFG=null, AGE=null;
+  function weekSeed(){var d=new Date();var jan=new Date(d.getFullYear(),0,1);return d.getFullYear()*100+Math.floor(((d-jan)/864e5+jan.getDay())/7);}
   function ct(t){return String(t||'').replace(/\s*#?B\d{2}\s*$/,'').trim();}
   function nrm(x){return String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
   function loadWeekCfg(){
