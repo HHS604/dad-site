@@ -751,6 +751,7 @@
   if(document.getElementById('dadDealBoard') || document.getElementById('dad-deal-board')){ var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){dadRenderDeals();io.disconnect();}});}):null; if(io) io.observe(document.getElementById('dad-deal-board')); else dadRenderDeals(); }
   document.querySelectorAll('.dad [data-f]').forEach(function(el){
     el.addEventListener('click',function(ev){
+      if(el.classList.contains('dad-home')){window.location.href='/';return;}
       ev.preventDefault();
       var f=el.getAttribute('data-f');
       if(el.closest('.dad-nav')){
