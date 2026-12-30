@@ -188,6 +188,41 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 .dad-tg:hover{border-color:var(--d-gold)}
 .dad-tg.on{background:var(--d-gold);color:var(--d-navy);border-color:var(--d-gold)}
 .dad-tg em{font-style:normal;opacity:.65;font-size:12px}
+/* Category rows: standout "ALL <Category>" button + tucked-away sub-tag types */
+.dad-grp{border-bottom:1px solid rgba(255,255,255,.1);padding:7px 0}
+.dad-grp-h{display:flex;align-items:stretch;gap:7px}
+.dad-grp-all{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:linear-gradient(90deg,rgba(251,200,21,.17) 0%,rgba(251,200,21,.04) 100%);border:1.5px solid rgba(251,200,21,.42);border-left:5px solid var(--d-gold);border-radius:12px;padding:0 13px;min-height:52px;cursor:pointer;text-align:left;font-family:var(--d-fh);color:#fff;transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.dad-grp-all:hover{background:linear-gradient(90deg,rgba(251,200,21,.3) 0%,rgba(251,200,21,.1) 100%);border-color:var(--d-gold)}
+.dad-grp-all:active{transform:scale(.985)}
+.dad-grp-all .gtag{flex-shrink:0;background:var(--d-gold);color:var(--d-navy);font-size:10px;font-weight:800;letter-spacing:.09em;padding:4px 7px;border-radius:6px;line-height:1}
+.dad-grp-all .gn{flex:1;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.dad-grp-all .gmeta{flex-shrink:0;display:inline-flex;align-items:center;gap:7px}
+.dad-grp-all .gn-n{background:var(--d-gold);color:var(--d-navy);font-size:12px;font-weight:800;border-radius:999px;min-width:28px;padding:3px 8px;text-align:center;line-height:1.25}
+.dad-grp-all .garr{color:var(--d-gold);font-size:18px;font-weight:800;line-height:1}
+.dad-grp-all.on{background:var(--d-gold);border-color:var(--d-gold);color:var(--d-navy);box-shadow:0 6px 16px rgba(251,200,21,.28)}
+.dad-grp-all.on .gtag{background:var(--d-navy);color:var(--d-gold)}
+.dad-grp-all.on .gn-n{background:var(--d-navy);color:var(--d-gold)}
+.dad-grp-all.on .garr{color:var(--d-navy)}
+.dad-grp-t{flex-shrink:0;width:52px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:rgba(255,255,255,.85);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--d-fh);padding:0}
+.dad-grp-t:hover{background:rgba(255,255,255,.13)}
+.dad-grp-t i{font-style:normal;font-size:19px;line-height:1;font-weight:700;color:var(--d-gold);transition:transform .2s ease}
+.dad-grp-t span{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.dad-grp.open .dad-grp-t i{transform:rotate(45deg)}
+.dad-grp-sub{display:none;flex-wrap:wrap;gap:6px;padding:11px 2px 8px}
+.dad-grp.open .dad-grp-sub{display:flex}
+.dad-grp-sub .dad-tg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13);color:rgba(255,255,255,.82);font-size:12.5px;padding:6px 11px}
+.dad-grp-sub .dad-tg:hover{color:#fff;border-color:rgba(251,200,21,.6)}
+.dad-grp-sub .dad-tg.on{background:var(--d-gold);color:var(--d-navy);border-color:var(--d-gold)}
+.dad-grp-plain .dad-grp-hh{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;color:rgba(255,255,255,.9);padding:11px 4px;font-family:var(--d-fh);font-weight:700;font-size:14.5px;cursor:pointer;text-align:left}
+.dad-grp-plain .dad-grp-hh i{font-style:normal;color:var(--d-gold);font-size:19px;line-height:1;transition:transform .2s ease}
+.dad-grp-plain.open .dad-grp-hh i{transform:rotate(45deg)}
+@media(max-width:420px){
+  .dad-grp-all{padding:0 10px;gap:7px;min-height:50px}
+  .dad-grp-all .gn{font-size:14.5px}
+  .dad-grp-all .gmeta{gap:5px}
+  .dad-grp-t{width:42px}
+  .dad-grp-t span{display:none}
+}
 /* About Us section */
 .dad-about{background:#fff;border-top:1px solid var(--d-line);padding:56px 24px}
 .dad-about-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
@@ -315,7 +350,7 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
         <button type="button" class="dad-ct" data-cond="good" onclick="dadQuick('cond:good')">Good</button>
         <button type="button" class="dad-ct" data-cond="fair" onclick="dadQuick('cond:fair')">Fair</button>
       </div>
-      <div class="dad-burg-lbl">Browse by tag</div>
+      <div class="dad-burg-lbl">Shop by Category &mdash; All in One Tap</div>
       <div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">Loading tags&hellip;</div></div>
       <div class="dad-burg-lbl">Pages &amp; Info</div>
       <div class="dad-navl">

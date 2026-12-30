@@ -283,15 +283,25 @@
   function burgerMenu(){
     var box=document.getElementById('dadBurgTags'); if(!box || box.getAttribute('data-built')) return; box.setAttribute('data-built','1');
     box.addEventListener('click',function(ev){
+      var tg=ev.target.closest?ev.target.closest('[data-toggle]'):null;
+      if(tg){ var gp=tg.closest('.dad-grp')||tg.closest('.dad-bg'); if(gp) gp.classList.toggle('open'); return; }
       var g=ev.target.closest?ev.target.closest('.dad-bg-h'):null;
       if(g){ g.parentNode.classList.toggle('open'); return; }
       var t=ev.target.closest?ev.target.closest('[data-tf]'):null; if(t) location.href='/products-list#'+t.getAttribute('data-tf');
     });
     fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/tags.json?b='+Math.floor(Date.now()/300000)).then(function(r){return r.json();}).then(function(d){
       var h='';
-      d.groups.forEach(function(g){
-        h+='<div class="dad-bg"><button type="button" class="dad-bg-h">'+esc(g.name)+'<i>+</i></button><div class="dad-bg-t">'+
-           g.tags.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+t[2]+'</em></button>';}).join('')+'</div></div>';
+      d.groups.forEach(function(g,gi){
+        var key=g.slug||(''+gi);
+        var pills=g.tags.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+t[2]+'</em></button>';}).join('');
+        if(g.all===false||g.name==='More Tags'){
+          h+='<div class="dad-grp dad-grp-plain"><button type="button" class="dad-grp-hh" data-toggle="1">'+esc(g.name)+'<i>+</i></button><div class="dad-grp-sub">'+pills+'</div></div>';
+        }else{
+          h+='<div class="dad-grp'+(gi===0?' open':'')+'" data-key="'+esc(key)+'"><div class="dad-grp-h">'+
+             '<button type="button" class="dad-grp-all" data-tf="grp:'+esc(key)+'" aria-label="See all '+esc(g.name)+'"><span class="gtag">ALL</span><span class="gn">'+esc(g.name)+'</span><span class="gmeta"><span class="gn-n">'+(g.n||'')+'</span><span class="garr">&rarr;</span></span></button>'+
+             '<button type="button" class="dad-grp-t" data-toggle="1" aria-label="Show '+esc(g.name)+' types"><i>+</i><span>Types</span></button>'+
+             '</div><div class="dad-grp-sub">'+pills+'</div></div>';
+        }
       });
       box.innerHTML=h;
     })['catch'](function(){ box.innerHTML='<div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">Tags are unavailable right now.</div>'; });

@@ -708,6 +708,7 @@
         else if(f==='furniture') ok=isFurniture(it.txt);
         else if(f==='other') ok=!isFurniture(it.txt);
         else if(f.indexOf('tag:')===0) ok=it.cids.indexOf(f.slice(4))>-1;
+        else if(f.indexOf('grp:')===0){var gInf=grpInfo(f.slice(4)); ok=!!gInf&&gInf.cids.some(function(c){return it.cids.indexOf(c)>-1;});}
         else if(f==='fashion'||f==='electronics'||f==='decor'||f==='sports'||f==='kids'||f==='tools'||f==='kitchen'||f==='antiques') ok=it.cats.indexOf(f)>-1;
         if(ok && ql) ok=(it.txt.indexOf(ql)>-1);
         if(ok){ html.push(cardHTML(it)); total++; }
@@ -726,8 +727,15 @@
 
   /* ---------- Tag menu + Condition counts ---------- */
   function tagName(f){ if(f&&f.indexOf('tag:')===0){ var id=f.slice(4); if(TAGS&&TAGS.collections&&TAGS.collections[id]) return TAGS.collections[id]; return 'selected tag'; } return ''; }
+  /* Whole-category lookup: accepts a stable slug (grp:furniture) or an index (grp:0) */
+  function grpInfo(k){ if(!TAGS||!TAGS.groups) return null; var g=null, s=String(k);
+    if(/^\d+$/.test(s)) g=TAGS.groups[parseInt(s,10)]||null;
+    if(!g) TAGS.groups.forEach(function(x){ if(!g&&(x.slug||'')===s) g=x; });
+    if(!g||!g.tags||!g.tags.length) return null;
+    return {name:g.name, cids:g.cids||g.tags.map(function(t){return t[0];})};
+  }
   var CONDL={new:'New',like:'Like New',good:'Good',fair:'Fair'};
-  function labelOf(f){ if(f.indexOf('cond:')===0) return CONDL[f.slice(5)]||f; return tagName(f)||LABELS[f]||f; }
+  function labelOf(f){ if(f.indexOf('cond:')===0) return CONDL[f.slice(5)]||f; if(f.indexOf('grp:')===0){var gi=grpInfo(f.slice(4)); return gi?gi.name:'Category';} return tagName(f)||LABELS[f]||f; }
   function loadTags(){ if(TAGS) return Promise.resolve(TAGS); return fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/tags.json?b='+Math.floor(Date.now()/300000)).then(function(r){return r.json();}); }
   function condOf(t){
     var m=t.match(/condition:\s*([a-z]+(?:\s*[-\u2013]\s*(?:like\s+)?[a-z]+)?)/);
@@ -744,15 +752,30 @@
     var cnt={};
     if(list){ list.forEach(function(it){ it.cids.forEach(function(c){ cnt[c]=(cnt[c]||0)+1; }); }); }
     var h='';
-    TAGS.groups.forEach(function(g){
+    TAGS.groups.forEach(function(g,gi){
       var tg=g.tags.filter(function(t){ return !list || (cnt[t[0]]||0)>0; });
       if(!tg.length) return;
-      h+='<div class="dad-bg"><button type="button" class="dad-bg-h">'+esc(g.name)+'<i>+</i></button><div class="dad-bg-t">'+
-         tg.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+(list?cnt[t[0]]:t[2])+'</em></button>';}).join('')+'</div></div>';
+      var cids=g.cids||g.tags.map(function(t){return t[0];});
+      var un=0;
+      if(list){ list.forEach(function(it){ if(it.cids.some(function(c){return cids.indexOf(c)>-1;})) un++; }); if(!un) return; }
+      else un=g.n||0;
+      var key=g.slug||(''+gi);
+      var pills=tg.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+(list?cnt[t[0]]:t[2])+'</em></button>';}).join('');
+      if(g.all===false||g.name==='More Tags'){
+        /* Mixed bucket (brand, material, etc.): plain expandable list, no "All" concept */
+        h+='<div class="dad-grp dad-grp-plain"><button type="button" class="dad-grp-hh" data-toggle="1">'+esc(g.name)+'<i>+</i></button><div class="dad-grp-sub">'+pills+'</div></div>';
+      }else{
+        /* Whole category first & standout, sub-tags tucked behind the Types toggle */
+        h+='<div class="dad-grp" data-key="'+esc(key)+'"><div class="dad-grp-h">'+
+           '<button type="button" class="dad-grp-all" data-tf="grp:'+esc(key)+'" aria-label="See all '+esc(g.name)+'"><span class="gtag">ALL</span><span class="gn">'+esc(g.name)+'</span><span class="gmeta"><span class="gn-n">'+un+'</span><span class="garr">&rarr;</span></span></button>'+
+           '<button type="button" class="dad-grp-t" data-toggle="1" aria-label="Show '+esc(g.name)+' types"><i>+</i><span>Types</span></button>'+
+           '</div><div class="dad-grp-sub">'+pills+'</div></div>';
+      }
     });
     box.innerHTML=h||'<div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">No tags available right now.</div>';
+    var first=box.querySelector('.dad-grp[data-key]'); if(first) first.classList.add('open');
     var hash=decodeURIComponent((location.hash||'').slice(1));
-    if(hash.indexOf('tag:')===0) markTag(hash);
+    if(hash.indexOf('tag:')===0 || hash.indexOf('grp:')===0) markTag(hash);
   }
   function renderConds(list){
     if(!list) return;
@@ -761,7 +784,8 @@
     window.dadSetCounts && window.dadSetCounts(null,cnt);
   }
   function markTag(f){
-    document.querySelectorAll('#dadBurg .dad-tg').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tf')===f);});
+    document.querySelectorAll('#dadBurg [data-tf]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tf')===f);});
+    var gs=document.querySelectorAll('#dadBurg .dad-grp'); for(var i=0;i<gs.length;i++) gs[i].classList.toggle('on',!!gs[i].querySelector('.dad-grp-all.on'));
     document.querySelectorAll('#dadBurg .dad-ct').forEach(function(b){b.classList.toggle('on',('cond:'+b.getAttribute('data-cond'))===f);});
   }
   function onTags(d){
@@ -770,6 +794,8 @@
     renderTags(LIST); renderConds(LIST);
     var box=document.getElementById('dadBurgTags'); if(!box || box.getAttribute('data-bound')) return; box.setAttribute('data-bound','1');
     box.addEventListener('click',function(ev){
+      var tg=ev.target.closest?ev.target.closest('[data-toggle]'):null;
+      if(tg){ var gp=tg.closest('.dad-grp')||tg.closest('.dad-bg'); if(gp) gp.classList.toggle('open'); return; }
       var g=ev.target.closest?ev.target.closest('.dad-bg-h'):null;
       if(g){ g.parentNode.classList.toggle('open'); return; }
       var b=ev.target.closest?ev.target.closest('[data-tf]'):null; if(!b) return;
@@ -788,6 +814,12 @@
     if(h.indexOf('tag:')===0 || h.indexOf('cond:')===0){
       markTag(h); applyFilter(h,'');
       var sec=document.getElementById('available-now'); if(sec) setTimeout(function(){sec.scrollIntoView({behavior:'smooth'});},450);
+      return;
+    }
+    if(h.indexOf('grp:')===0){
+      var s3=document.getElementById('available-now'); if(s3) setTimeout(function(){s3.scrollIntoView({behavior:'smooth'});},450);
+      if(TAGS){ markTag(h); applyFilter(h,''); }
+      else loadTags().then(function(t){ TAGS=TAGS||t; FREEID=FREEID||t.free; onTags(t); markTag(h); applyFilter(h,''); })['catch'](function(){});
       return;
     }
     if(h==='free'||h==='furniture'||h==='all'){

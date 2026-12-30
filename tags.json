@@ -1,9 +1,21 @@
 {
-"updated": "2026-12-30 12:37 UTC",
+"updated": "2026-12-30 21:58 UTC",
 "free": "6b320bed37a42116bd7fdaf4",
 "groups": [
 {
 "name": "Furniture",
+"slug": "furniture",
+"all": true,
+"n": 36,
+"cids": [
+"6b319bbc66ab9fef78a2d94d",
+"6b319bbfe9d63411b4fbcd68",
+"6b319bceb0dae44daa41f7df",
+"6b319be637a42116bd58242a",
+"6b319bb966ab9fef78a2d859",
+"6b319bc8b0dae44daa41f581",
+"6b319bdff2897b92f5d6d9d9"
+],
 "tags": [
 [
 "6b319bbc66ab9fef78a2d94d",
@@ -44,6 +56,13 @@
 },
 {
 "name": "Car Parts",
+"slug": "car-parts",
+"all": true,
+"n": 3,
+"cids": [
+"6b319baa66ab9fef78a2d552",
+"6b32025c4f93f75cf31478b2"
+],
 "tags": [
 [
 "6b319baa66ab9fef78a2d552",
@@ -59,6 +78,18 @@
 },
 {
 "name": "Apparel & Shoes",
+"slug": "apparel-shoes",
+"all": true,
+"n": 29,
+"cids": [
+"6b319be466ab9fef78a2e57c",
+"6b319bb066ab9fef78a2d667",
+"6b319b9a66ab9fef78a2d14d",
+"6b319ba1b0dae44daa41ea94",
+"6b320256b0dae44daa669130",
+"6b319bdd4f93f75cf3efe882",
+"6b319bcde9d63411b4fbd194"
+],
 "tags": [
 [
 "6b319be466ab9fef78a2e57c",
@@ -99,6 +130,14 @@
 },
 {
 "name": "Kitchen & Appliances",
+"slug": "kitchen-appliances",
+"all": true,
+"n": 20,
+"cids": [
+"6b319bc537a42116bd5819f3",
+"6b320251b0dae44daa668eab",
+"6b32024db0dae44daa668da8"
+],
 "tags": [
 [
 "6b319bc537a42116bd5819f3",
@@ -119,6 +158,14 @@
 },
 {
 "name": "Electronics",
+"slug": "electronics",
+"all": true,
+"n": 21,
+"cids": [
+"6b319bb5e9d63411b4fbca3d",
+"6b319bcb66ab9fef78a2de50",
+"6b319ba837a42116bd58118c"
+],
 "tags": [
 [
 "6b319bb5e9d63411b4fbca3d",
@@ -139,6 +186,14 @@
 },
 {
 "name": "Comics & Anime",
+"slug": "comics-anime",
+"all": true,
+"n": 17,
+"cids": [
+"6b3202584f93f75cf31476f7",
+"6b319b9cb0dae44daa41e91a",
+"6b319bad37a42116bd581275"
+],
 "tags": [
 [
 "6b3202584f93f75cf31476f7",
@@ -159,6 +214,13 @@
 },
 {
 "name": "Video Games",
+"slug": "video-games",
+"all": true,
+"n": 6,
+"cids": [
+"6b319bd137a42116bd581cc2",
+"6b32026266ab9fef78c78120"
+],
 "tags": [
 [
 "6b319bd137a42116bd581cc2",
@@ -174,6 +236,14 @@
 },
 {
 "name": "Toys & Kids",
+"slug": "toys-kids",
+"all": true,
+"n": 5,
+"cids": [
+"6b319b9ff2897b92f5d6c71e",
+"6b319bdb66ab9fef78a2e2e1",
+"6b319bc337a42116bd58199c"
+],
 "tags": [
 [
 "6b319b9ff2897b92f5d6c71e",
@@ -194,6 +264,20 @@
 },
 {
 "name": "Collectibles & Art",
+"slug": "collectibles-art",
+"all": true,
+"n": 32,
+"cids": [
+"6b32024f4f93f75cf3147321",
+"6b319be14f93f75cf3efe94a",
+"6b319b9e4f93f75cf3efd654",
+"6b32024c37a42116bd7cb549",
+"6b319babf2897b92f5d6ca7c",
+"6b319b93e9d63411b4fbc1a3",
+"6b319bd8e9d63411b4fbd52b",
+"6b319bb237a42116bd5813ef",
+"6b319bd337a42116bd581d5d"
+],
 "tags": [
 [
 "6b32024f4f93f75cf3147321",
@@ -244,6 +328,14 @@
 },
 {
 "name": "Decor & Home",
+"slug": "decor-home",
+"all": true,
+"n": 25,
+"cids": [
+"6b319baf66ab9fef78a2d631",
+"6b319bc1b0dae44daa41f36a",
+"6b32025ab0dae44daa6692d2"
+],
 "tags": [
 [
 "6b319baf66ab9fef78a2d631",
@@ -264,6 +356,14 @@
 },
 {
 "name": "Books & Movies",
+"slug": "books-movies",
+"all": true,
+"n": 15,
+"cids": [
+"6b32025ee9d63411b4206e2b",
+"6b319ba437a42116bd58106a",
+"6b319bb337a42116bd581424"
+],
 "tags": [
 [
 "6b32025ee9d63411b4206e2b",
@@ -284,6 +384,14 @@
 },
 {
 "name": "Sports & Fitness",
+"slug": "sports-fitness",
+"all": true,
+"n": 8,
+"cids": [
+"6b320252f2897b92f5fb29de",
+"6b319bd6f2897b92f5d6d6d8",
+"6b319bbab0dae44daa41f0fb"
+],
 "tags": [
 [
 "6b320252f2897b92f5fb29de",
@@ -304,6 +412,12 @@
 },
 {
 "name": "Outdoor & Garden",
+"slug": "outdoor-garden",
+"all": true,
+"n": 1,
+"cids": [
+"6b32026337a42116bd7cc095"
+],
 "tags": [
 [
 "6b32026337a42116bd7cc095",
@@ -314,6 +428,14 @@
 },
 {
 "name": "Tools, Car & Hardware",
+"slug": "tools-car-hardware",
+"all": true,
+"n": 9,
+"cids": [
+"6b3202604f93f75cf3147a38",
+"6b319bda66ab9fef78a2e224",
+"6b320254b0dae44daa668ff4"
+],
 "tags": [
 [
 "6b3202604f93f75cf3147a38",
@@ -334,6 +456,16 @@
 },
 {
 "name": "More Tags",
+"slug": "more-tags",
+"all": false,
+"n": 50,
+"cids": [
+"6b319ba5e9d63411b4fbc6e0",
+"6b319bd5f2897b92f5d6d623",
+"6b319bc666ab9fef78a2dd56",
+"6b319bc9e9d63411b4fbd0a1",
+"6b319bd0b0dae44daa41f865"
+],
 "tags": [
 [
 "6b319ba5e9d63411b4fbc6e0",
@@ -369,29 +501,29 @@
 "6b319bc666ab9fef78a2dd56": "Leather",
 "6b319be637a42116bd58242a": "Wooden",
 "6b319be466ab9fef78a2e57c": "Women's Footwear",
-"6b319babf2897b92f5d6ca7c": "Collectible",
 "6b32024c37a42116bd7cb549": "Collectables",
+"6b319babf2897b92f5d6ca7c": "Collectible",
 "6b319baf66ab9fef78a2d631": "Decoration",
-"6b319bbfe9d63411b4fbcd68": "Glass",
 "6b32024f4f93f75cf3147321": "Decorations and Art",
+"6b319bbfe9d63411b4fbcd68": "Glass",
 "6b319ba5e9d63411b4fbc6e0": "Brand Name",
 "6b319bb5e9d63411b4fbca3d": "Electronics",
 "6b319bc1b0dae44daa41f36a": "Household",
 "6b32024db0dae44daa668da8": "Appliances",
-"6b319bc537a42116bd5819f3": "Kitchenware",
 "6b320251b0dae44daa668eab": "Kitchen",
+"6b319bc537a42116bd5819f3": "Kitchenware",
 "6b319be14f93f75cf3efe94a": "Vintage",
-"6b319b9a66ab9fef78a2d14d": "Accessory",
-"6b319bd5f2897b92f5d6d623": "Set",
 "6b320252f2897b92f5fb29de": "Sports and Fitness",
+"6b319bd5f2897b92f5d6d623": "Set",
+"6b319b9a66ab9fef78a2d14d": "Accessory",
 "6b319bb066ab9fef78a2d667": "Designer",
 "6b319bbab0dae44daa41f0fb": "Fitness",
-"6b319bda66ab9fef78a2e224": "Tool",
 "6b320254b0dae44daa668ff4": "Tools and Hardware",
+"6b319bda66ab9fef78a2e224": "Tool",
 "6b319ba437a42116bd58106a": "Books",
 "6b3202584f93f75cf31476f7": "Books and Comics",
-"6b319ba1b0dae44daa41ea94": "Bags",
 "6b320256b0dae44daa669130": "Bags and Accessories",
+"6b319ba1b0dae44daa41ea94": "Bags",
 "6b319bd0b0dae44daa41f865": "New in Box",
 "6b319b93e9d63411b4fbc1a3": "Antique",
 "6b319b9cb0dae44daa41e91a": "Anime",
@@ -402,13 +534,13 @@
 "6b319bd6f2897b92f5d6d6d8": "Sport",
 "6b319bdd4f93f75cf3efe882": "Unisex Footwear",
 "6b319bc8b0dae44daa41f581": "Marble",
-"6b319bb337a42116bd581424": "DVD",
 "6b319bcb66ab9fef78a2de50": "Media",
 "6b32025ee9d63411b4206e2b": "Movies and Music",
+"6b319bb337a42116bd581424": "DVD",
 "6b319baa66ab9fef78a2d552": "Car Parts",
 "6b32025c4f93f75cf31478b2": "Car Parts and Accessories",
-"6b319bc9e9d63411b4fbd0a1": "Material",
 "6b3202604f93f75cf3147a38": "Building Materials and Paint",
+"6b319bc9e9d63411b4fbd0a1": "Material",
 "6b319bb237a42116bd5813ef": "Disney",
 "6b319bdb66ab9fef78a2e2e1": "Toys",
 "6b32026266ab9fef78c78120": "Toys and Games",
