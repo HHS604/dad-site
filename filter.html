@@ -757,7 +757,7 @@
   function postJSON(url,obj){
     return fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)});
   }
-  function buildChips(){
+  function buildChips(){return; /* removed 2026-12-30: chips row replaced by burger tag menu (KX) */
     var host=document.getElementById('dadCats'); if(host) return;
     var anchor=document.getElementById('store-product-list-ZGEkzefx6u'); if(!anchor) return;
     var top=anchor; while(top.parentElement && top.parentElement.children.length===1) top=top.parentElement;
