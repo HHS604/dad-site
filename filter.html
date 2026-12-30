@@ -18,6 +18,17 @@
 .dad-ibtn.sec{background:#F1F5F9;color:var(--d-ink)}
 .dad-ibtn.sec:hover{background:#E2E8F0}
 /* Local Partners */
+/* About Us Seacan Photo Card */
+.dad-about-photo{margin:0 auto;width:100%;max-width:440px;background:var(--d-navy);border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(13,34,102,.18);border:1px solid #DBEAFE}
+.dad-about-photo picture{display:block;width:100%;aspect-ratio:4/5;background:#0B1D59;overflow:hidden}
+.dad-about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.dad-about-cap{padding:16px 20px 18px;background:linear-gradient(155deg,#0B1D59 0%,#14339E 100%);color:#fff}
+.dad-about-cap .tag{display:inline-block;background:var(--d-gold);color:var(--d-navy);font-family:var(--d-fh);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 11px;margin-bottom:8px}
+.dad-about-cap h3{font-family:var(--d-fh);font-size:18px;font-weight:800;line-height:1.25;margin:0 0 6px;color:#fff}
+.dad-about-cap h3 span{color:var(--d-logo-green)}
+.dad-about-cap p{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.86);margin:0 0 10px}
+.dad-about-cap a{display:inline-flex;align-items:center;gap:5px;color:var(--d-gold);font-family:var(--d-fh);font-weight:800;font-size:13.5px;text-decoration:none}
+.dad-about-cap a:hover{text-decoration:underline}
 .dad-part{background:#fff;padding:56px 24px;border-bottom:1px solid var(--d-line)}
 .dad-part-in{max-width:1240px;margin:0 auto}
 .dad-part-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
@@ -206,12 +217,21 @@
         </ul>
         <div class="acts"><button type="button" onclick="var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'})">Browse Today's Deals</button><button type="button" class="sec" onclick="dadContact('General Inquiry')">Say Hello</button></div>
       </div>
-      <div class="dad-about-card" id="dadSeacanAd">
-        <span class="tag">How we keep prices low</span>
-        <h3>Seacan storage. <span>Not a storefront.</span></h3>
-        <p>Instead of paying for a massive showroom, our stock lives in clean, secure seacan storage in Richmond. That lets us keep overhead low, price items fairly, and donate useful goods to local shelters and families across the Lower Mainland.</p>
-        <div class="acts"><a class="dad-about-link" href="#giving-back" data-scroll="giving-back" style="align-self:center;color:var(--d-gold);font-weight:700;font-family:var(--d-fh);text-decoration:none">See how we give back &rarr;</a></div>
-      </div>
+      <figure class="dad-about-photo" id="dadSeacanAd" itemscope itemtype="https://schema.org/ImageObject">
+        <meta itemprop="name" content="Deals and Delivery Richmond Seacan Storage — Secondhand Furniture &amp; Local Deals">
+        <meta itemprop="contentUrl" content="https://raw.githubusercontent.com/HHS604/dad-site/main/deals-and-delivery-richmond-seacan-storage.webp">
+        <meta itemprop="encodingFormat" content="image/webp">
+        <picture>
+          <source type="image/webp" srcset="https://raw.githubusercontent.com/HHS604/dad-site/main/deals-and-delivery-richmond-seacan-storage.webp">
+          <img itemprop="url" src="https://raw.githubusercontent.com/HHS604/dad-site/main/deals-and-delivery-richmond-seacan-storage.jpg" alt="Deals and Delivery open storage seacan in Richmond BC stocked with wrapped secondhand furniture, shelving, lamps, and unique local finds" title="Deals and Delivery — Secondhand Furniture &amp; Unique Deals in Richmond, BC" width="900" height="1125" loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="dad-about-cap" itemprop="caption">
+          <span class="tag">How we keep prices low</span>
+          <h3>Seacan storage. <span>Not a storefront.</span></h3>
+          <p>Clean, secure Richmond seacan storage keeps our overhead low so we pass the savings straight to you across the Lower Mainland.</p>
+          <a class="dad-about-link" href="#giving-back" data-scroll="giving-back">See how we give back &rarr;</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
