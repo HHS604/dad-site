@@ -157,7 +157,7 @@
   }
 
   var locCardsHtml='<div class="dad-locs">'+
-    '<div class="dad-loc feat"><h3>1. Delivery (Priced by Item)</h3><p>Most deliveries are handled by <a href="https://herculeshelpers.ca" target="_blank" rel="noopener">HerculesHelpers.ca</a> at a <strong>special discounted rate exclusive to DAD shoppers</strong>. Anywhere across the Lower Mainland, Vancouver Island, the BC Interior, Sunshine Coast &amp; more.</p></div>'+
+    '<div class="dad-loc feat"><h3>1. Delivery (Priced by Item)</h3><p>Most deliveries are handled by <a href="https://herculeshelpers.ca" target="_blank" rel="noopener">HerculesHelpers.ca</a> at a <strong>special discounted rate exclusive to DealsAndDelivery.ca shoppers</strong>. Anywhere across the Lower Mainland, Vancouver Island, the BC Interior, Sunshine Coast &amp; more.</p></div>'+
     '<div class="dad-loc"><h3>2. 16020 River Road, Richmond</h3><p><strong>North Fraser Storage</strong> &mdash; private yard, by appointment only. Park on the left side of the entrance (do not block the gate). 10 km/h speed limit inside. Bring a suitable vehicle plus blankets, tie-downs or cardboard &mdash; we\'ll help load when available.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=16020+River+Road+Richmond+BC+V6V+1L6">Open in Google Maps &rarr;</a></div>'+
     '<div class="dad-loc"><h3>3. 1231 Burdette St, Richmond</h3><p>Private processing office &mdash; by appointment only. Park at the <strong>Riverside Grand Ballroom drive, under the balcony</strong>, tell us your vehicle, and we\'ll come right out to you.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1231+Burdette+St+Richmond+BC">Open in Google Maps &rarr;</a></div>'+
     '<div class="dad-loc"><h3>4. Bridgeport Station &amp; Shipping</h3><p><strong>Transit riders:</strong> Free meetup at Bridgeport SkyTrain Station for small, easy-to-carry items.<br><strong>Shipping:</strong> Yes! We ship smaller items and help long-distance buyers grab our deals.</p></div>'+
@@ -309,9 +309,9 @@
   function footer(){
     if(document.getElementById('dadSFoot')) return;
     var f=document.createElement('div'); f.className='dad-sfoot'; f.id='dadSFoot';
-    f.innerHTML='<div class="dad-sfoot-in"><div><img src="'+LOGO_URL+'" alt="Deals and Delivery"><p>Your online deals store for quality secondhand furniture, household finds and treasures. Serving Metro Vancouver and the Lower Mainland.</p></div>'+
+    f.innerHTML='<div class="dad-sfoot-in"><div><img src="'+LOGO_URL+'" alt="Deals and Delivery"><p><strong>DealsAndDelivery.ca</strong> &mdash; Your online deals store for quality secondhand furniture, household finds and treasures. Serving Metro Vancouver and the Lower Mainland.</p></div>'+
       '<div class="links"><a href="/products-list">Shop All Deals</a><a href="/products-list#free">Free Giveaways</a><button class="dad-lnk" type="button" onclick="dadLocations()">Delivery, Pickup &amp; Shipping</button><button class="dad-lnk" type="button" onclick="dadContact()">Contact Us</button><a href="/privacy-policy">Privacy Policy</a></div></div>'+
-      '<div class="bar">&copy; '+new Date().getFullYear()+' Deals and Delivery &ndash; Serving the Lower Mainland</div>';
+      '<div class="bar">&copy; '+new Date().getFullYear()+' Deals and Delivery (DealsAndDelivery.ca) &ndash; Serving the Lower Mainland</div>';
     document.body.appendChild(f);
   }
   function card(html,sel,before){
@@ -339,7 +339,7 @@
 
   function pages(){
     if(isCart){
-      card('<h2>How pickup, delivery &amp; payment work</h2><p>Pickup is free by appointment at either Richmond location (each item lists its spot). Delivery is available across the Lower Mainland, Vancouver Island, Interior and Sunshine Coast with our partner <strong>Hercules Helpers</strong> at an exclusive DAD rate. Prefer Interac e-Transfer? Complete checkout and we\'ll confirm everything by email.</p><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>');
+      card('<h2>How pickup, delivery &amp; payment work</h2><p>Pickup is free by appointment at either Richmond location (each item lists its spot). Delivery is available across the Lower Mainland, Vancouver Island, Interior and Sunshine Coast with our partner <strong>Hercules Helpers</strong> at an exclusive DealsAndDelivery.ca customer rate. Prefer Interac e-Transfer? Complete checkout and we\'ll confirm everything by email.</p><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>');
     }
     if(isCheckout){
       var html='<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay by card</b> in the secure form below, or by <b>Interac e-Transfer</b> to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li><b>We message you within 24 hours</b> to confirm your pickup appointment, delivery quote &amp; time, or shipping.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on your listing.</li></ol><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>';

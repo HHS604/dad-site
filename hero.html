@@ -85,6 +85,20 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 /* Light search bar (with listings) */
 .dad-search.dad-search-light{background:#fff;border:1.5px solid var(--d-line);box-shadow:0 6px 20px rgba(13,34,102,.08);margin:18px auto 4px;width:100%}
 .dad-search.dad-search-light:focus-within{border-color:var(--d-gold)}
+/* Listings top bar: clearly labeled Filters & Menu burger beside Search */
+.dad-listbar{display:flex;align-items:center;gap:10px;max-width:780px;width:100%;margin:18px auto 4px}
+.dad-listbar .dad-search.dad-search-light{margin:0;flex:1;max-width:none;min-width:0}
+.dad-lburg{background:var(--d-navy);color:#fff;border:1.5px solid var(--d-navy);border-radius:999px;height:52px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--d-fh);font-weight:800;font-size:14px;cursor:pointer;flex-shrink:0;white-space:nowrap;box-shadow:0 6px 18px rgba(9,21,62,.16);transition:background .15s ease,transform .15s ease}
+.dad-lburg:hover{background:var(--d-blue);transform:translateY(-1px)}
+.dad-lburg .bars{display:inline-flex;flex-direction:column;gap:3.5px}
+.dad-lburg .bars i{display:block;width:16px;height:2px;border-radius:2px;background:var(--d-gold)}
+.dad-lburg .lb-mob{display:none}
+@media(max-width:640px){
+  .dad-listbar{gap:7px;margin:14px auto 4px}
+  .dad-lburg{height:46px;padding:0 13px;gap:7px;font-size:13px}
+  .dad-lburg .lb-desk{display:none}
+  .dad-lburg .lb-mob{display:inline}
+}
 /* Old Navy style action banner */
 .dad-act{background:var(--d-gold);color:var(--d-navy);position:relative;overflow:hidden}
 .dad-act-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 52px;min-height:52px;position:relative}
@@ -119,8 +133,10 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 @media(max-width:700px){
   .dad-float-in{padding:7px 10px;gap:7px}
   .dad-flogo img{height:30px}
-  .dad-float .dad-burger{width:38px;height:38px;border-radius:9px;gap:4px}
-  .dad-float .dad-burger span{width:19px;height:2.2px}
+  .dad-float .dad-burger{width:44px;height:38px;padding:0 4px;border-radius:9px;flex-direction:column;gap:2.5px}
+  .dad-float .dad-burger .bars{gap:3px}
+  .dad-float .dad-burger .bars span{width:17px;height:2px}
+  .dad-float .dad-burger .blbl{font-size:8.5px;letter-spacing:.06em;line-height:1}
   .dad-fsearch{padding:3px 3px 3px 10px;max-width:none;margin-left:0}
   .dad-fsearch .dad-fs-ic{display:none}
   .dad-fsearch input{padding:6px 6px;font-size:14px}
@@ -133,9 +149,11 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
   .dad-float.searching .dad-flogo{display:none}
 }
 /* Burger + drawer */
-.dad-burger{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:11px;width:44px;height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0;transition:background .15s ease}
-.dad-burger:hover{background:rgba(255,255,255,.2)}
-.dad-burger span{display:block;width:21px;height:2.5px;border-radius:2px;background:currentColor}
+.dad-burger{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:11px;height:42px;padding:0 14px;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;cursor:pointer;flex-shrink:0;transition:background .15s ease}
+.dad-burger:hover{background:rgba(255,255,255,.22)}
+.dad-burger .bars{display:inline-flex;flex-direction:column;gap:4px}
+.dad-burger .bars span{display:block;width:18px;height:2.2px;border-radius:2px;background:var(--d-gold)}
+.dad-burger .blbl{font-family:var(--d-fh);font-size:13.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#fff}
 .dad-burg-ov{position:fixed;inset:0;background:rgba(4,10,32,.55);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:2147483000}
 .dad-burg-ov.open{opacity:1;pointer-events:auto}
 .dad-burg{position:fixed;top:0;left:0;bottom:0;width:min(350px,88vw);background:var(--d-navy);color:#fff;z-index:2147483001;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font-family:var(--d-fb);box-shadow:12px 0 40px rgba(0,0,0,.35)}
@@ -238,7 +256,7 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
   <div class="dad-float" id="dadFloat">
     <div class="dad-float-in">
       <a href="/" class="dad-flogo" aria-label="Deals and Delivery Home"><img src="https://raw.githubusercontent.com/HHS604/dad-site/main/logo.png" alt="Deals and Delivery"></a>
-      <button type="button" class="dad-burger" onclick="dadBurgerOpen()" aria-label="Open menu" aria-controls="dadBurg"><span></span><span></span><span></span></button>
+      <button type="button" class="dad-burger" onclick="dadBurgerOpen()" aria-label="Open menu and filters" aria-controls="dadBurg"><span class="bars"><span></span><span></span><span></span></span><em class="blbl" style="font-style:normal">Menu</em></button>
       <form class="dad-fsearch" onsubmit="return dadFloatSearch(event)" role="search">
         <svg class="dad-fs-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="dadFQ" type="search" placeholder="Search deals..." aria-label="Search available items" onfocus="document.getElementById('dadFloat').classList.add('searching')" onblur="setTimeout(function(){var f=document.getElementById('dadFloat');if(f)f.classList.remove('searching');},160)">
@@ -257,11 +275,18 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
         <h2>Available Now</h2>
         <p>Quality secondhand furniture, household finds and treasures. Tap any item for photos, price and pickup or delivery details.</p>
       </div>
-      <form class="dad-search dad-search-light" onsubmit="return dadSearch(event)" role="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="dadQ" type="search" placeholder="Search furniture, home goods, tools, tags, one-off finds..." aria-label="Search available items">
-        <button type="submit" class="dad-sbtn">Search</button>
-      </form>
+      <div class="dad-listbar">
+        <button type="button" class="dad-lburg" id="dadListBurger" onclick="dadBurgerOpen()" aria-label="Open filters and menu" aria-controls="dadBurg">
+          <span class="bars"><i></i><i></i><i></i></span>
+          <span class="lb-desk">Menu &amp; Filters</span>
+          <span class="lb-mob">Menu</span>
+        </button>
+        <form class="dad-search dad-search-light" onsubmit="return dadSearch(event)" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="dadQ" type="search" placeholder="Search furniture, home goods, tools, tags..." aria-label="Search available items">
+          <button type="submit" class="dad-sbtn">Search</button>
+        </form>
+      </div>
     </div>
     <div class="dad-active" id="dadActiveBar" style="width:calc(100% - 48px)"><span id="dadActiveTxt"></span><button type="button" onclick="dadReset()">Show All Items</button></div>
     <div class="dad-empty" id="dadEmpty">
@@ -272,7 +297,7 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
   </div>
   <div class="dad-burg-ov" id="dadBurgOv" onclick="dadBurgerClose()"></div>
   <aside class="dad-burg" id="dadBurg" aria-label="Shop menu" aria-hidden="true">
-    <div class="dad-burg-top"><b>Shop Deals &amp; Delivery</b></div>
+    <div class="dad-burg-top"><b>DealsAndDelivery.ca</b></div>
     <button type="button" class="dad-burg-x" onclick="dadBurgerClose()" aria-label="Close menu">&times;</button>
     <div class="dad-burg-body" id="dadBurgBody">
       <form class="dad-dsearch" onsubmit="return dadDrawerSearch(event)" role="search">
@@ -297,7 +322,7 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
         <a href="#giving-back" data-scroll="giving-back" class="sub">Giving Back &amp; Removals <i>&rsaquo;</i></a>
         <a href="#local-partners" data-scroll="local-partners" class="sub">Local Partners <i>&rsaquo;</i></a>
         <a href="#dad-deal-board" data-scroll="dad-deal-board">Deal Forum <i>&rsaquo;</i></a>
-        <a href="#dad-alerts" data-scroll="dad-alerts">DAD Insiders &amp; Stock Alerts <i>&rsaquo;</i></a>
+        <a href="#dad-alerts" data-scroll="dad-alerts">Stock Alerts &amp; Insiders <i>&rsaquo;</i></a>
         <button type="button" onclick="dadBurgerClose();dadLocations()">Pickup, Delivery &amp; Shipping <i>&rsaquo;</i></button>
         <button type="button" onclick="dadBurgerClose();dadContact('General Inquiry')">Contact Us <i>&rsaquo;</i></button>
       </div>
