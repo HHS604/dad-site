@@ -11,6 +11,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 #section-230yKN4SEl,#section-230yKN4SEl *,#row-c906K2CCpv,#col-8jljidG_HR{min-height:0!important}
 #section-230yKN4SEl,#section-230yKN4SEl .inner,#row-c906K2CCpv,#col-8jljidG_HR,#col-8jljidG_HR .inner{padding:0!important;margin:0!important;height:auto!important;border:0!important}
 body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .dad{display:none!important}
+#dad-mount-hero > .dad ~ .dad{display:none!important}
 /* Product section clean surface & ZERO bottom gap */
 #section-wD90by-v5Q{background:var(--d-bg)!important;padding:12px 0 0!important;margin:0!important;border:0!important}
 #row-JDsPTGK34D{padding:0!important;margin:0 auto!important;border:0!important;max-width:1280px!important;width:100%!important}
@@ -403,6 +404,8 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
     if(keep && document.body){
       document.body.classList.add('dad-hero-lifted');
       for(var j=0;j<hms.length;j++){if(hms[j]!==keep){try{hms[j].remove();}catch(e){}}}
+      var dd=keep.querySelectorAll(':scope > .dad');
+      for(var k=1;k<dd.length;k++){try{dd[k].remove();}catch(e){}}
     }
   }
   liftHero();
