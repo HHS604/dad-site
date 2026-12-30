@@ -142,7 +142,7 @@
     if(!window.dadContact) window.dadContact=function(){location.href='/contact-us';};
   }
   function fixNav(){
-    document.querySelectorAll('#dad-mount-hero .dad-nav a,#dad-mount-hero .dad-dd-m a').forEach(function(a){
+    document.querySelectorAll('#dad-mount-hero .dad-nav a,#dad-mount-hero .dad-dd-m a,#dad-mount-hero #dadBurg .dad-navl a').forEach(function(a){
       var h=a.getAttribute('href')||'';
       if(h.indexOf('#')===0) a.setAttribute('href','/products-list'+h);
     });
