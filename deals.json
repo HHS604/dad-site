@@ -1,37 +1,4 @@
 {
  "updated": "2026-12-30",
- "deals": [
-  {
-   "title": "$50 Off Moving or Removal",
-   "summary": "Hercules Helpers Moving offers $50 off qualifying Metro Vancouver moves or junk removal jobs.",
-   "city": "Vancouver",
-   "type": "Services",
-   "url": "https://herculeshelpers.ca",
-   "until": "2027-06-30"
-  },
-  {
-   "title": "20% Off Fresh Pizza",
-   "summary": "Tony's Pizza gives DealsAndDelivery.ca shoppers 20% off their order with code DEALS20.",
-   "city": "Richmond",
-   "type": "Dining Out",
-   "url": "",
-   "until": "2027-06-30"
-  },
-  {
-   "title": "Free Interior Refresh With Detailing",
-   "summary": "Shine Car Detailing adds a complimentary interior clean with qualifying exterior detailing packages.",
-   "city": "Richmond",
-   "type": "Automotive",
-   "url": "",
-   "until": "2027-06-30"
-  },
-  {
-   "title": "15% Off Window Washing",
-   "summary": "Clear View Windows: 15% off interior or exterior residential window cleaning across Metro Vancouver.",
-   "city": "Vancouver",
-   "type": "Tools & Home",
-   "url": "",
-   "until": "2027-06-30"
-  }
- ]
+ "deals": []
 }

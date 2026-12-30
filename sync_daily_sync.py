@@ -188,7 +188,10 @@ def review(deal):
         "reason": {"type": "string"}},
         "required": ["approved", "reason"], "additionalProperties": False}
     msg = ("You moderate a community deals board for a Metro Vancouver / Lower Mainland, BC thrift and deals store.\n"
-           "Approve only real, helpful local or online deals (stores, restaurants, services, events, online sales).\n"
+           "Focus: local garage sales, estate sales, business closings/liquidations, moving & storage deals, home services and local events.\n"
+           "Approve only real, helpful local deals of that kind (or a clearly local, genuine deal with concrete details).\n"
+           "Prefer not to approve generic chain/restaurant promos or deals unrelated to local resale, sales, moving or home services "
+           "unless they are a real, specific, local deal.\n"
            "Reject: spam, scams, get-rich-quick, crypto/investment pitches, adult content, hate, politics, contact-only ads "
            "with no deal, anything illegal or unsafe, or text that is clearly nonsense.\n"
            "Write a clean one-sentence summary (max 140 characters, no hype) for the board card.\n\n"

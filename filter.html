@@ -37,6 +37,12 @@
 .dad-pcard .badge{display:inline-flex;width:fit-content;background:#FEF3C7;color:#92400E;font-family:var(--d-fh);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
 .dad-pcard h3{font-family:var(--d-fh);font-size:22px;font-weight:800;color:var(--d-navy);margin:2px 0 0}
 .dad-pcard p{font-size:14.5px;line-height:1.62;color:var(--d-mut);margin:0 0 8px;flex:1}
+.dad-pname{display:flex;align-items:center;gap:12px}
+.dad-pname h3{margin:0}
+.dad-plogo{flex:0 0 auto;width:56px;height:56px;border-radius:13px;overflow:hidden;border:1.5px solid var(--d-line);background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08);display:block}
+.dad-plogo img{width:100%;height:100%;object-fit:cover;display:block}
+.dad-pcard p a{color:var(--d-blue2);font-weight:700;text-decoration:none}
+.dad-pcard p a:hover{text-decoration:underline}
 /* FAQ SEO Section */
 .dad-faq{background:#fff;padding:56px 24px;border-bottom:1px solid var(--d-line)}
 .dad-faq-in{max-width:860px;margin:0 auto}
@@ -121,8 +127,14 @@
 .dad-db-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:22px 0 24px}
 .dad-db-bar select{border:1px solid #CBD5E1;border-radius:10px;padding:9px 12px;font-family:var(--d-fb);font-size:14px;color:var(--d-ink);background:#fff}
 .dad-db-bar label{font-family:var(--d-fh);font-weight:700;font-size:13px;color:var(--d-mut);margin-right:4px}
-.dad-deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.dad-deal{border:1px solid var(--d-line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.dad-deals{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dad-deals::-webkit-scrollbar{display:none}
+.dad-fnav{display:inline-flex;gap:8px;margin-left:6px}
+.dad-farr{width:42px;height:42px;border-radius:50%;border:1.5px solid #CBD5E1;background:#fff;color:var(--d-navy);font-size:22px;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(15,23,42,.08);transition:background .15s ease,border-color .15s ease}
+.dad-farr:hover{border-color:var(--d-gold);background:var(--d-gold)}
+.dad-fempty{flex:1 0 100%;text-align:center;padding:34px 14px;border:1.5px dashed #CBD5E1;border-radius:16px;background:#fff;color:#475569;font-size:14.5px;line-height:1.55}
+.dad-fempty b{display:block;font-family:var(--d-fh);font-size:18px;color:var(--d-ink);margin-bottom:6px}
+.dad-deal{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:1px solid var(--d-line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;box-sizing:border-box}
 .dad-deal:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.08);border-color:#BFDBFE}
 .dad-deal-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dad-deal-type{font-family:var(--d-fh);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px}
@@ -131,6 +143,29 @@
 .dad-deal p{font-size:14px;line-height:1.5;color:var(--d-mut);margin:0;flex:1}
 .dad-deal-a{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
 .dad-deal-a:hover{color:var(--d-navy)}
+/* Deals of the Week (homepage) */
+.dad-week{padding:46px 16px 10px;background:var(--d-bg)}
+.dad-week-in{max-width:1240px;margin:0 auto}
+.dad-week-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.dad-week-hd h2{font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em}
+.dad-week-hd p{color:var(--d-mut);font-size:15.5px;margin:0;max-width:620px}
+.dad-week-tag{display:inline-block;background:var(--d-gold);color:var(--d-navy);font-family:var(--d-fh);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.dad-week-all{display:inline-flex;align-items:center;gap:8px;background:var(--d-gold);color:var(--d-navy);border:0;border-radius:12px;padding:13px 20px;font-family:var(--d-fh);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(251,200,21,.35)}
+.dad-week-all:hover{background:var(--d-gold-h)}
+.dad-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dad-week-grid>div{display:flex;flex-direction:column;min-width:0}
+.dad-week-grid a.hl-product-list-item{display:flex!important;width:100%!important;height:100%!important;margin:0!important;text-decoration:none!important;background:#fff!important;border:1px solid var(--d-line,#E2E8F0)!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 2px 10px rgba(15,23,42,.05)!important;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease!important}
+.dad-week-grid a.hl-product-list-item:hover{transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(13,34,102,.12)!important;border-color:#BFDBFE!important}
+.dad-week-grid .hl-product-list-item-details{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;height:100%!important;padding-bottom:16px!important;overflow:hidden!important}
+.dad-week-grid .image-wrapper{position:relative!important;aspect-ratio:4/3!important;width:100%!important;overflow:hidden!important;background:#EEF2F7!important}
+.dad-week-grid img.hl-product-list-product-image{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .35s ease!important}
+.dad-week-grid a.hl-product-list-item:hover img.hl-product-list-product-image{transform:scale(1.045)!important}
+.dad-week-grid p.hl-product-list-product-name{width:auto!important;max-width:calc(100% - 32px)!important;box-sizing:border-box!important;overflow-wrap:break-word!important;font-family:var(--d-fh)!important;font-size:15.5px!important;line-height:1.38!important;font-weight:700!important;color:var(--d-ink,#0F172A)!important;margin:14px 16px 6px!important;white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+.dad-week-grid .ecomm-price-desktop-container{padding:4px 16px 0!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important}
+.dad-week-grid p.hl-product-list-product-price{font-family:var(--d-fh)!important;font-size:20px!important;font-weight:800!important;color:var(--d-blue,#143299)!important;margin:0!important;letter-spacing:-.01em!important}
+.dad-week-grid .hl-product-list-price-override{font-size:15px!important;color:var(--d-mut,#64748B)!important;text-decoration:line-through!important}
+.dad-week-grid .hl-product-list-price-discount{font-size:13px!important;font-weight:700!important;color:#12B76A!important;background:#ECFDF3!important;padding:2px 8px!important;border-radius:999px!important}
+.dad-week-grid .truncate-text{white-space:normal!important}
 .dad-alert{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(68,125,255,.25),transparent 70%),linear-gradient(160deg,#0B1D59 0%,#143299 100%);padding:60px 24px}
 .dad-alert-in{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}
 .dad-alert .club-tag{display:inline-block;background:var(--d-gold);color:var(--d-navy);font-family:var(--d-fh);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
@@ -152,9 +187,9 @@
 .dad-loc a{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
 .dad-loc a:hover{color:var(--d-navy);text-decoration:underline}
 @media(max-width:1100px){#dadResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media(max-width:1024px){.dad-trust-in{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.dad-trust-in{grid-template-columns:repeat(2,1fr)}.dad-week-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:900px){
-  .dad-deals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dad-deal{flex-basis:calc((100% - 16px)/2)}
   .dad-alert-in,.dad-part-grid{grid-template-columns:1fr}
   #dadResults{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   #dadResults p.hl-product-list-product-name{font-size:13.5px!important;line-height:1.35!important;margin:10px 11px 4px!important}
@@ -169,8 +204,23 @@
   .dad-pass{flex-direction:column;text-align:center}
   .dad-mod-c{padding:0 18px 20px}
 }
-@media(max-width:600px){.dad-deals{grid-template-columns:1fr}.dad-db{padding:44px 16px}.dad-alert{padding:44px 16px}.dad-alert .dad-row2,.dad-mod .dad-row2{grid-template-columns:1fr}}
+@media(max-width:600px){.dad-deal{flex-basis:86%}.dad-week{padding:36px 16px 6px}.dad-week-grid{gap:12px}.dad-week-hd{align-items:flex-start}.dad-week-all{width:100%;justify-content:center}.dad-db{padding:44px 16px}.dad-alert{padding:44px 16px}.dad-alert .dad-row2,.dad-mod .dad-row2{grid-template-columns:1fr}}
 </style>
+
+<!-- 2b. Deals of the Week (this week's biggest price drops, auto-picked every Monday) -->
+<section class="dad-week" id="dad-week" aria-labelledby="dadWeekT" style="display:none">
+  <div class="dad-week-in">
+    <div class="dad-week-hd">
+      <div>
+        <span class="dad-week-tag">This week only</span>
+        <h2 id="dadWeekT">Deals of the Week</h2>
+        <p>The biggest price drops in stock right now &mdash; a fresh pick every Monday. First come, first served.</p>
+      </div>
+      <button type="button" class="dad-week-all" onclick="window.dadFilter&&dadFilter('week')">See all Deals of the Week &rarr;</button>
+    </div>
+    <div class="dad-week-grid" id="dadWeekGrid"></div>
+  </div>
+</section>
 
 <!-- 3. Reviews Slider mounts right here: directly beneath Product Listings, above Trust Banner -->
 <div id="dadRevsSlot" style="padding:18px 16px 0;background:var(--d-bg)"></div>
@@ -192,12 +242,13 @@
       <div class="dad-faq-h">
         <div class="dad-eyebrow" style="margin:0 auto 10px">Community Board</div>
         <h2 id="dad-db-title" style="font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em">Deal Forum</h2>
-        <p style="color:var(--d-mut);font-size:15.5px;margin:0;max-width:640px;margin-left:auto;margin-right:auto">Share a deal you've found with our community and spread the feeling of great deals. Browse by city or type, or post a local gem you spotted today.</p>
+        <p style="color:var(--d-mut);font-size:15.5px;margin:0;max-width:640px;margin-left:auto;margin-right:auto">Garage sales, estate sales, business closings and local service deals from across the Lower Mainland &mdash; all in one place. <strong style="color:var(--d-ink)">Hosting a garage sale? Post it here for free</strong> so local shoppers can find it.</p>
       </div>
       <div class="dad-db-bar">
         <span><label for="dadDbCity">City</label><select id="dadDbCity" onchange="dadRenderDeals()"><option value="">All cities</option></select></span>
-        <span><label for="dadDbType">Type</label><select id="dadDbType" onchange="dadRenderDeals()"><option value="">All types</option><option>Food</option><option>Dining Out</option><option>Experiences</option><option>Clothes &amp; Fashion</option><option>Tools &amp; Home</option><option>Furniture &amp; Home Goods</option><option>Kids &amp; Family</option><option>Beauty &amp; Wellness</option><option>Pets</option><option>Automotive</option><option>Services</option><option>Other</option></select></span>
-        <button type="button" class="dad-ibtn" onclick="dadSubmitDeal()">+ Submit a Deal</button>
+        <span><label for="dadDbType">Type</label><select id="dadDbType" onchange="dadRenderDeals()"><option value="">All types</option><option>Garage Sale</option><option>Estate Sale</option><option>Business Closing</option><option>Moving &amp; Storage</option><option>Home Services</option><option>Community Event</option><option>Other</option></select></span>
+        <button type="button" class="dad-ibtn" onclick="dadSubmitDeal()">+ Post a Sale or Deal</button>
+        <span class="dad-fnav"><button type="button" class="dad-farr" data-dir="-1" aria-label="Previous deals">&lsaquo;</button><button type="button" class="dad-farr" data-dir="1" aria-label="Next deals">&rsaquo;</button></span>
       </div>
       <div class="dad-deals" id="dadDeals"></div>
     </div>
@@ -279,8 +330,8 @@
       <div class="dad-part-grid">
         <div class="dad-pcard">
           <span class="badge">Exclusive Delivery Partner</span>
-          <h3>Hercules Helpers</h3>
-          <p>Most of our deliveries are handled in partnership with <strong>HerculesHelpers.ca</strong> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. Whether you're right in Richmond or out on Vancouver Island, the BC Interior, or the Sunshine Coast, you get careful, professional moving and delivery for less.</p>
+          <div class="dad-pname"><h3>Hercules Helpers</h3><a class="dad-plogo" href="https://herculeshelpers.ca" target="_blank" rel="noopener" aria-label="Visit HerculesHelpers.ca"><img src="https://raw.githubusercontent.com/HHS604/dad-site/main/hercules-helpers-logo.webp" alt="Hercules Helpers moving, delivery and junk removal logo" width="56" height="56" loading="lazy"></a></div>
+          <p>Most of our deliveries are handled in partnership with <a href="https://herculeshelpers.ca" target="_blank" rel="noopener"><strong>HerculesHelpers.ca</strong></a> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. Whether you're right in Richmond or out on Vancouver Island, the BC Interior, or the Sunshine Coast, you get careful, professional moving and delivery for less.</p>
           <div class="dad-icard-acts">
             <button type="button" class="dad-ibtn gold" onclick="dadContact('Delivery Quote')">Get a Delivery Quote</button>
             <a class="dad-ibtn sec" href="https://herculeshelpers.ca" target="_blank" rel="noopener">Visit HerculesHelpers.ca &rarr;</a>
@@ -337,7 +388,7 @@
         <p>Quick, honest answers about how pickup, delivery, shipping, and removals work.</p>
       </div>
       <details open><summary>What kind of items do you sell?</summary><p>A constantly changing mix of quality secondhand furniture, household finds, tools, decor, and unique treasures &mdash; including some pieces in brand-new or like-new condition. Almost every item is one-of-a-kind, so once it's claimed, it's gone.</p></details>
-      <details><summary>How does delivery work, and where do you deliver?</summary><p>Most deliveries are handled by our partner <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="color:var(--d-blue2);font-weight:700">Hercules Helpers</a> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. We deliver anywhere across the Lower Mainland &mdash; plus Vancouver Island, the BC Interior, the Sunshine Coast and more. Delivery is extra and quoted by the item. <button type="button" class="dad-faq-link" onclick="dadContact('Delivery Quote')">Request a delivery quote</button> or tap the Delivery Quote button right on any item page.</p></details>
+      <details><summary>How does delivery work, and where do you deliver?</summary><p>Most deliveries are handled by our partner <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="color:var(--d-blue2);font-weight:700">Hercules Helpers</a> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. We deliver anywhere across the Lower Mainland &mdash; plus Vancouver Island, the BC Interior, the Sunshine Coast and more. Delivery is extra and quoted by the item. <strong>Lower Mainland orders (Langley to the North Shore) can have the delivery fee waived</strong>: small items over $200 by car or bike, or large item loads over $500 by cube truck, on eligible household items. <button type="button" class="dad-faq-link" onclick="dadContact('Delivery Quote')">Request a delivery quote</button> or tap the Delivery Quote button right on any item page.</p></details>
       <details><summary>Where is local pickup, and do I need an appointment?</summary><p>Yes, all pickups are <strong>by appointment only</strong> so someone is ready to meet you. We have two Richmond locations (<strong>16020 River Road</strong> at North Fraser Storage, and <strong>1231 Burdette St</strong>) &mdash; each item listing tells you which spot your item is at. Travelling by transit? We also meet riders at <strong>Bridgeport SkyTrain Station</strong> for small, easy-to-carry items at no extra charge. <button type="button" class="dad-faq-link" onclick="dadLocations()">See full pickup rules &amp; map links</button>.</p></details>
       <details><summary>Do you offer shipping for smaller items?</summary><p>Yes! We ship small items and do everything we can to help long-distance buyers get our deals. Just tap <strong>Shipping Question</strong> on the item page (or <button type="button" class="dad-faq-link" onclick="dadContact('Shipping Question')">message us here</button>) with your postal code.</p></details>
       <details><summary>What payment methods do you accept?</summary><p>You can check out online directly through our store or pay by Interac e-Transfer. Exact e-Transfer instructions are shown at checkout and in your order confirmation.</p></details>
@@ -357,6 +408,7 @@
         <h4>Shop &amp; Explore</h4>
         <ul>
           <li><a href="#available-now" data-f="all">All Available Deals</a></li>
+          <li><a href="#available-now" data-f="week">Deals of the Week</a></li>
           <li><a href="#available-now" data-f="free">Weekly Free Giveaways</a></li>
           <li><a href="#about-us" data-scroll="about-us">About Us</a></li>
           <li><a href="#giving-back" data-scroll="giving-back">Giving Back &amp; Removals</a></li>
@@ -440,11 +492,13 @@
       <p>We keep prices low by running online from two Richmond storage locations instead of an expensive storefront. <strong>Each item listing tells you where your item is located</strong> &mdash; both locations are by appointment only, so please book with us in advance.</p>
       <div class="dad-loc-l">
         <div class="dad-loc featured">
-          <b>1. Delivery &mdash; Priced by the Item</b>
+          <b>1. Delivery &mdash; Quoted by the Item</b>
           <span class="addr">Lower Mainland, Vancouver Island, BC Interior, Sunshine Coast &amp; more</span>
           <ul>
             <li>Most deliveries are done in partnership with <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="margin:0;display:inline">HerculesHelpers.ca</a> at a <strong>special discounted rate exclusive to DealsAndDelivery.ca shoppers</strong>.</li>
             <li>Delivery is extra and quoted by the item &mdash; message us right from any item page for a fast quote.</li>
+            <li><strong>Lower Mainland fee waivers (Langley to the North Shore):</strong> the delivery fee is waived on <strong>small items over $200</strong> (car or bike delivery) and on <strong>large item loads over $500</strong> (cube truck delivery).</li>
+            <li>Eligible household items only. Oversized, overweight or complex items &mdash; or deliveries that require stairs, elevators or disassembly &mdash; do not qualify. We reserve the right to decline the waiver on any item, and exceptions may apply at our discretion.</li>
           </ul>
         </div>
         <div class="dad-loc">
@@ -496,25 +550,25 @@
   <!-- Submit a Deal Modal -->
   <div class="dad-mod wide" id="dadDealMod" role="dialog" aria-modal="true" aria-labelledby="dadSdT" onclick="if(event.target===this)dadCloseDeal()">
     <div class="dad-mod-c">
-      <div class="dad-mod-hd"><h3 id="dadSdT">Submit a Community Deal</h3><button type="button" class="dad-mod-x" onclick="dadCloseDeal()" aria-label="Close">&times;</button></div>
-      <p>Spotted a great deal in the Lower Mainland or online? Share it with our community and spread the feeling of great deals. We quickly review every submission to keep the board helpful and spam-free.</p>
+      <div class="dad-mod-hd"><h3 id="dadSdT">Post a Sale or Deal</h3><button type="button" class="dad-mod-x" onclick="dadCloseDeal()" aria-label="Close">&times;</button></div>
+      <p>Hosting a garage sale? Know about an estate sale, a store closing, or a great local service deal? Post it for free. We quickly review every submission to keep the board accurate and spam-free.</p>
       <form id="dadDealForm" onsubmit="return dadSendDeal(event)">
         <input type="text" name="website_url" class="dad-hp" tabindex="-1" autocomplete="off">
-        <div class="dad-fld"><label for="dadSdTitle">Deal Name *</label><input id="dadSdTitle" name="title" type="text" required maxlength="90" placeholder="e.g. Half-price pizza Thursdays"></div>
-        <div class="dad-fld"><label for="dadSdSum">Short Summary *</label><textarea id="dadSdSum" name="summary" rows="2" required maxlength="220" placeholder="What is the deal and what does it save?"></textarea></div>
+        <div class="dad-fld"><label for="dadSdTitle">Title *</label><input id="dadSdTitle" name="title" type="text" required maxlength="90" placeholder="e.g. Multi-family garage sale, Delta"></div>
+        <div class="dad-fld"><label for="dadSdSum">Short Summary *</label><textarea id="dadSdSum" name="summary" rows="2" required maxlength="220" placeholder="What is for sale and what makes it worth the trip?"></textarea></div>
         <div class="dad-row2">
           <div class="dad-fld"><label for="dadSdCity">City *</label><select id="dadSdCity" name="city" required><option>Vancouver</option><option>Richmond</option><option>Burnaby</option><option>Surrey</option><option>New Westminster</option><option>Coquitlam</option><option>Delta</option><option>Langley</option><option>North Vancouver</option><option>West Vancouver</option><option>Port Coquitlam</option><option>Port Moody</option><option>Maple Ridge</option><option>White Rock</option><option>Online</option></select></div>
-          <div class="dad-fld"><label for="dadSdType">Type *</label><select id="dadSdType" name="type" required><option>Food</option><option>Dining Out</option><option>Experiences</option><option>Clothes &amp; Fashion</option><option>Tools &amp; Home</option><option>Furniture &amp; Home Goods</option><option>Kids &amp; Family</option><option>Beauty &amp; Wellness</option><option>Pets</option><option>Automotive</option><option>Services</option><option>Other</option></select></div>
+          <div class="dad-fld"><label for="dadSdType">Type *</label><select id="dadSdType" name="type" required><option>Garage Sale</option><option>Estate Sale</option><option>Business Closing</option><option>Moving &amp; Storage</option><option>Home Services</option><option>Community Event</option><option>Other</option></select></div>
         </div>
         <div class="dad-fld"><label for="dadSdUrl">Link to Full Details (optional)</label><input id="dadSdUrl" name="url" type="url" placeholder="https://"></div>
-        <div class="dad-fld"><label for="dadSdNotes">Details *</label><textarea id="dadSdNotes" name="details" rows="2" required placeholder="Where, when, promo code, until when..."></textarea></div>
+        <div class="dad-fld"><label for="dadSdNotes">Details *</label><textarea id="dadSdNotes" name="details" rows="2" required placeholder="Address or cross streets, dates &amp; times, highlights..."></textarea></div>
         <div class="dad-row2">
           <div class="dad-fld"><label for="dadSdName">Your Name (optional)</label><input id="dadSdName" name="name" type="text"></div>
           <div class="dad-fld"><label for="dadSdEmail">Your Email (optional)</label><input id="dadSdEmail" name="email" type="email" placeholder="For updates about your deal"></div>
         </div>
-        <button type="submit" class="dad-ibtn gold" style="width:100%;justify-content:center;padding:12px;font-size:15px">Submit Deal for Review</button>
-        <p class="dad-c-note">Deals are checked for accuracy before posting. Thank you for sharing!</p>
-        <div class="dad-c-ok" id="dadDealOk" style="margin-top:12px"><strong>Thanks for sharing!</strong> Your deal was sent for review and will appear on the Deal Forum once approved.</div>
+        <button type="submit" class="dad-ibtn gold" style="width:100%;justify-content:center;padding:12px;font-size:15px">Post for Review</button>
+        <p class="dad-c-note">Posting is always free. Listings are checked for accuracy before they go live.</p>
+        <div class="dad-c-ok" id="dadDealOk" style="margin-top:12px"><strong>Thanks for sharing!</strong> Your listing was sent for review and will appear on the Deal Forum once approved.</div>
       </form>
     </div>
   </div>
@@ -536,7 +590,7 @@
   })();
 
   var FURN=['table','desk','chair','bookshelf','shelf','sofa','couch','dresser','cabinet','bed','bench','stool','rattan','wood','teak','nightstand','coffee table','dining','bookcase','ottoman','tv stand','coat stand','wardrobe','armchair','recliner','futon','mattress','bed frame'];
-  var LABELS={all:'All Deals',furniture:'Furniture',other:'Household & More',free:'Free Giveaways',under25:'Under $25',new:'Just Added'};
+  var LABELS={all:'All Deals',furniture:'Furniture',other:'Household & More',free:'Free Giveaways',week:'Deals of the Week',under25:'Under $25',new:'Just Added'};
   var CATS=[
     ['antiques','Antiques & Collectibles',['antique','vintage','collectible','collectibles','figurine','porcelain','china','crystal','brass','art','painting','print','sculpture','krystonia','clock','silver','teapot','trophy','coin','statue','decor piece','ornament']],
     ['kitchen','Kitchen & Dining',['kitchen','cookware','pot','pan ','pans','dish','plate','bowl','mug','glassware','cutlery','appliance','coffee maker','kettle','thermos','thermometer','bakeware','serving','tray','utensil','cake','jar','canister','barware','wine']],
@@ -630,9 +684,29 @@
       enrichTagSearch();
       renderConds(ALL);
       if(TAGS) renderTags(ALL);
+      renderWeekHome();
       return ALL;
     })['catch'](function(e){LOADING=null;throw e;});
     return LOADING;
+  }
+  /* Deals of the Week: the week's 8 biggest price drops (auto-picked each Monday, ties rotate weekly) */
+  var WEEK=null;
+  function weekSeed(){var d=new Date();var jan=new Date(d.getFullYear(),0,1);return d.getFullYear()*100+Math.floor(((d-jan)/864e5+jan.getDay())/7);}
+  function weekPicks(){
+    if(WEEK) return WEEK;
+    var seed=weekSeed();
+    function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i)+seed)|0;return (x>>>0)/4294967296;}
+    var c=(ALL||[]).filter(function(it){return it.cmp && it.price>0;}).map(function(it){return {it:it,pct:(1-it.price/it.cmp),r:h(it.id+':'+seed)};});
+    c.sort(function(a,b){return (b.pct-a.pct)||(a.r-b.r);});
+    WEEK=c.slice(0,8).map(function(x){return x.it;});
+    var e=document.getElementById('dadWeekN'); if(e) e.textContent=WEEK.length||'';
+    return WEEK;
+  }
+  function renderWeekHome(){
+    var g=document.getElementById('dadWeekGrid'), s=document.getElementById('dad-week'); if(!g||!s) return;
+    var p=weekPicks().slice(0,4);
+    if(!p.length){s.style.display='none';return;}
+    g.innerHTML=p.map(cardHTML).join(''); s.setAttribute('data-ok','1'); s.style.display='';
   }
   function cardHTML(it){
     var badge=(it.price===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
@@ -658,6 +732,7 @@
   }
   function setMode(scan){
     CUR_FILTERED=!!scan;
+    var ws=document.getElementById('dad-week'); if(ws) ws.style.display=(scan||ws.getAttribute('data-ok')!=='1')?'none':'';
     [].slice.call(document.querySelectorAll('.product-list-container')).forEach(function(c){ if(c.id!=='dadResults') c.style.setProperty('display',scan?'none':'','important'); });
     var pg=document.querySelector('.ec-pagination-container');
     if(pg) pg.style.setProperty('display',scan?'none':'','important');
@@ -704,6 +779,7 @@
         var ok=true;
         if(f==='under25') ok=(it.price<25);
         else if(f==='free') ok=(it.price===0);
+        else if(f==='week') ok=weekPicks().some(function(x){return x.id===it.id;});
         else if(f.indexOf('cond:')===0) ok=(it.cond===f.slice(5));
         else if(f==='furniture') ok=isFurniture(it.txt);
         else if(f==='other') ok=!isFurniture(it.txt);
@@ -822,7 +898,7 @@
       else loadTags().then(function(t){ TAGS=TAGS||t; FREEID=FREEID||t.free; onTags(t); markTag(h); applyFilter(h,''); })['catch'](function(){});
       return;
     }
-    if(h==='free'||h==='furniture'||h==='all'){
+    if(h==='free'||h==='furniture'||h==='all'||h==='week'){
       markTag(h); applyFilter(h,'');
       var s2=document.getElementById('available-now'); if(s2) setTimeout(function(){s2.scrollIntoView({behavior:'smooth'});},450);
       return;
@@ -932,13 +1008,14 @@
       var type=(document.getElementById('dadDbType')||{}).value||'';
       var today=new Date().toISOString().slice(0,10);
       var list=(DEALS||[]).filter(function(d){return !d.until || d.until>=today;}).filter(function(d){return (!city||d.city===city)&&(!type||d.type===type);});
-      if(!list.length){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:#475569">No deals posted here yet. Spotted a great one? <button type="button" class="dad-faq-link" onclick="dadSubmitDeal()">Share it with the community</button>.</div>';return;}
+      if(!list.length){var any=(DEALS||[]).length;box.innerHTML='<div class="dad-fempty">'+(any?'':'<b>No listings yet &mdash; be the first to post.</b>')+'Spotted a <strong>garage sale, estate sale, business closing</strong> or a great local service deal? Posting is free.<br><button type="button" class="dad-faq-link" style="margin-top:10px" onclick="dadSubmitDeal()">'+(any?'Show all listings':'Post a Sale or Deal')+'</button></div>';dadUpdFnav();return;}
       box.innerHTML=list.map(function(d){
-        return '<article class="dad-deal"><div class="dad-deal-top"><span class="dad-deal-type">'+esc(d.type||'Other')+'</span><span class="dad-deal-city"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+esc(d.city||'')+'</span></div>'+
+        return '<article class="dad-deal"><div class="dad-deal-top"><span class="dad-deal-type">'+esc(dealType(d.type))+'</span><span class="dad-deal-city"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+esc(d.city||'')+'</span></div>'+
           '<h3>'+esc(d.title||'')+'</h3><p>'+esc(d.summary||'')+'</p>'+
           (d.url?'<a class="dad-deal-a" href="'+esc(d.url)+'" target="_blank" rel="noopener nofollow">View full details &rarr;</a>':'')+
           '</article>';
       }).join('');
+      dadUpdFnav();
     }
     if(DEALS){draw();return;}
     box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#475569">Loading deals\u2026</div>';
@@ -951,7 +1028,28 @@
       }
       draw();
     })['catch'](function(){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:#475569">Deals are loading. Please check back shortly.</div>';});
+    var nav=document.querySelector('.dad-fnav');
+    if(nav && !nav.getAttribute('data-bound')){
+      nav.setAttribute('data-bound','1');
+      nav.addEventListener('click',function(ev){
+        var b=ev.target.closest?ev.target.closest('[data-dir]'):null; if(!b) return;
+        var tr=document.getElementById('dadDeals'); if(!tr) return;
+        var cd=tr.querySelector('.dad-deal');
+        var step=cd?(cd.getBoundingClientRect().width+16):tr.clientWidth;
+        tr.scrollBy({left:(+b.getAttribute('data-dir'))*step,behavior:'smooth'});
+      });
+      window.addEventListener('resize',dadUpdFnav);
+    }
   };
+  var DEALTYPES=['Garage Sale','Estate Sale','Business Closing','Moving & Storage','Home Services','Community Event','Other'];
+  function dealType(t){
+    t=String(t||'').trim(); if(!t) return 'Other';
+    var m={food:'Other','dining out':'Other',experiences:'Community Event','clothes & fashion':'Other','tools & home':'Home Services','furniture & home goods':'Other','kids & family':'Other','beauty & wellness':'Home Services',pets:'Other',automotive:'Other',services:'Home Services',other:'Other',
+      'garage sales':'Garage Sale','estate sales':'Estate Sale','business closures':'Business Closing','moving & storage':'Moving & Storage','home services':'Home Services','community events':'Community Event'};
+    var k=t.toLowerCase(); t=m[k]||t;
+    return DEALTYPES.indexOf(t)>-1?t:'Other';
+  }
+  function dadUpdFnav(){var tr=document.getElementById('dadDeals'),nav=document.querySelector('.dad-fnav');if(!tr||!nav)return;nav.style.display=(tr.scrollWidth>tr.clientWidth+4)?'':'none';}
   window.dadSubmitDeal=function(){var f=document.getElementById('dadDealForm');var ok=document.getElementById('dadDealOk');if(f){f.style.display='block';f.reset();}if(ok)ok.style.display='none';document.getElementById('dadDealMod').classList.add('open');};
   window.dadCloseDeal=function(){document.getElementById('dadDealMod').classList.remove('open');};
   window.dadSendDeal=function(ev){

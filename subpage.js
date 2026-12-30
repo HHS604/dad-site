@@ -79,7 +79,7 @@
   '@media(max-width:640px){.dad-card{margin:16px 12px;padding:18px}.dad-ban{padding:24px 16px}.dad-row2{grid-template-columns:1fr}.dad-chat-fab{right:12px;bottom:14px;padding:10px 15px;font-size:13px}.dad-mod2-box{padding:0 16px 18px}}';
   CSS+='body.dad-sub #col-2n6aAHbWPT{display:none!important}';
 
-  var T=isCart?['Your Cart','Review your items, then continue to checkout. Pickup is free by appointment; delivery is extra.']
+  var T=isCart?['Your Cart','Review your items, then continue to checkout. Pickup is free by appointment; delivery is extra (fee waived on qualifying Lower Mainland orders: small items over $200, or large item loads over $500).']
     :isCheckout?['Secure Checkout','Online payment or Interac e-Transfer. We confirm pickup or delivery by email after your order.']
     :isThanks?['Order Received','Thank you for shopping with Deals and Delivery!']
     :isContact?['Contact Us','Questions about an item, pickup, delivery, shipping, or removals? Send us a message and we will get right back to you.']
@@ -322,7 +322,7 @@
     if(document.getElementById('dadSFoot')) return;
     var f=document.createElement('div'); f.className='dad-sfoot'; f.id='dadSFoot';
     f.innerHTML='<div class="dad-sfoot-in"><div><img src="'+LOGO_URL+'" alt="Deals and Delivery"><p><strong>DealsAndDelivery.ca</strong> &mdash; Your online deals store for quality secondhand furniture, household finds and treasures. Serving Metro Vancouver and the Lower Mainland.</p></div>'+
-      '<div class="links"><a href="/products-list">Shop All Deals</a><a href="/products-list#free">Free Giveaways</a><button class="dad-lnk" type="button" onclick="dadLocations()">Delivery, Pickup &amp; Shipping</button><button class="dad-lnk" type="button" onclick="dadContact()">Contact Us</button><a href="/privacy-policy">Privacy Policy</a></div></div>'+
+      '<div class="links"><a href="/products-list">Shop All Deals</a><a href="/products-list#week">Deals of the Week</a><a href="/products-list#free">Free Giveaways</a><button class="dad-lnk" type="button" onclick="dadLocations()">Delivery, Pickup &amp; Shipping</button><button class="dad-lnk" type="button" onclick="dadContact()">Contact Us</button><a href="/privacy-policy">Privacy Policy</a></div></div>'+
       '<div class="bar">&copy; '+new Date().getFullYear()+' Deals and Delivery (DealsAndDelivery.ca) &ndash; Serving the Lower Mainland</div>';
     document.body.appendChild(f);
   }
@@ -354,7 +354,7 @@
       card('<h2>How pickup, delivery &amp; payment work</h2><p>Pickup is free by appointment at either Richmond location (each item lists its spot). Delivery is available across the Lower Mainland, Vancouver Island, Interior and Sunshine Coast with our partner <strong>Hercules Helpers</strong> at an exclusive DealsAndDelivery.ca customer rate. Prefer Interac e-Transfer? Complete checkout and we\'ll confirm everything by email.</p><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>');
     }
     if(isCheckout){
-      var html='<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay by card</b> in the secure form below, or by <b>Interac e-Transfer</b> to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li><b>We message you within 24 hours</b> to confirm your pickup appointment, delivery quote &amp; time, or shipping.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on your listing.</li></ol><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>';
+      var html='<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay by card</b> in the secure form below, or by <b>Interac e-Transfer</b> to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li><b>We message you within 24 hours</b> to confirm your pickup appointment, delivery quote &amp; time, or shipping.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on your listing. In the Lower Mainland (Langley to the North Shore), the delivery fee is waived on small items over $200 or large item loads over $500.</li></ol><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>';
       var tries=0;(function place(){
         if(document.getElementById('dadCoCard')) return;
         var t=document.getElementById('section-pRuAypC9AkN')||document.querySelector('section[id^="section-"]:not(#section-XaYU6EW7oT):not(#section-rXHjMJysW)');

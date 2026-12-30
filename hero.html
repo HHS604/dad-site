@@ -177,6 +177,12 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 .dad-ct em{font-style:normal;opacity:.65;font-size:12px}
 .dad-ct.on,.dad-ct:hover{background:var(--d-gold);color:var(--d-navy);border-color:var(--d-gold)}
 .dad-burg-all{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--d-gold);color:var(--d-navy);border:0;border-radius:11px;padding:13px 16px;font-family:var(--d-fh);font-weight:800;font-size:15px;cursor:pointer;margin:6px 0 10px}
+.dad-week-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:linear-gradient(90deg,#FFE07A 0%,var(--d-gold) 55%,#F5B800 100%);color:var(--d-navy);border:0;border-radius:11px;padding:12px 14px;font-family:var(--d-fh);font-weight:800;font-size:15px;cursor:pointer;margin:0 0 8px;box-shadow:0 3px 12px rgba(251,200,21,.28)}
+.dad-week-btn:hover{filter:brightness(1.04)}
+.dad-week-btn.on{box-shadow:inset 0 0 0 3px var(--d-navy),0 3px 12px rgba(251,200,21,.28)}
+.dad-week-btn .star{font-size:16px;line-height:1}
+.dad-week-n{background:var(--d-navy);color:var(--d-gold);border-radius:999px;padding:2px 9px;font-size:12.5px;min-width:18px}
+.dad-week-n:empty{display:none}
 .dad-burg-lbl{font-family:var(--d-fh);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--d-gold);padding:14px 6px 8px}
 .dad-bg{width:100%}
 .dad-bg-h{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:13px 6px;font-family:var(--d-fh);font-weight:700;font-size:15.5px;cursor:pointer;text-align:left}
@@ -342,6 +348,7 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
         <button type="submit">Search</button>
       </form>
       <button type="button" class="dad-burg-all" data-tf="all" onclick="dadQuick('all')">All Deals <span>&rarr;</span></button>
+      <button type="button" class="dad-week-btn" id="dadWeekBtn" data-tf="week" onclick="dadQuick('week')" aria-label="See Deals of the Week"><span class="star">&#9733;</span>Deals of the Week <span class="dad-week-n" id="dadWeekN"></span><span>&rarr;</span></button>
       <button type="button" class="dad-tg" style="width:100%;justify-content:center;margin-bottom:4px;background:#DCFCE7;color:#14532D;border-color:#86EFAC;font-weight:800" data-tf="free" onclick="dadQuick('free')">Free Giveaways</button>
       <div class="dad-burg-lbl">Condition</div>
       <div class="dad-cond" id="dadCondBox">
