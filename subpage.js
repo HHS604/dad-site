@@ -5,7 +5,9 @@
   function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn);}
   var P=(location.pathname||'/').replace(/\/+$/,'')||'/';
   var isCart=/\/cart$/i.test(P), isCheckout=/\/checkout$/i.test(P), isThanks=/thank/i.test(P),
-      isContact=/contact/i.test(P), isProduct=/\/product/i.test(P);
+      /* Exact product routes only: /product-details/product/<id> or /product/<id>.
+         Must NOT match /products-list (that page needs the hero + filter engine). */
+      isContact=/contact/i.test(P), isProduct=/\/product-details\/|\/product\//i.test(P);
   if(!(isCart||isCheckout||isThanks||isContact||isProduct)) return;
   window.__dadNoFilter=1;
 
