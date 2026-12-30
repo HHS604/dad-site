@@ -144,6 +144,12 @@
 .dad-deal-a{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
 .dad-deal-a:hover{color:var(--d-navy)}
 /* Deals of the Week (homepage) */
+.dad-week-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#FFE07A 0%,var(--d-gold) 60%,#F5B800 100%);color:var(--d-navy);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px;box-shadow:0 3px 12px rgba(251,200,21,.25)}
+.dad-week-bar .t{font-family:var(--d-fh);font-weight:800;font-size:15px}
+.dad-week-bar .s{color:rgba(9,21,62,.78)}
+.dad-week-bar button{margin-left:auto;background:var(--d-navy);color:var(--d-gold);border:0;border-radius:9px;padding:8px 14px;font-family:var(--d-fh);font-weight:800;font-size:13px;cursor:pointer}
+.dad-wk-card{outline:2.5px solid var(--d-gold);outline-offset:-2.5px;border-radius:18px}
+@media(max-width:600px){.dad-week-bar button{margin-left:0}}
 .dad-week{padding:46px 16px 10px;background:var(--d-bg)}
 .dad-week-in{max-width:1240px;margin:0 auto}
 .dad-week-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
@@ -206,21 +212,6 @@
 }
 @media(max-width:600px){.dad-deal{flex-basis:86%}.dad-week{padding:36px 16px 6px}.dad-week-grid{gap:12px}.dad-week-hd{align-items:flex-start}.dad-week-all{width:100%;justify-content:center}.dad-db{padding:44px 16px}.dad-alert{padding:44px 16px}.dad-alert .dad-row2,.dad-mod .dad-row2{grid-template-columns:1fr}}
 </style>
-
-<!-- 2b. Deals of the Week (this week's biggest price drops, auto-picked every Monday) -->
-<section class="dad-week" id="dad-week" aria-labelledby="dadWeekT" style="display:none">
-  <div class="dad-week-in">
-    <div class="dad-week-hd">
-      <div>
-        <span class="dad-week-tag">This week only</span>
-        <h2 id="dadWeekT">Deals of the Week</h2>
-        <p>The biggest price drops in stock right now &mdash; a fresh pick every Monday. First come, first served.</p>
-      </div>
-      <button type="button" class="dad-week-all" onclick="window.dadFilter&&dadFilter('week')">See all Deals of the Week &rarr;</button>
-    </div>
-    <div class="dad-week-grid" id="dadWeekGrid"></div>
-  </div>
-</section>
 
 <!-- 3. Reviews Slider mounts right here: directly beneath Product Listings, above Trust Banner -->
 <div id="dadRevsSlot" style="padding:18px 16px 0;background:var(--d-bg)"></div>
@@ -627,7 +618,7 @@
       var b=imgW.querySelector('.dad-card-badge');
       if(!b){ b=document.createElement('span'); b.className='dad-card-badge'; imgW.appendChild(b); }
       var bt=(getPrice(a)===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
-      if(b.textContent!==bt) b.textContent=bt;
+      if(b.textContent!==bt && !a.closest('.dad-wk-card')) b.textContent=bt;
     }
     var det=a.querySelector('.hl-product-list-item-details');
     if(det && !det.querySelector('.dad-card-foot')){
@@ -684,29 +675,71 @@
       enrichTagSearch();
       renderConds(ALL);
       if(TAGS) renderTags(ALL);
-      renderWeekHome();
+      loadWeekCfg().then(renderWeekHome)['catch'](function(){});
       return ALL;
     })['catch'](function(e){LOADING=null;throw e;});
     return LOADING;
   }
-  /* Deals of the Week: the week's 8 biggest price drops (auto-picked each Monday, ties rotate weekly) */
-  var WEEK=null;
-  function weekSeed(){var d=new Date();var jan=new Date(d.getFullYear(),0,1);return d.getFullYear()*100+Math.floor(((d-jan)/864e5+jan.getDay())/7);}
+  /* Deals of the Week: manual SKUs (week.json, set every Monday) or auto = 2 biggest discounts + 2 slowest movers (age.json). Cards shown first on the homepage. */
+  var WEEK=null, WKCFG=null, AGE=null;
+  function ct(t){return String(t||'').replace(/\s*#?B\d{2}\s*$/,'').trim();}
+  function nrm(x){return String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+  function loadWeekCfg(){
+    if(WKCFG!==null) return Promise.resolve(WKCFG);
+    var B='https://raw.githubusercontent.com/HHS604/dad-site/main/';
+    function jget(f,dflt){return fetch(B+f+'?b='+Math.floor(Date.now()/300000),{credentials:'omit'}).then(function(r){return r.json();})['catch'](function(){return dflt;});}
+    return Promise.all([jget('week.json',{skus:[]}),jget('age.json',{items:{}})]).then(function(a){
+      WKCFG=a[0]||{skus:[]}; AGE=a[1]||{items:{}}; if(!WKCFG.skus) WKCFG.skus=[]; if(!AGE.items) AGE.items={};
+      return WKCFG;
+    });
+  }
+  function ageInfo(it){var x=(AGE&&AGE.items&&AGE.items[nrm(ct(it.name))])||null; return x||null;}
   function weekPicks(){
     if(WEEK) return WEEK;
     var seed=weekSeed();
-    function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i)+seed)|0;return (x>>>0)/4294967296;}
-    var c=(ALL||[]).filter(function(it){return it.cmp && it.price>0;}).map(function(it){return {it:it,pct:(1-it.price/it.cmp),r:h(it.id+':'+seed)};});
-    c.sort(function(a,b){return (b.pct-a.pct)||(a.r-b.r);});
-    WEEK=c.slice(0,8).map(function(x){return x.it;});
+    function h(x){var v=0;for(var i=0;i<x.length;i++)v=(v*31+x.charCodeAt(i)+seed)|0;return (v>>>0)/4294967296;}
+    var list=ALL||[], picked=[], used={};
+    function take(it){ if(!it||used[it.id]) return; used[it.id]=1; picked.push(it); }
+    (WKCFG&&WKCFG.skus||[]).forEach(function(sk){
+      var k=String(sk).toLowerCase().trim(); if(!k) return;
+      var it=list.filter(function(x){var a=ageInfo(x);return a&&a.sku&&String(a.sku).toLowerCase()===k;})[0]
+          || list.filter(function(x){return ct(x.name).toLowerCase()===k;})[0]
+          || list.filter(function(x){return x.name.toLowerCase().indexOf(k)>-1;})[0];
+      take(it);
+    });
+    if(picked.length<4){
+      /* Auto: 2 standout deals (biggest discount vs. new price) + 2 slow movers (oldest Date Added), then fill */
+      var c=list.filter(function(it){return it.cmp&&it.price>0;}).map(function(it){var a=ageInfo(it);return {it:it,pct:(1-it.price/it.cmp),r:h(it.id+':'+seed),added:(a&&a.added)||'9999-99-99'};});
+      var hot=c.slice().sort(function(a,b){return (b.pct-a.pct)||(a.r-b.r);});
+      hot.slice(0,2).forEach(function(x){ if(picked.length<2) take(x.it); });
+      var slow=c.slice().sort(function(a,b){return (a.added<b.added?-1:(a.added>b.added?1:0))||(b.pct-a.pct)||(a.r-b.r);});
+      slow.forEach(function(x){ if(picked.length<4) take(x.it); });
+      hot.forEach(function(x){ if(picked.length<4) take(x.it); });
+    }
+    WEEK=picked;
     var e=document.getElementById('dadWeekN'); if(e) e.textContent=WEEK.length||'';
     return WEEK;
   }
   function renderWeekHome(){
-    var g=document.getElementById('dadWeekGrid'), s=document.getElementById('dad-week'); if(!g||!s) return;
-    var p=weekPicks().slice(0,4);
-    if(!p.length){s.style.display='none';return;}
-    g.innerHTML=p.map(cardHTML).join(''); s.setAttribute('data-ok','1'); s.style.display='';
+    if(WKCFG===null){loadWeekCfg().then(renderWeekHome)['catch'](function(){});return;}
+    if(!ALL) return;
+    var p=weekPicks(); if(!p.length) return;
+    var box=listContainer(); if(!box) return;
+    var wraps=getWraps(), first=box.firstElementChild;
+    p.forEach(function(it){
+      var hit=null;
+      for(var i=0;i<wraps.length;i++){ var hr=wraps[i].a.getAttribute('href')||''; if(hr.indexOf(it.id)>-1){hit=wraps[i].wrap;break;} }
+      if(!hit){ var t=document.createElement('div'); t.innerHTML=cardHTML(it); hit=t.firstChild; if(hit&&hit.nextSibling)t.removeChild(hit.nextSibling); }
+      if(!hit) return;
+      hit.classList.add('dad-wk-card');
+      var b=hit.querySelector('.dad-card-badge'); if(b) b.textContent='\u2605 DEALS OF THE WEEK';
+      box.insertBefore(hit, first);
+    });
+    if(!document.getElementById('dadWeekBar')){
+      var bar=document.createElement('div'); bar.id='dadWeekBar'; bar.className='dad-week-bar';
+      bar.innerHTML='<span class="t">\u2605 Deals of the Week</span><span class="s">Shown first &mdash; first come, first served.</span><button type="button" onclick="window.dadFilter&&dadFilter(\'week\')">See them all &rarr;</button>';
+      box.parentNode.insertBefore(bar, box);
+    }
   }
   function cardHTML(it){
     var badge=(it.price===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
@@ -732,7 +765,7 @@
   }
   function setMode(scan){
     CUR_FILTERED=!!scan;
-    var ws=document.getElementById('dad-week'); if(ws) ws.style.display=(scan||ws.getAttribute('data-ok')!=='1')?'none':'';
+    var wb=document.getElementById('dadWeekBar'); if(wb) wb.style.display=scan?'none':'';
     [].slice.call(document.querySelectorAll('.product-list-container')).forEach(function(c){ if(c.id!=='dadResults') c.style.setProperty('display',scan?'none':'','important'); });
     var pg=document.querySelector('.ec-pagination-container');
     if(pg) pg.style.setProperty('display',scan?'none':'','important');
@@ -752,6 +785,7 @@
   function noteHTML(t){return '<div style="grid-column:1/-1;text-align:center;padding:40px 10px;color:#0B1B5E;font-weight:600">'+esc(t)+'</div>';}
   var RUN=0;
   function applyFilter(f, q, retry){
+    if(f==='week' && WKCFG===null){ loadWeekCfg().then(function(){ applyFilter(f,q,retry); }); return; }
     var MY=++RUN;
     var ql=(q||'').trim().toLowerCase();
     var isFiltered=(f && f!=='all' && f!=='new') || !!ql;
@@ -764,6 +798,7 @@
       setMode(false); rb.innerHTML='';
       showBar('');
       decorateCards();
+      renderWeekHome();
       return;
     }
     var parts=[];

@@ -93,7 +93,8 @@ def sheet_rows():
     for i, r in enumerate(gvalues("Master Inventory!A5:AA400"), 5):
         r = r + [""] * (27 - len(r))
         if r[0].startswith("DAD"):
-            rows[r[0]] = {"row": i, "status": r[1].strip(), "qty": r[2].strip(), "title": r[3], "price": r[10],
+            rows[r[0]] = {"row": i, "sku": r[0], "status": r[1].strip(), "qty": r[2].strip(), "title": r[3], "price": r[10],
+                          "added": (r[14][:10] if len(r) > 14 and r[14] else ""),
                           "instock": r[26].strip()}
     return rows
 
@@ -135,6 +136,10 @@ def sync_products():
             else:
                 L(f"  ! visibility {p['name'][:40]}: {msg}")
     L(f"Products: {len(prods)} on site, {hidden} hidden, {shown} re-shown, {unmatched} unmatched.")
+    # age.json -> site uses it for Deals of the Week slow movers (oldest Date Added)
+    items = {norm(clean_title(r["title"])): {"sku": r["sku"], "added": r["added"]}
+             for r in rows.values() if is_avail(r)}
+    json.dump({"updated": TODAY, "items": items}, open(f"{REPO}/age.json", "w"))
     on_site = {norm(clean_title(p["name"])) for p in prods}
     newav = [c for c, r in rows.items() if is_avail(r) and norm(clean_title(r["title"])) not in on_site]
     if newav:
@@ -250,7 +255,7 @@ def sync_deals():
     all_deals = approved + [s for s in seed if norm(s["title"]) not in seed_keys]
     json.dump({"updated": TODAY, "deals": all_deals}, open(seed_path, "w"), indent=1)
     L(f"Deals: {n} newly approved, {len(all_deals)} live on the board.")
-    subprocess.run(["git", "-C", REPO, "add", "deals.json"])
+    subprocess.run(["git", "-C", REPO, "add", "deals.json", "age.json"])
     subprocess.run(["git", "-C", REPO, "-c", "user.name=Deals and Delivery", "-c",
                     "user.email=dealsanddeliverygva@gmail.com", "commit", "-qm", f"Daily sync {TODAY}"])
     subprocess.run(["git", "-C", REPO, "push", "-q", "origin", "HEAD:main"])

@@ -1,0 +1,5 @@
+{
+ "week": "",
+ "skus": [],
+ "note": "Monday override for Deals of the Week. Put 4 DAD SKUs (or exact title words) in skus. Empty = auto: 2 biggest discounts vs. new price + 2 slowest movers (oldest Date Added)."
+}
