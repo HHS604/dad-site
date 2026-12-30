@@ -518,8 +518,11 @@
           txt:(name+' '+stripHtml(p.description)).toLowerCase(),nameL:name.toLowerCase()};
         it.cats=catsOf(it.txt);
         it.cids=p.collectionIds||[];
+        it.cond=condOf(it.txt);
         return it;
       });
+      LIST=ALL;
+      if(TAGS){ renderTags(ALL); renderConds(ALL); }
       return ALL;
     })['catch'](function(e){LOADING=null;throw e;});
     return LOADING;
@@ -574,7 +577,7 @@
       return;
     }
     var parts=[];
-    if(f && f!=='all' && f!=='new') parts.push(tagName(f)||LABELS[f]||f);
+    if(f && f!=='all' && f!=='new') parts.push(labelOf(f));
     if(ql) parts.push('"'+q.trim()+'"');
     var ckey=f+'|'+ql, CACHE=window.__dadCache||(window.__dadCache={});
     if(typeof CACHE[ckey]==='string'){ rb.innerHTML=CACHE[ckey]; setMode(true); showBar(CACHE[ckey+'_bar']); return; }
@@ -587,7 +590,8 @@
       list.forEach(function(it){
         var ok=true;
         if(f==='under25') ok=(it.price<25);
-        else if(f==='free') ok=(it.price===0);
+        else if(f==='free') ok=(it.price===0 || (FREEID && it.cids.indexOf(FREEID)>-1));
+        else if(f.indexOf('cond:')===0) ok=(it.cond===f.slice(5));
         else if(f==='furniture') ok=isFurniture(it.txt);
         else if(f==='other') ok=!isFurniture(it.txt);
         else if(f.indexOf('tag:')===0) ok=it.cids.indexOf(f.slice(4))>-1;
@@ -595,7 +599,7 @@
         if(ok && ql) ok=(it.txt.indexOf(ql)>-1);
         if(ok){ html.push(cardHTML(it)); total++; }
       });
-      var barText=total?('Showing '+total+' item'+(total===1?'':'s')+' for '+parts.join(' + ')):('No items listed under '+(ql?('"'+q.trim()+'"'):(tagName(f)||LABELS[f]||f))+' right now');
+      var barText=total?('Showing '+total+' item'+(total===1?'':'s')+' for '+parts.join(' + ')):('No items listed under '+(ql?('"'+q.trim()+'"'):labelOf(f))+' right now');
       rb.innerHTML=total?html.join(''):noteHTML(barText.replace(/^No items listed under /,'No items listed under '));
       setMode(true);
       CACHE[ckey]=rb.innerHTML; CACHE[ckey+'_bar']=barText;
@@ -609,41 +613,64 @@
   /* ---------- Tag menu (left burger) + About Us ---------- */
   var TAGS=null;
   function tagName(f){ if(f&&f.indexOf('tag:')===0){ var id=f.slice(4); if(TAGS){ for(var k in TAGS.collections){ if(k===id) return TAGS.collections[k]; } } return 'selected tag'; } return ''; }
-  function loadTags(){ if(TAGS) return Promise.resolve(TAGS); return fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/tags.json?b='+Math.floor(Date.now()/300000)).then(function(r){return r.json();}).then(function(d){TAGS=d;return d;}); }
+  var CONDL={new:'New',like:'Like New',good:'Good',fair:'Fair'};
+  function labelOf(f){ if(f.indexOf('cond:')===0) return CONDL[f.slice(5)]||f; return tagName(f)||LABELS[f]||f; }
+  function loadTags(){ if(TAGS) return Promise.resolve(TAGS); return fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/tags.json?b='+Math.floor(Date.now()/300000)).then(function(r){return r.json();}).then(function(d){return d;}); }
   function markTag(f){ document.querySelectorAll('#dadBurg .dad-tg').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tf')===f);}); }
-  function buildBurger(){
-    var box=document.getElementById('dadBurgBody'); if(!box) return;
-    box.innerHTML='<button type="button" class="dad-burg-all" data-tf="all">All Deals <span>&rarr;</span></button>'+
-      '<div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:12px 6px">Loading tags\u2026</div></div>';
+  var FREEID=null, LIST=null;
+  function condOf(t){
+    var m=t.match(/condition:\s*new/);
+    if(m) return 'new';
+    m=t.match(/condition:\s*used\s*[-\u2013]\s*(like new|good|fair|poor|for parts)/);
+    if(!m) return '';
+    var g=m[1];
+    if(g==='like new') return 'like';
+    if(g==='fair'||g==='poor') return 'fair';
+    if(g==='for parts') return 'fair';
+    return 'good';
+  }
+  function buildBurger(){ renderTags(null); renderConds(null); }
+  function renderTags(list){
+    var box=document.getElementById('dadBurgTags'); if(!box || !TAGS) return;
+    var cnt={};
+    if(list){ list.forEach(function(it){ it.cids.forEach(function(c){ cnt[c]=(cnt[c]||0)+1; }); }); }
+    var h='';
+    TAGS.groups.forEach(function(g){
+      var tg=g.tags.filter(function(t){ return !list || (cnt[t[0]]||0)>0; });
+      if(!tg.length) return;
+      h+='<div class="dad-bg"><button type="button" class="dad-bg-h">'+esc(g.name)+'<i>+</i></button><div class="dad-bg-t">'+
+         tg.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+(list?cnt[t[0]]:t[2])+'</em></button>';}).join('')+'</div></div>';
+    });
+    box.innerHTML=h||'<div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">No tags available right now.</div>';
+    var hash=decodeURIComponent((location.hash||'').slice(1));
+    if(hash.indexOf('tag:')===0) markTag(hash);
+  }
+  function renderConds(list){
+    var cnt={new:0,like:0,good:0,fair:0};
+    if(list){ list.forEach(function(it){ if(it.cond) cnt[it.cond]++; }); }
+    window.dadSetCounts && window.dadSetCounts(null,cnt);
+  }
+  function markTag(f){ document.querySelectorAll('#dadBurg .dad-tg').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tf')===f);});
+    document.querySelectorAll('#dadBurg .dad-ct').forEach(function(b){b.classList.toggle('on',('cond:'+b.getAttribute('data-cond'))===f);}); }
+  function onTags(d){
+    TAGS=d; FREEID=d.free||null;
+    renderTags(LIST); renderConds(LIST);
+    var box=document.getElementById('dadBurgTags'); if(!box || box.getAttribute('data-bound')) return; box.setAttribute('data-bound','1');
     box.addEventListener('click',function(ev){
       var g=ev.target.closest?ev.target.closest('.dad-bg-h'):null;
       if(g){ g.parentNode.classList.toggle('open'); return; }
       var b=ev.target.closest?ev.target.closest('[data-tf]'):null; if(!b) return;
-      var f=b.getAttribute('data-tf');
-      markTag(f);
-      applyFilter(f,'');
-      if(window.dadBurgerClose) dadBurgerClose();
-      var sec=document.getElementById('available-now'); if(sec) sec.scrollIntoView({behavior:'smooth'});
+      window.dadQuick && window.dadQuick(b.getAttribute('data-tf'));
     });
-    loadTags().then(function(d){
-      var h='<button type="button" class="dad-tg" style="width:100%;justify-content:center;margin-bottom:4px;background:#DCFCE7;color:#14532D;border-color:#86EFAC;font-weight:800" data-tf="free">Free Giveaways</button>';
-      h+='<div class="dad-burg-lbl">Browse by tag</div>';
-      d.groups.forEach(function(g){
-        h+='<div class="dad-bg"><button type="button" class="dad-bg-h">'+esc(g.name)+'<i>+</i></button><div class="dad-bg-t">'+
-           g.tags.map(function(t){return '<button type="button" class="dad-tg" data-tf="tag:'+t[0]+'">'+esc(t[1])+' <em>'+t[2]+'</em></button>';}).join('')+'</div></div>';
-      });
-      var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML=h;
-      var hash=decodeURIComponent((location.hash||'').slice(1));
-      if(hash.indexOf('tag:')===0) markTag(hash);
-    })['catch'](function(){ var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML='<div style="color:rgba(255,255,255,.7);font-size:14px;padding:12px 6px">Tags are unavailable right now. Try the search bar.</div>'; });
   }
   function applyHash(){
     var h=decodeURIComponent((location.hash||'').slice(1)); if(!h) return;
-    if(h.indexOf('tag:')===0){ applyFilter(h,''); var sec=document.getElementById('available-now'); if(sec) setTimeout(function(){sec.scrollIntoView({behavior:'smooth'});},400); return; }
+    if(h.indexOf('tag:')===0 || h.indexOf('cond:')===0){ markTag(h); applyFilter(h,''); var sec=document.getElementById('available-now'); if(sec) setTimeout(function(){sec.scrollIntoView({behavior:'smooth'});},400); return; }
     if(h==='free'||h==='furniture'||h==='all'){ applyFilter(h,h==='all'?'':''); var s2=document.getElementById('available-now'); if(s2) setTimeout(function(){s2.scrollIntoView({behavior:'smooth'});},400); return; }
     var t=document.getElementById(h);
     if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); },1200);
   }
+  window.dadFilter=function(f){ markTag(f); applyFilter(f,''); var sec=document.getElementById('available-now'); if(sec) sec.scrollIntoView({behavior:'smooth'}); };
   window.dadReset=function(){
     var qEl=document.getElementById('dadQ');
     if(qEl) qEl.value='';
@@ -812,6 +839,7 @@
   });
   buildChips();
   buildBurger();
+  loadTags().then(onTags)['catch'](function(){ var el=document.getElementById('dadBurgTags'); if(el) el.innerHTML='<div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">Tags are unavailable right now. Try the search bar.</div>'; });
   window.addEventListener('hashchange',function(){ applyHash(); });
   setTimeout(applyHash,900);
   if(document.getElementById('dadDealBoard') || document.getElementById('dad-deal-board')){ var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){dadRenderDeals();io.disconnect();}});}):null; if(io) io.observe(document.getElementById('dad-deal-board')); else dadRenderDeals(); }

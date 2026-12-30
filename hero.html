@@ -91,6 +91,32 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 /* Light search bar (now with the listings) */
 .dad-search.dad-search-light{background:#fff;border:1.5px solid var(--d-line);box-shadow:0 6px 20px rgba(13,34,102,.08);margin:18px auto 4px}
 .dad-search.dad-search-light:focus-within{border-color:var(--d-gold)}
+/* Old Navy style action banner */
+.dad-act{background:var(--d-gold);color:var(--d-navy);position:relative;overflow:hidden}
+.dad-act-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 52px;min-height:52px;position:relative}
+.dad-act-s{position:absolute;inset:0;padding:0 52px;display:flex;align-items:center;justify-content:center;gap:16px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;text-align:center;pointer-events:none}
+.dad-act-s.on{opacity:1;transform:none;pointer-events:auto}
+.dad-act-t{font-family:var(--d-fh);line-height:1.25;font-size:14.5px}
+.dad-act-t b{font-weight:800;letter-spacing:.01em}
+.dad-act-t span{font-weight:600;opacity:.85;margin-left:8px}
+.dad-act-btn{background:var(--d-navy);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-family:var(--d-fh);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform .15s ease}
+.dad-act-btn:hover{transform:translateY(-1px)}
+.dad-act-a{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:999px;border:0;background:rgba(9,21,62,.1);color:var(--d-navy);font-size:18px;line-height:1;cursor:pointer;z-index:2}
+.dad-act-a:hover{background:rgba(9,21,62,.18)}
+.dad-act-a.p{left:10px}.dad-act-a.n{right:10px}
+@media(max-width:640px){.dad-act-in{padding:8px 40px;min-height:56px}.dad-act-s{padding:0 42px;flex-direction:column;gap:6px}.dad-act-t{font-size:12.5px}.dad-act-t span{margin-left:4px}.dad-act-btn{padding:6px 14px;font-size:12px}}
+/* Floating bar (burger left, search right) */
+.dad-float{position:fixed;top:0;left:0;right:0;z-index:999999;background:rgba(9,21,62,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(5,14,48,.25);transform:translateY(-110%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.dad-float.on{transform:none}
+.dad-float-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.dad-fsearch{display:flex;align-items:center;flex:1;max-width:480px;margin-left:auto;background:#fff;border-radius:999px;padding:4px 4px 4px 14px;border:2px solid transparent}
+.dad-fsearch:focus-within{border-color:var(--d-gold)}
+.dad-fsearch svg{color:#64748B;flex-shrink:0}
+.dad-fsearch input{flex:1;border:0;outline:0;font-size:15px;font-family:var(--d-fb);color:var(--d-ink);padding:7px 10px;background:transparent;min-width:0}
+.dad-fsearch button{background:var(--d-blue2);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0}
+.dad-fcart{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative;flex-shrink:0}
+.dad-fcart b{font-family:var(--d-fh);font-size:12.5px;background:var(--d-gold);color:var(--d-navy);border-radius:999px;padding:2px 7px;display:none}
+@media(max-width:480px){.dad-float-in{padding:9px 10px;gap:8px}.dad-fsearch{padding-left:10px}.dad-fsearch input{padding:6px 8px;font-size:14.5px}.dad-fsearch button{padding:8px 12px}}
 /* Burger + drawer */
 .dad-burger{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:11px;width:46px;height:46px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0;transition:background .15s ease}
 .dad-burger:hover{background:rgba(255,255,255,.18)}
@@ -103,6 +129,19 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-burg-top b{font-family:var(--d-fh);font-size:16px;font-weight:800;color:#fff}
 .dad-burg-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:11px;background:var(--d-gold);color:var(--d-navy);border:0;font-size:22px;line-height:1;font-weight:800;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .dad-burg-body{padding:10px 12px 30px;overflow-y:auto;flex:1}
+.dad-dsearch{display:flex;align-items:center;background:#fff;border-radius:12px;padding:4px 4px 4px 12px;margin:4px 0 10px}
+.dad-dsearch svg{color:#64748B;flex-shrink:0}
+.dad-dsearch input{flex:1;border:0;outline:0;font-size:15px;font-family:var(--d-fb);padding:9px 8px;min-width:0;background:transparent}
+.dad-dsearch button{background:var(--d-blue2);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;cursor:pointer}
+.dad-navl{display:flex;flex-direction:column}
+.dad-navl a,.dad-navl button{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;padding:13px 6px;font-family:var(--d-fh);font-weight:700;font-size:15.5px;cursor:pointer;text-align:left}
+.dad-navl a:hover,.dad-navl button:hover{color:var(--d-gold)}
+.dad-navl .sub{padding-left:22px;font-weight:600;font-size:14.5px;color:rgba(255,255,255,.85)}
+.dad-navl i{font-style:normal;color:var(--d-gold);opacity:.8}
+.dad-cond{display:flex;flex-wrap:wrap;gap:8px;padding:4px 2px 12px}
+.dad-ct{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 13px;font-family:var(--d-fb);font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.dad-ct em{font-style:normal;opacity:.6;font-size:12px}
+.dad-ct.on,.dad-ct:hover{background:var(--d-gold);color:var(--d-navy);border-color:var(--d-gold)}
 .dad-burg-all{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--d-gold);color:var(--d-navy);border:0;border-radius:11px;padding:13px 16px;font-family:var(--d-fh);font-weight:800;font-size:15px;cursor:pointer;margin:6px 0 10px}
 .dad-burg-lbl{font-family:var(--d-fh);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--d-gold);padding:14px 6px 8px}
 .dad-bg{width:100%}
@@ -170,24 +209,20 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 }
 </style>
 <div class="dad">
+  <div class="dad-act" id="dadAct" aria-label="Deals and Delivery highlights">
+    <div class="dad-act-in">
+      <button type="button" class="dad-act-a p" onclick="dadActGo(-1)" aria-label="Previous">&#8249;</button>
+      <div class="dad-act-s on"><div class="dad-act-t"><b>Delivery across the Lower Mainland</b><span>Hercules Helpers delivers for us at a special rate</span></div><button type="button" class="dad-act-btn" onclick="dadContact('Delivery Quote')">Get a quote</button></div>
+      <div class="dad-act-s"><div class="dad-act-t"><b>Free giveaways drop every week</b><span>First come, first served</span></div><button type="button" class="dad-act-btn" onclick="dadBurgerClose();dadQuick('free')">See giveaways</button></div>
+      <div class="dad-act-s"><div class="dad-act-t"><b>Pickup by appointment in Richmond</b><span>Or meet us at Bridgeport Station at no extra charge</span></div><button type="button" class="dad-act-btn" onclick="dadLocations()">Pickup info</button></div>
+      <div class="dad-act-s"><div class="dad-act-t"><b>Once-in-a-lifetime deals</b><span>When they're gone, they're gone</span></div><button type="button" class="dad-act-btn" onclick="var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'})">Shop deals</button></div>
+      <button type="button" class="dad-act-a n" onclick="dadActGo(1)" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
   <div class="dad-shell">
     <header class="dad-head">
-      <button type="button" class="dad-burger" onclick="dadBurgerOpen()" aria-label="Open menu" aria-controls="dadBurg"><span></span><span></span><span></span></button>
       <a href="/" class="dad-home" aria-label="Deals and Delivery Home"><img src="https://files.catbox.moe/f9gnuv.png" alt="Deals and Delivery - Metro Vancouver Online Deal Store"></a>
-      <div class="dad-sep"></div>
-      <nav class="dad-nav" aria-label="Store navigation">
-        <div class="dad-dd">
-          <button type="button" class="dad-nav-btn" onclick="this.parentNode.classList.toggle('open')" aria-haspopup="true">About Us <i>&#9662;</i></button>
-          <div class="dad-dd-m">
-            <a href="#about-us" data-scroll="about-us">Our Story</a>
-            <a href="#giving-back" data-scroll="giving-back">Giving Back</a>
-          </div>
-        </div>
-        <a href="#dad-deal-board" data-scroll="dad-deal-board">Deal Forum</a>
-        <button type="button" class="dad-nav-btn" onclick="dadLocations()">Pickup &amp; Delivery</button>
-        <button type="button" class="dad-nav-btn" onclick="dadContact('General Inquiry')">Contact Us</button>
-      </nav>
-      <button type="button" class="dad-cart" onclick="dadCart()" aria-label="Open shopping cart">
+      <button type="button" class="dad-cart" style="margin-left:auto" onclick="dadCart()" aria-label="Open shopping cart">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
         <span>Cart</span>
         <span class="dad-cart-n" id="dadCartN">0</span>
@@ -198,6 +233,20 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
       <h1>Once-in-a-lifetime deals. <span>Delivered.</span></h1>
       <p class="dad-sub">Quality secondhand furniture, household finds and treasures at one-of-a-kind prices. Delivery available in the Lower Mainland, or pick up in Richmond. <button type="button" class="dad-link" onclick="dadLocations()">Pickup &amp; delivery details</button></p>
     </section>
+  </div>
+  <div class="dad-float" id="dadFloat">
+    <div class="dad-float-in">
+      <button type="button" class="dad-burger" onclick="dadBurgerOpen()" aria-label="Open menu" aria-controls="dadBurg"><span></span><span></span><span></span></button>
+      <form class="dad-fsearch" onsubmit="return dadFloatSearch(event)" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="dadFQ" type="search" placeholder="Search deals..." aria-label="Search available items">
+        <button type="submit">Search</button>
+      </form>
+      <button type="button" class="dad-fcart" onclick="dadCart()" aria-label="Open shopping cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <b id="dadFCartN">0</b>
+      </button>
+    </div>
   </div>
   <div class="dad-sec-h" id="available-now">
     <div class="dad-sec-in">
@@ -222,7 +271,32 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   <aside class="dad-burg" id="dadBurg" aria-label="Shop menu" aria-hidden="true">
     <div class="dad-burg-top"><b>Shop Deals &amp; Delivery</b></div>
     <button type="button" class="dad-burg-x" onclick="dadBurgerClose()" aria-label="Close menu">&times;</button>
-    <div class="dad-burg-body" id="dadBurgBody"></div>
+    <div class="dad-burg-body" id="dadBurgBody">
+      <form class="dad-dsearch" onsubmit="return dadDrawerSearch(event)" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="dadBQ" type="search" placeholder="Search deals..." aria-label="Search available items">
+        <button type="submit">Search</button>
+      </form>
+      <button type="button" class="dad-burg-all" data-tf="all" onclick="dadQuick('all')">All Deals <span>&rarr;</span></button>
+      <button type="button" class="dad-tg" style="width:100%;justify-content:center;margin-bottom:4px;background:#DCFCE7;color:#14532D;border-color:#86EFAC;font-weight:800" data-tf="free" onclick="dadQuick('free')">Free Giveaways</button>
+      <div class="dad-burg-lbl">Condition</div>
+      <div class="dad-cond" id="dadCondBox">
+        <button type="button" class="dad-ct" data-cond="new" onclick="dadQuick('cond:new')">New</button>
+        <button type="button" class="dad-ct" data-cond="like" onclick="dadQuick('cond:like')">Like New</button>
+        <button type="button" class="dad-ct" data-cond="good" onclick="dadQuick('cond:good')">Good</button>
+        <button type="button" class="dad-ct" data-cond="fair" onclick="dadQuick('cond:fair')">Fair</button>
+      </div>
+      <div class="dad-burg-lbl">Browse by tag</div>
+      <div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">Loading tags\u2026</div></div>
+      <div class="dad-burg-lbl">Pages</div>
+      <div class="dad-navl">
+        <a href="#about-us" data-scroll="about-us">About Us <i>&rsaquo;</i></a>
+        <a href="#giving-back" data-scroll="giving-back" class="sub">Giving Back <i>&rsaquo;</i></a>
+        <a href="#dad-deal-board" data-scroll="dad-deal-board">Deal Forum <i>&rsaquo;</i></a>
+        <button type="button" onclick="dadBurgerClose();dadLocations()">Pickup &amp; Delivery <i>&rsaquo;</i></button>
+        <button type="button" onclick="dadBurgerClose();dadContact('General Inquiry')">Contact Us <i>&rsaquo;</i></button>
+      </div>
+    </div>
   </aside>
 </div>
 
@@ -230,8 +304,27 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 (function(){
   window.dadBurgerOpen=function(){var b=document.getElementById('dadBurg'),o=document.getElementById('dadBurgOv');if(!b)return;b.classList.add('open');if(o)o.classList.add('open');b.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';};
   window.dadBurgerClose=function(){var b=document.getElementById('dadBurg'),o=document.getElementById('dadBurgOv');if(!b)return;b.classList.remove('open');if(o)o.classList.remove('open');b.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';};
+  /* action banner rotator */
+  var ai=0,at=null,asl=[];
+  window.dadActGo=function(d){var s=document.querySelectorAll('#dadAct .dad-act-s');if(!s.length)return;ai=(ai+d+s.length)%s.length;for(var i=0;i<s.length;i++)s[i].classList.toggle('on',i===ai);clearInterval(at);at=setInterval(function(){dadActGo(1)},5500);};
+  at=setInterval(function(){dadActGo(1)},5500);
+  /* floating bar appears once the header scrolls away */
+  var fl=null,lastOn=false;
+  function updFloat(){var f=document.getElementById('dadFloat');if(!f)return;var th=document.querySelector('#dad-mount-hero .dad-head')||document.querySelector('.dad-head');var lim=th?th.getBoundingClientRect().bottom+40:300;var on=window.scrollY>lim;if(on!==lastOn){lastOn=on;f.classList.toggle('on',on);} }
+  window.addEventListener('scroll',function(){if(fl)return;fl=setTimeout(function(){fl=null;updFloat();},80);});
+  setTimeout(updFloat,1500);
+  /* searches */
+  function toListings(q){var h=document.getElementById('dadQ');if(h&&window.dadSearch){h.value=q;window.dadSearch();}else if(h){h.value=q;var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'});}else{location.href='/products-list';}}
+  window.dadFloatSearch=function(ev){if(ev)ev.preventDefault();dadBurgerClose();toListings((document.getElementById('dadFQ')||{}).value||'');return false;};
+  window.dadDrawerSearch=function(ev){if(ev)ev.preventDefault();var q=(document.getElementById('dadBQ')||{}).value||'';dadBurgerClose();toListings(q);return false;};
+  /* drawer quick links: filters on home, deep links elsewhere */
+  window.dadQuick=function(f){dadBurgerClose();if(window.dadFilter){window.dadFilter(f);return;}location.href='/products-list#'+f;};
+  /* keep counts in sync */
+  window.dadSetCounts=function(tags,conds){var c=document.getElementById('dadCondBox');if(c){[].forEach.call(c.querySelectorAll('.dad-ct'),function(b){var n=conds[b.getAttribute('data-cond')]||0;b.querySelector('em')&&b.querySelector('em').remove();var e=document.createElement('em');e.textContent=n;b.appendChild(e);b.style.display=n?'inline-flex':'none';});}
+    var tc=(document.getElementById('dadCartN')||{}).textContent;var fn=document.getElementById('dadFCartN');if(fn&&tc!==undefined){fn.textContent=tc;fn.style.display=parseInt(tc,10)>0?'inline-block':'none';}};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.dadBurgerClose();var d=document.querySelector('.dad-dd.open');if(d)d.classList.remove('open');}});
   document.addEventListener('click',function(e){var d=document.querySelector('.dad-dd.open');if(d&&!d.contains(e.target))d.classList.remove('open');});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#dadBurg .dad-navl a');if(a)setTimeout(function(){window.dadBurgerClose();},60);});
 })();
 </script>
 <!-- DAD filter boot (v13): loads the page code from GitHub and mounts it at body level (immune to GHL re-render) -->
