@@ -46,18 +46,12 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 /* Brand Hero Shell */
 .dad-shell{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgba(78,136,255,.28),transparent 70%),linear-gradient(155deg,#0B1D59 0%,#14339E 52%,#1D44C4 100%);color:#fff}
 .dad-head{max-width:1280px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;gap:22px;border-bottom:1px solid rgba(255,255,255,.1)}
-.dad-home{display:inline-flex;align-items:center;text-decoration:none}
+.dad-home{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
 .dad-home img{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.22))}
-.dad-sep{width:1px;height:34px;background:rgba(255,255,255,.2)}
-.dad-nav{display:flex;align-items:center;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
-.dad-nav::-webkit-scrollbar{display:none}
-.dad-nav a,.dad-nav button.dad-nav-btn{color:rgba(255,255,255,.92);text-decoration:none;background:transparent;border:0;font-family:var(--d-fh);font-weight:600;font-size:15px;padding:9px 14px;border-radius:10px;white-space:nowrap;cursor:pointer;transition:background .15s ease,color .15s ease}
-.dad-nav a:hover,.dad-nav button.dad-nav-btn:hover{background:rgba(255,255,255,.12);color:#fff}
-.dad-nav a.on{background:var(--d-gold);color:var(--d-navy);font-weight:800;box-shadow:0 3px 12px rgba(251,200,21,.28)}
 .dad-cart{background:var(--d-gold);color:var(--d-navy);border:0;border-radius:11px;padding:10px 18px;font-family:var(--d-fh);font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(251,200,21,.28);transition:transform .15s ease,background .15s ease}
 .dad-cart:hover{background:var(--d-gold-h);transform:translateY(-1px)}
 .dad-cart-n{background:var(--d-navy);color:#fff;font-size:11.5px;font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:none;align-items:center;justify-content:center}
-/* Hero Body */
+/* Hero Body (LOCKED - DO NOT ALTER COPY OR LAYOUT) */
 .dad-hero{max-width:960px;margin:0 auto;padding:30px 24px 34px;text-align:center}
 .dad-hero h1{font-family:var(--d-fh);font-size:clamp(28px,4vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.025em;color:#fff;margin:0}
 .dad-hero h1 span{color:var(--d-logo-green)}
@@ -70,10 +64,9 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-search input::placeholder{color:#94A3B8}
 .dad-search .dad-sbtn{background:var(--d-blue2);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-family:var(--d-fh);font-weight:700;font-size:14.5px;cursor:pointer;transition:background .15s ease;flex-shrink:0}
 .dad-search .dad-sbtn:hover{background:var(--d-blue)}
-/* Public Giveaways Banner */
 /* Available Inventory Header */
 .dad-sec-h{background:var(--d-bg);padding:22px 24px 2px;text-align:center}
-.dad-sec-in{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.dad-sec-in{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dad-eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FBC815 0%,#FFD646 100%);color:var(--d-navy);font-family:var(--d-fh);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin:0 auto 10px;box-shadow:0 6px 18px rgba(251,200,21,.32)}
 .dad-eyebrow .dot{width:7px;height:7px;border-radius:999px;background:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.18);animation:dadpulse 1.6s ease-in-out infinite}
 @keyframes dadpulse{0%,100%{opacity:1}50%{opacity:.45}}
@@ -86,10 +79,10 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-empty h3{font-family:var(--d-fh);font-size:20px;font-weight:800;color:var(--d-ink);margin:0 0 6px}
 .dad-empty p{color:var(--d-mut);font-size:15px;margin:0 0 18px}
 .dad-empty button{background:var(--d-gold);color:var(--d-navy);border:0;border-radius:10px;padding:11px 22px;font-family:var(--d-fh);font-weight:800;font-size:14.5px;cursor:pointer}
-/* FCFS pill in hero */
+/* FCFS pill at END of hero */
 .dad-hero .dad-eyebrow{margin:18px auto 0}
-/* Light search bar (now with the listings) */
-.dad-search.dad-search-light{background:#fff;border:1.5px solid var(--d-line);box-shadow:0 6px 20px rgba(13,34,102,.08);margin:18px auto 4px}
+/* Light search bar (with listings) */
+.dad-search.dad-search-light{background:#fff;border:1.5px solid var(--d-line);box-shadow:0 6px 20px rgba(13,34,102,.08);margin:18px auto 4px;width:100%}
 .dad-search.dad-search-light:focus-within{border-color:var(--d-gold)}
 /* Old Navy style action banner */
 .dad-act{background:var(--d-gold);color:var(--d-navy);position:relative;overflow:hidden}
@@ -105,29 +98,50 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-act-a:hover{background:rgba(9,21,62,.18)}
 .dad-act-a.p{left:10px}.dad-act-a.n{right:10px}
 @media(max-width:640px){.dad-act-in{padding:7px 40px;min-height:46px}.dad-act-s{padding:0 42px;gap:8px}.dad-act-t{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.dad-act-t b{font-size:12.5px}.dad-act-t span{display:none}.dad-act-btn{padding:6px 12px;font-size:12px}.dad-act-a{width:26px;height:26px;font-size:16px}.dad-act-a.p{left:6px}.dad-act-a.n{right:6px}}
-/* Floating bar (burger left, search right) */
-.dad-float{position:fixed;top:0;left:0;right:0;z-index:999999;background:rgba(9,21,62,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(5,14,48,.25);transform:translateY(-110%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+/* Smart Floating Bar: Logo far left -> Burger -> Search -> Gold Cart */
+.dad-float{position:fixed;top:0;left:0;right:0;z-index:999999;background:rgba(9,21,62,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(5,14,48,.28);border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(-110%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
 .dad-float.on{transform:none}
-.dad-float-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.dad-fsearch{display:flex;align-items:center;flex:1;max-width:480px;margin-left:auto;background:#fff;border-radius:999px;padding:4px 4px 4px 14px;border:2px solid transparent}
+.dad-float-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 18px}
+.dad-flogo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;transition:opacity .18s ease}
+.dad-flogo img{height:38px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.dad-fsearch{display:flex;align-items:center;flex:1;max-width:520px;margin-left:auto;background:#fff;border-radius:999px;padding:4px 4px 4px 14px;border:2px solid transparent;min-width:0;transition:border-color .15s ease}
 .dad-fsearch:focus-within{border-color:var(--d-gold)}
-.dad-fsearch svg{color:#64748B;flex-shrink:0}
-.dad-fsearch input{flex:1;border:0;outline:0;font-size:15px;font-family:var(--d-fb);color:var(--d-ink);padding:7px 10px;background:transparent;min-width:0}
-.dad-fsearch button{background:var(--d-blue2);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0}
-.dad-fcart{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative;flex-shrink:0}
-.dad-fcart b{font-family:var(--d-fh);font-size:12.5px;background:var(--d-gold);color:var(--d-navy);border-radius:999px;padding:2px 7px;display:none}
-@media(max-width:480px){.dad-float-in{padding:9px 10px;gap:8px}.dad-fsearch{padding-left:10px}.dad-fsearch input{padding:6px 8px;font-size:14.5px}.dad-fsearch button{padding:8px 12px}}
+.dad-fsearch .dad-fs-ic{color:#64748B;flex-shrink:0}
+.dad-fsearch input{flex:1;border:0;outline:0;font-size:14.5px;font-family:var(--d-fb);color:var(--d-ink);padding:7px 10px;background:transparent;min-width:0}
+.dad-fsearch input::placeholder{color:#94A3B8}
+.dad-fsearch button{background:var(--d-blue2);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.dad-fsearch button:hover{background:var(--d-blue)}
+.dad-fsearch button .mob-ic{display:none}
+.dad-fcart{background:var(--d-gold);border:0;color:var(--d-navy);border-radius:11px;height:42px;padding:0 14px;font-family:var(--d-fh);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;position:relative;flex-shrink:0;box-shadow:0 3px 12px rgba(251,200,21,.25);transition:background .15s ease,transform .15s ease}
+.dad-fcart:hover{background:var(--d-gold-h);transform:translateY(-1px)}
+.dad-fcart b{font-family:var(--d-fh);font-size:11.5px;background:var(--d-navy);color:#fff;border-radius:999px;min-width:19px;height:19px;padding:0 5px;display:none;align-items:center;justify-content:center}
+@media(max-width:700px){
+  .dad-float-in{padding:7px 10px;gap:7px}
+  .dad-flogo img{height:30px}
+  .dad-float .dad-burger{width:38px;height:38px;border-radius:9px;gap:4px}
+  .dad-float .dad-burger span{width:19px;height:2.2px}
+  .dad-fsearch{padding:3px 3px 3px 10px;max-width:none;margin-left:0}
+  .dad-fsearch .dad-fs-ic{display:none}
+  .dad-fsearch input{padding:6px 6px;font-size:14px}
+  .dad-fsearch button{padding:7px 10px;width:34px;height:34px}
+  .dad-fsearch button .desk-tx{display:none}
+  .dad-fsearch button .mob-ic{display:inline-flex}
+  .dad-fcart{height:38px;min-width:40px;padding:0 10px;border-radius:9px;gap:4px}
+  .dad-fcart .fc-tx{display:none}
+  /* Smart expand on mobile: hide logo while actively typing in search */
+  .dad-float.searching .dad-flogo{display:none}
+}
 /* Burger + drawer */
-.dad-burger{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:11px;width:46px;height:46px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0;transition:background .15s ease}
-.dad-burger:hover{background:rgba(255,255,255,.18)}
-.dad-burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor}
+.dad-burger{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:11px;width:44px;height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0;transition:background .15s ease}
+.dad-burger:hover{background:rgba(255,255,255,.2)}
+.dad-burger span{display:block;width:21px;height:2.5px;border-radius:2px;background:currentColor}
 .dad-burg-ov{position:fixed;inset:0;background:rgba(4,10,32,.55);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:2147483000}
 .dad-burg-ov.open{opacity:1;pointer-events:auto}
 .dad-burg{position:fixed;top:0;left:0;bottom:0;width:min(350px,88vw);background:var(--d-navy);color:#fff;z-index:2147483001;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font-family:var(--d-fb);box-shadow:12px 0 40px rgba(0,0,0,.35)}
 .dad-burg.open{transform:none}
-.dad-burg-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--d-navy);border-bottom:1px solid rgba(255,255,255,.1);z-index:2}
+.dad-burg-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 60px 15px 16px;background:var(--d-navy);border-bottom:1px solid rgba(255,255,255,.1);z-index:2}
 .dad-burg-top b{font-family:var(--d-fh);font-size:16px;font-weight:800;color:#fff}
-.dad-burg-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:11px;background:var(--d-gold);color:var(--d-navy);border:0;font-size:22px;line-height:1;font-weight:800;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.dad-burg-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:11px;background:var(--d-gold);color:var(--d-navy);border:0;font-size:24px;line-height:1;font-weight:800;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.25);display:inline-flex;align-items:center;justify-content:center}
 .dad-burg-body{padding:10px 12px 30px;overflow-y:auto;flex:1}
 .dad-dsearch{display:flex;align-items:center;background:#fff;border-radius:12px;padding:4px 4px 4px 12px;margin:4px 0 10px}
 .dad-dsearch svg{color:#64748B;flex-shrink:0}
@@ -140,7 +154,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-navl i{font-style:normal;color:var(--d-gold);opacity:.8}
 .dad-cond{display:flex;flex-wrap:wrap;gap:8px;padding:4px 2px 12px}
 .dad-ct{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 13px;font-family:var(--d-fb);font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.dad-ct em{font-style:normal;opacity:.6;font-size:12px}
+.dad-ct em{font-style:normal;opacity:.65;font-size:12px}
 .dad-ct.on,.dad-ct:hover{background:var(--d-gold);color:var(--d-navy);border-color:var(--d-gold)}
 .dad-burg-all{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--d-gold);color:var(--d-navy);border:0;border-radius:11px;padding:13px 16px;font-family:var(--d-fh);font-weight:800;font-size:15px;cursor:pointer;margin:6px 0 10px}
 .dad-burg-lbl{font-family:var(--d-fh);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--d-gold);padding:14px 6px 8px}
@@ -153,16 +167,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-tg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 13px;font-family:var(--d-fb);font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .dad-tg:hover{border-color:var(--d-gold)}
 .dad-tg.on{background:var(--d-gold);color:var(--d-navy);border-color:var(--d-gold)}
-.dad-tg em{font-style:normal;opacity:.6;font-size:12px}
-/* About Us dropdown */
-.dad-dd{position:relative}
-.dad-dd>button{display:inline-flex;align-items:center;gap:6px}
-.dad-dd>button i{font-style:normal;font-size:11px;opacity:.8;transition:transform .2s ease}
-.dad-dd-m{position:absolute;top:100%;left:0;min-width:200px;background:#fff;border:1px solid var(--d-line);border-radius:12px;box-shadow:0 14px 34px rgba(13,34,102,.16);padding:6px;display:none;z-index:5}
-.dad-dd:hover .dad-dd-m,.dad-dd.open .dad-dd-m{display:block}
-.dad-dd.open>button i{transform:rotate(180deg)}
-.dad-dd-m a{display:block;color:var(--d-ink)!important;background:transparent!important;padding:10px 12px!important;border-radius:8px;font-weight:600;font-size:14.5px}
-.dad-dd-m a:hover{background:#EFF6FF!important;color:var(--d-blue)!important}
+.dad-tg em{font-style:normal;opacity:.65;font-size:12px}
 /* About Us section */
 .dad-about{background:#fff;border-top:1px solid var(--d-line);padding:56px 24px}
 .dad-about-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
@@ -176,15 +181,12 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 .dad-about-card .tag{display:inline-block;background:var(--d-gold);color:var(--d-navy);font-family:var(--d-fh);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 13px;margin-bottom:16px}
 .dad-about-card h3{font-family:var(--d-fh);font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
 .dad-about-card h3 span{color:var(--d-logo-green)}
-.dad-about-card p{color:rgba(255,255,255,.85);font-size:15px;line-height:1.6;margin:0 0 20px}
+.dad-about-card p{color:rgba(255,255,255,.86);font-size:15px;line-height:1.6;margin:0 0 20px}
 .dad-about-card .acts{display:flex;flex-wrap:wrap;gap:10px}
-.dad-about-card button{background:var(--d-gold);color:var(--d-navy);border:0;border-radius:10px;padding:12px 18px;font-family:var(--d-fh);font-weight:800;font-size:14.5px;cursor:pointer}
-.dad-about-card button.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .dad-about .acts{display:flex;flex-wrap:wrap;gap:10px}
 .dad-about .acts button{background:var(--d-blue2);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-family:var(--d-fh);font-weight:800;font-size:14.5px;cursor:pointer}
 .dad-about .acts button:hover{background:var(--d-blue)}
 .dad-about .acts button.sec{background:#fff;color:var(--d-blue);border:1.5px solid #BFDBFE}
-.dad-about-card .acts button.sec{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.4)!important}
 @media(max-width:900px){.dad-about-in{grid-template-columns:1fr;gap:26px}.dad-about{padding:44px 16px}}
 @media(max-width:1024px){
   #store-product-list-ZGEkzefx6u .product-list-container{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -192,9 +194,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
 @media(max-width:768px){
   .dad-head{flex-wrap:wrap;padding:12px 16px;gap:12px}
   .dad-home img{height:48px}
-  .dad-sep{display:none}
   .dad-cart{margin-left:auto;padding:8px 14px;font-size:14px}
-  .dad-nav{order:3;flex:0 0 100%;padding-top:4px}
   .dad-eyebrow{font-size:11.5px;padding:7px 14px}
   .dad-hero{padding:20px 16px 26px}
   .dad-search{padding:5px 5px 5px 14px}
@@ -215,13 +215,13 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
       <div class="dad-act-s on"><div class="dad-act-t"><b>Delivery across the Lower Mainland</b><span>Hercules Helpers delivers for us at a special rate</span></div><button type="button" class="dad-act-btn" onclick="dadContact('Delivery Quote')">Get a quote</button></div>
       <div class="dad-act-s"><div class="dad-act-t"><b>Free giveaways drop every week</b><span>First come, first served</span></div><button type="button" class="dad-act-btn" onclick="dadBurgerClose();dadQuick('free')">See giveaways</button></div>
       <div class="dad-act-s"><div class="dad-act-t"><b>Pickup by appointment in Richmond</b><span>Or meet us at Bridgeport Station at no extra charge</span></div><button type="button" class="dad-act-btn" onclick="dadLocations()">Pickup info</button></div>
-      <div class="dad-act-s"><div class="dad-act-t"><b>Once-in-a-lifetime deals</b><span>When they're gone, they're gone</span></div><button type="button" class="dad-act-btn" onclick="var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'})">Shop deals</button></div>
+      <div class="dad-act-s"><div class="dad-act-t"><b>Once-in-a-lifetime deals</b><span>When they're gone, they're gone</span></div><button type="button" class="dad-act-btn" onclick="var s=document.getElementById('available-now');if(s){s.scrollIntoView({behavior:'smooth'});}else{location.href='/products-list';}">Shop deals</button></div>
       <button type="button" class="dad-act-a n" onclick="dadActGo(1)" aria-label="Next">&#8250;</button>
     </div>
   </div>
   <div class="dad-shell">
     <header class="dad-head">
-      <a href="/" class="dad-home" aria-label="Deals and Delivery Home"><img src="https://files.catbox.moe/f9gnuv.png" alt="Deals and Delivery - Metro Vancouver Online Deal Store"></a>
+      <a href="/" class="dad-home" aria-label="Deals and Delivery Home"><img src="https://raw.githubusercontent.com/HHS604/dad-site/main/logo.png" alt="Deals and Delivery - Metro Vancouver Online Deal Store"></a>
       <button type="button" class="dad-cart" style="margin-left:auto" onclick="dadCart()" aria-label="Open shopping cart">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
         <span>Cart</span>
@@ -236,14 +236,16 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   </div>
   <div class="dad-float" id="dadFloat">
     <div class="dad-float-in">
+      <a href="/" class="dad-flogo" aria-label="Deals and Delivery Home"><img src="https://raw.githubusercontent.com/HHS604/dad-site/main/logo.png" alt="Deals and Delivery"></a>
       <button type="button" class="dad-burger" onclick="dadBurgerOpen()" aria-label="Open menu" aria-controls="dadBurg"><span></span><span></span><span></span></button>
       <form class="dad-fsearch" onsubmit="return dadFloatSearch(event)" role="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="dadFQ" type="search" placeholder="Search deals..." aria-label="Search available items">
-        <button type="submit">Search</button>
+        <svg class="dad-fs-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="dadFQ" type="search" placeholder="Search deals..." aria-label="Search available items" onfocus="document.getElementById('dadFloat').classList.add('searching')" onblur="setTimeout(function(){var f=document.getElementById('dadFloat');if(f)f.classList.remove('searching');},160)">
+        <button type="submit" aria-label="Search"><span class="desk-tx">Search</span><span class="mob-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span></button>
       </form>
       <button type="button" class="dad-fcart" onclick="dadCart()" aria-label="Open shopping cart">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="fc-tx">Cart</span>
         <b id="dadFCartN">0</b>
       </button>
     </div>
@@ -256,7 +258,7 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
       </div>
       <form class="dad-search dad-search-light" onsubmit="return dadSearch(event)" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="dadQ" type="search" placeholder="Search furniture, home goods, tools, one-off finds..." aria-label="Search available items">
+        <input id="dadQ" type="search" placeholder="Search furniture, home goods, tools, tags, one-off finds..." aria-label="Search available items">
         <button type="submit" class="dad-sbtn">Search</button>
       </form>
     </div>
@@ -287,13 +289,15 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
         <button type="button" class="dad-ct" data-cond="fair" onclick="dadQuick('cond:fair')">Fair</button>
       </div>
       <div class="dad-burg-lbl">Browse by tag</div>
-      <div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">Loading tags\u2026</div></div>
-      <div class="dad-burg-lbl">Pages</div>
+      <div id="dadBurgTags"><div style="color:rgba(255,255,255,.7);font-size:14px;padding:8px 6px">Loading tags&hellip;</div></div>
+      <div class="dad-burg-lbl">Pages &amp; Info</div>
       <div class="dad-navl">
         <a href="#about-us" data-scroll="about-us">About Us <i>&rsaquo;</i></a>
-        <a href="#giving-back" data-scroll="giving-back" class="sub">Giving Back <i>&rsaquo;</i></a>
+        <a href="#giving-back" data-scroll="giving-back" class="sub">Giving Back &amp; Removals <i>&rsaquo;</i></a>
+        <a href="#local-partners" data-scroll="local-partners" class="sub">Local Partners <i>&rsaquo;</i></a>
         <a href="#dad-deal-board" data-scroll="dad-deal-board">Deal Forum <i>&rsaquo;</i></a>
-        <button type="button" onclick="dadBurgerClose();dadLocations()">Pickup &amp; Delivery <i>&rsaquo;</i></button>
+        <a href="#dad-alerts" data-scroll="dad-alerts">DAD Insiders &amp; Stock Alerts <i>&rsaquo;</i></a>
+        <button type="button" onclick="dadBurgerClose();dadLocations()">Pickup, Delivery &amp; Shipping <i>&rsaquo;</i></button>
         <button type="button" onclick="dadBurgerClose();dadContact('General Inquiry')">Contact Us <i>&rsaquo;</i></button>
       </div>
     </div>
@@ -305,29 +309,62 @@ html,body{overflow-x:hidden!important;max-width:100%!important;background:var(--
   window.dadBurgerOpen=function(){var b=document.getElementById('dadBurg'),o=document.getElementById('dadBurgOv');if(!b)return;b.classList.add('open');if(o)o.classList.add('open');b.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';};
   window.dadBurgerClose=function(){var b=document.getElementById('dadBurg'),o=document.getElementById('dadBurgOv');if(!b)return;b.classList.remove('open');if(o)o.classList.remove('open');b.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';};
   /* action banner rotator */
-  var ai=0,at=null,asl=[];
+  var ai=0,at=null;
   window.dadActGo=function(d){var s=document.querySelectorAll('#dadAct .dad-act-s');if(!s.length)return;ai=(ai+d+s.length)%s.length;for(var i=0;i<s.length;i++)s[i].classList.toggle('on',i===ai);clearInterval(at);at=setInterval(function(){dadActGo(1)},5500);};
   at=setInterval(function(){dadActGo(1)},5500);
-  /* floating bar appears once the header scrolls away */
+  /* floating bar appears once the header scrolls out of view */
   var fl=null,lastOn=false;
-  function updFloat(){var f=document.getElementById('dadFloat');if(!f)return;var th=document.querySelector('#dad-mount-hero .dad-head')||document.querySelector('.dad-head');var lim=th?th.getBoundingClientRect().bottom+40:300;var on=window.scrollY>lim;if(on!==lastOn){lastOn=on;f.classList.toggle('on',on);} }
-  window.addEventListener('scroll',function(){if(fl)return;fl=setTimeout(function(){fl=null;updFloat();},80);});
-  setTimeout(updFloat,1500);
+  function updFloat(){
+    var f=document.getElementById('dadFloat');if(!f)return;
+    var th=document.querySelector('#dad-mount-hero .dad-head')||document.querySelector('.dad-head');
+    var on=th?(th.getBoundingClientRect().bottom<=-6):(window.scrollY>140);
+    if(on!==lastOn){lastOn=on;f.classList.toggle('on',on);}
+  }
+  window.addEventListener('scroll',function(){if(fl)return;fl=setTimeout(function(){fl=null;updFloat();},60);},{passive:true});
+  setTimeout(updFloat,800);
   /* searches */
-  function toListings(q){var h=document.getElementById('dadQ');if(h&&window.dadSearch){h.value=q;window.dadSearch();}else if(h){h.value=q;var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'});}else{location.href='/products-list';}}
-  window.dadFloatSearch=function(ev){if(ev)ev.preventDefault();dadBurgerClose();toListings((document.getElementById('dadFQ')||{}).value||'');return false;};
+  function toListings(q){
+    var h=document.getElementById('dadQ');
+    if(h&&window.dadSearch){h.value=q;window.dadSearch();}
+    else if(h){h.value=q;var s=document.getElementById('available-now');if(s)s.scrollIntoView({behavior:'smooth'});}
+    else{location.href='/products-list'+(q?('#q:'+encodeURIComponent(q)):'');}
+  }
+  window.dadFloatSearch=function(ev){if(ev)ev.preventDefault();var fq=document.getElementById('dadFQ');if(fq)fq.blur();dadBurgerClose();toListings((fq||{}).value||'');return false;};
   window.dadDrawerSearch=function(ev){if(ev)ev.preventDefault();var q=(document.getElementById('dadBQ')||{}).value||'';dadBurgerClose();toListings(q);return false;};
   /* drawer quick links: filters on home, deep links elsewhere */
   window.dadQuick=function(f){dadBurgerClose();if(window.dadFilter){window.dadFilter(f);return;}location.href='/products-list#'+f;};
-  /* keep counts in sync */
-  window.dadSetCounts=function(tags,conds){var c=document.getElementById('dadCondBox');if(c){[].forEach.call(c.querySelectorAll('.dad-ct'),function(b){var n=conds[b.getAttribute('data-cond')]||0;b.querySelector('em')&&b.querySelector('em').remove();var e=document.createElement('em');e.textContent=n;b.appendChild(e);b.style.display=n?'inline-flex':'none';});}
-    var tc=(document.getElementById('dadCartN')||{}).textContent;var fn=document.getElementById('dadFCartN');if(fn&&tc!==undefined){fn.textContent=tc;fn.style.display=parseInt(tc,10)>0?'inline-block':'none';}};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.dadBurgerClose();var d=document.querySelector('.dad-dd.open');if(d)d.classList.remove('open');}});
-  document.addEventListener('click',function(e){var d=document.querySelector('.dad-dd.open');if(d&&!d.contains(e.target))d.classList.remove('open');});
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#dadBurg .dad-navl a');if(a)setTimeout(function(){window.dadBurgerClose();},60);});
+  /* keep condition & cart counts in sync */
+  window.dadSetCounts=function(tags,conds){
+    var c=document.getElementById('dadCondBox');
+    if(c && conds){
+      [].forEach.call(c.querySelectorAll('.dad-ct'),function(b){
+        var n=conds[b.getAttribute('data-cond')];
+        if(typeof n==='number'){
+          var old=b.querySelector('em'); if(old) old.remove();
+          if(n>0){var e=document.createElement('em');e.textContent=n;b.appendChild(e);b.style.display='inline-flex';}
+          else{b.style.display='none';}
+        }
+      });
+    }
+    var tc=(document.getElementById('dadCartN')||{}).textContent;
+    var fn=document.getElementById('dadFCartN');
+    if(fn&&tc!==undefined){var num=parseInt(tc,10)||0;fn.textContent=num;fn.style.display=num>0?'inline-flex':'none';}
+  };
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.dadBurgerClose();}});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('#dadBurg .dad-navl a');
+    if(a){
+      var sc=a.getAttribute('data-scroll');
+      if(sc){
+        var t=document.getElementById(sc);
+        if(t){e.preventDefault();window.dadBurgerClose();setTimeout(function(){t.scrollIntoView({behavior:'smooth'});},80);return;}
+      }
+      setTimeout(function(){window.dadBurgerClose();},60);
+    }
+  });
 })();
 </script>
-<!-- DAD filter boot (v13): loads the page code from GitHub and mounts it at body level (immune to GHL re-render) -->
+<!-- DAD filter boot (v14): loads the page code from GitHub and mounts it at body level (immune to GHL re-render) -->
 <script>
 (function(){
   if(window.__dadNoFilter) return;
