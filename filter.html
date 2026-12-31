@@ -1092,14 +1092,18 @@
 
   /* ---------- Store list: 12 items on desktop (8 on smaller screens) ---------- */
   (function(){
+    var tries=0, clicks=0;
     function listBox(){return document.querySelector('#store-product-list-ZGEkzefx6u .product-list-container:not(#dadResults)');}
-    function hideExtra(){var c=listBox();if(!c||window.innerWidth<1100)return;[].forEach.call(c.children,function(k,i){if(i>=12)k.style.setProperty('display','none','important');});}
-    function adv(){var c=listBox();if(!c||window.innerWidth<1100||c.getAttribute('data-dad12'))return;
-      if(window.CUR_FILTERED)return;
-      var btns=[].slice.call(document.querySelectorAll('#store-product-list-ZGEkzefx6u .ec-pagination-btn'));
-      var nx=null;for(var i=0;i<btns.length;i++){if(/next/i.test(btns[i].textContent)&&!btns[i].disabled)nx=btns[i];}
-      if(!nx)return;c.setAttribute('data-dad12','1');nx.click();setTimeout(hideExtra,1800);setTimeout(hideExtra,3500);}
-    setTimeout(adv,3500);
+    function hideExtra(){var c=listBox();if(!c)return;if(window.innerWidth<1100)return;[].forEach.call(c.children,function(k,i){if(i>=12)k.style.setProperty('display','none','important');});}
+    function nextBtn(){var btns=[].slice.call(document.querySelectorAll('#store-product-list-ZGEkzefx6u .ec-pagination-btn'));for(var i=0;i<btns.length;i++){if(/next/i.test(btns[i].textContent)&&!btns[i].disabled)return btns[i];}return null;}
+    function step(){
+      if(window.innerWidth<1100||clicks>=2)return;
+      var c=listBox(),nx=nextBtn();
+      if(!c||!nx){ if(++tries<30) setTimeout(step,800); return; }
+      clicks++; nx.click(); tries=0;
+      setTimeout(function(){ if(clicks<2) step(); else { hideExtra(); setTimeout(hideExtra,1500); } },1800);
+    }
+    setTimeout(step,2500);
     var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(hideExtra,300);});
   })();
   /* ---------- Deals Forum (loaded from raw.githubusercontent.com) ---------- */
