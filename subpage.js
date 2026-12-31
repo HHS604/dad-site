@@ -109,36 +109,12 @@
   function style(){if(document.getElementById('dadSubCss'))return;var s=document.createElement('style');s.id='dadSubCss';s.textContent=CSS+RCSS;(document.head||document.documentElement).appendChild(s);}
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-  var RIMG=[];for(var ri=1;ri<=23;ri++) RIMG.push('https://raw.githubusercontent.com/HHS604/dad-site/main/reviews/r'+(ri<10?'0':'')+ri+'.jpg');
-  function revCard(i){return '<div class="dad-rv" onclick="window.open(\''+RIMG[i]+'\',\'_blank\')"><img loading="lazy" src="'+RIMG[i]+'" alt="Facebook review"></div>';}
-  function row(cls){var h='';for(var i=0;i<RIMG.length;i++) h+=revCard(i);return '<div class="tr'+(cls||'')+'">'+h+h+'</div>';}
-  window.dadRevsOpen=function(e){if(e)e.preventDefault();var m=document.getElementById('dadRevAll');if(!m)return false;
-    m.classList.add('on');document.body.classList.add('dad-lock');if(history.replaceState)history.replaceState(null,'','#reviews');return false;};
-  window.dadRevsClose=function(){var m=document.getElementById('dadRevAll');if(m){m.classList.remove('on');document.body.classList.remove('dad-lock');}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
-
-  function revBanner(){
-    var d=document.getElementById('dadRevs');
-    var foot=document.getElementById('dadSFoot');
-    if(!d){
-      d=document.createElement('div');d.id='dadRevs';d.className='dad-rev';
-      d.innerHTML='<div class="rh">&#9733; '+RIMG.length+' verified five-star reviews on Facebook</div>'+row()+'<div class="more"><button type="button" class="dad-cta2" onclick="dadRevsOpen(event)">See all '+RIMG.length+' reviews &rarr;</button></div>';
-    }
-    /* Always mount ABOVE footer, never below */
-    if(foot && foot.parentNode){
-      if(d.nextSibling!==foot) foot.parentNode.insertBefore(d, foot);
-    } else if(!d.parentNode){
-      document.body.appendChild(d);
-    }
-    if(!document.getElementById('dadRevAll')){
-      var m=document.createElement('div');m.id='dadRevAll';m.className='dad-rvw';
-      m.innerHTML='<div class="hd"><h2>Buyer Reviews <span>&#9733;</span></h2><button type="button" onclick="dadRevsClose()" aria-label="Close">&times;</button></div>'+
-        '<div class="sb">'+RIMG.length+' verified Facebook reviews from Kev Deals. Tap any review to open it full size. Serving Richmond and the Lower Mainland.</div>'+
-        row()+row(' rev')+'<div class="more" style="text-align:center;margin-top:24px"><button type="button" class="dad-cta2" onclick="dadRevsClose()">Back to shopping</button></div>';
-      document.body.appendChild(m);
-      if(/reviews/.test(location.hash)) window.dadRevsOpen();
-    }
-  }
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.dadRevsClose&&window.dadRevsClose();window.dadCloseLocations&&window.dadCloseLocations();window.dadCloseItemChat&&window.dadCloseItemChat();}});
+  /* Reviews: text cards rendered by reviews/reviews.js (Facebook Marketplace written reviews) */
+  window.dadRevsOpen=function(e){return window.dadRevsAllOpen?window.dadRevsAllOpen(e):false;};
+  window.dadRevsClose=function(){return window.dadRevsAllClose?window.dadRevsAllClose():false;};
+  function loadRevJs(){if(document.getElementById('dadRvJs'))return;var s=document.createElement('script');s.id='dadRvJs';s.src='https://raw.githubusercontent.com/HHS604/dad-site/main/reviews/reviews.js?v=20261230';document.body.appendChild(s);}
+  function revBanner(){loadRevJs();if(/reviews/.test(location.hash)&&window.dadRevsAllOpen)setTimeout(function(){window.dadRevsAllOpen();},900);}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.dadCloseLocations&&window.dadCloseLocations();window.dadCloseItemChat&&window.dadCloseItemChat();}});
 
   function hideProdRevs(){
     if(!isProduct)return;

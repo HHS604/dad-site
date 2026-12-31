@@ -1236,64 +1236,8 @@
 </script>
 
 <!-- Reviews Slider: mounts inside #dadRevsSlot (right below products, above Trust Banner), slower on mobile/tablet -->
-<script id="dadRevAllJS">
-(function(){
-if(window.__dadRvAll)return;window.__dadRvAll=1;
-var B='https://raw.githubusercontent.com/HHS604/dad-site/main/reviews/r';
-var IMG=[];for(var i=1;i<=23;i++)IMG.push(B+(i<10?'0':'')+i+'.jpg');
-function card(u){return '<div class="dad-rvc" onclick="window.open(\''+u+'\',\'_blank\')"><img loading="lazy" src="'+u+'" alt="Verified Facebook review"></div>';}
-function cardsHtml(){var h='';for(var i=0;i<IMG.length;i++)h+=card(IMG[i]);return h+h;}
-function build(){
-  if(!document.getElementById('dadRvCss')){
-    var st=document.createElement('style');st.id='dadRvCss';
-    st.textContent='@keyframes dadRvMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}'+
-    '.dad-rvb{max-width:1240px;margin:14px auto 8px;background:#09153E;color:#fff;border-radius:16px;overflow:hidden;padding:18px 0;box-shadow:0 10px 30px rgba(9,21,62,.14)}'+
-    '.dad-rvb .dad-rvh{text-align:center;font:700 13px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FBC815;margin-bottom:14px}'+
-    '.dad-rvb .dad-rvr{display:flex;gap:14px;width:max-content;padding:0 7px;animation:dadRvMove 85s linear infinite}'+
-    '.dad-rvb:hover .dad-rvr,#dadRevsAll .dad-rvr:hover{animation-play-state:paused}'+
-    '.dad-rvc{flex:0 0 auto;width:250px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;position:relative}'+
-    '.dad-rvc img{display:block;width:250px;height:212px;object-fit:contain;object-position:top;background:#fff}'+
-    '.dad-rvc:after{content:"Facebook review";position:absolute;right:8px;top:8px;background:#FBC815;color:#09153E;font:700 10px/1 "Plus Jakarta Sans",Inter,sans-serif;padding:5px 7px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}'+
-    '.dad-rvb .dad-rvm{display:flex;justify-content:center;margin-top:16px}'+
-    '.dad-rvb button{background:#FBC815;color:#09153E;border:0;border-radius:999px;padding:11px 22px;font:800 14.5px "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer}'+
-    '.dad-rvb button:hover{background:#FFD646}'+
-    '#dadRevsAll{position:fixed;inset:0;z-index:2147483005;background:#09153E;overflow:auto;padding:18px 0 44px;display:none}#dadRevsAll.on{display:block}'+
-    '#dadRevsAll .hd{position:sticky;top:0;z-index:10;background:rgba(9,21,62,.96);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;max-width:1240px;margin:0 auto 8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.12)}'+
-    '#dadRevsAll h2{margin:0;font:800 24px "Plus Jakarta Sans",Inter,sans-serif;color:#fff}#dadRevsAll h2 span{color:#FBC815}'+
-    '#dadRevsAll .hd button{background:#FBC815;color:#09153E;border:0;border-radius:10px;width:40px;height:40px;font:800 22px/1 "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}'+
-    '#dadRevsAll .sb{max-width:1240px;margin:0 auto 18px;padding:0 16px;color:#CBD5E1;font:400 15px Inter,sans-serif}'+
-    '#dadRevsAll .dad-rvr{display:flex;gap:14px;width:max-content;padding:10px 7px;animation:dadRvMove 95s linear infinite}'+
-    '#dadRevsAll .dad-rvr.rev{animation-direction:reverse}'+
-    '#dadRevsAll .dad-rvc{width:290px}#dadRevsAll .dad-rvc img{width:290px;height:260px}'+
-    '/* Slower, easy-to-read slider on mobile and tablet */'+
-    '@media(max-width:1024px){.dad-rvb .dad-rvr{animation-duration:145s!important}#dadRevsAll .dad-rvr{animation-duration:165s!important}}'+
-    '@media(prefers-reduced-motion:reduce){.dad-rvb .dad-rvr,#dadRevsAll .dad-rvr{animation:none!important}}';
-    document.head.appendChild(st);
-  }
-  var slot=document.getElementById('dadRevsSlot');
-  var existing=document.getElementById('dadRevsShop');
-  if(!existing){
-    var w=document.createElement('div');w.id='dadRevsShop';w.className='dad-rvb';
-    w.innerHTML='<div class="dad-rvh">&#9733; 23 verified five-star reviews on Facebook</div><div class="dad-rvr">'+cardsHtml()+'</div><div class="dad-rvm"><button type="button" onclick="dadRevsAllOpen()">See all 23 reviews &rarr;</button></div>';
-    if(slot) slot.appendChild(w);
-    else {
-      var tr=document.querySelector('#dadHost .dad-trust');
-      if(tr && tr.parentNode) tr.parentNode.insertBefore(w, tr);
-      else document.body.appendChild(w);
-    }
-  } else if(slot && existing.parentNode!==slot){
-    slot.appendChild(existing);
-  }
-  if(!document.getElementById('dadRevsAll')){
-    var m=document.createElement('div');m.id='dadRevsAll';
-    m.innerHTML='<div class="hd"><h2>Buyer Reviews <span>&#9733;</span></h2><button type="button" onclick="dadRevsAllClose()" aria-label="Close">&times;</button></div><div class="sb">23 verified Facebook reviews from Kev Deals. Tap any review to open it full size. Serving Richmond and the Lower Mainland.</div><div class="dad-rvr">'+cardsHtml()+'</div><div class="dad-rvr rev">'+cardsHtml()+'</div><div style="text-align:center;margin-top:24px"><button type="button" style="background:#FBC815;color:#09153E;border:0;border-radius:999px;padding:11px 22px;font:800 15px Inter,sans-serif;cursor:pointer" onclick="dadRevsAllClose()">Back to shopping</button></div>';
-    document.body.appendChild(m);
-  }
-}
-window.dadRevsAllOpen=function(e){if(e)e.preventDefault();var m=document.getElementById('dadRevsAll');if(!m)return false;m.classList.add('on');document.body.style.overflow='hidden';if(history.replaceState)history.replaceState(null,'','#reviews');return false;};
-window.dadRevsAllClose=function(){var m=document.getElementById('dadRevsAll');if(m){m.classList.remove('on');document.body.style.overflow='';}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
-document.addEventListener('keydown',function(e){if(e.key==='Escape')window.dadRevsAllClose();});
-function go(){build();setTimeout(build,1500);}
-if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
-})();
+<script id="dadRevLoader">
+(function(){if(window.__dadRvLoader)return;window.__dadRvLoader=1;
+function add(){if(document.getElementById('dadRvJs'))return;var s=document.createElement('script');s.id='dadRvJs';s.src='https://raw.githubusercontent.com/HHS604/dad-site/main/reviews/reviews.js?v=20261230';document.body.appendChild(s);}
+if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);})();
 </script>
