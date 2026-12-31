@@ -1099,10 +1099,11 @@
     function step(){
       if(window.innerWidth<1100||clicks>=2)return;
       var c=listBox(),nx=nextBtn();
-      if(!c||!nx){ if(++tries<30) setTimeout(step,800); return; }
-      clicks++; nx.click(); tries=0;
+      if(!c||!nx){ if(++tries<30) setTimeout(step,800); try{window.__d12.log.push('wait '+(!!c)+' '+(!!nx));}catch(e){} return; }
+      clicks++; nx.click(); try{window.__d12.tries=tries;window.__d12.clicks=clicks;window.__d12.log.push('click'+clicks+' '+Math.round(performance.now()));}catch(e){} tries=0;
       setTimeout(function(){ if(clicks<2) step(); else { hideExtra(); setTimeout(hideExtra,1500); } },1800);
     }
+    window.__d12={tries:0,clicks:0,log:[]};
     setTimeout(step,2500);
     var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(hideExtra,300);});
   })();
