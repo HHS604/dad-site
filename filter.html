@@ -1103,7 +1103,7 @@
       clicks++; nx.click(); try{window.__d12.tries=tries;window.__d12.clicks=clicks;window.__d12.log.push('click'+clicks+' '+Math.round(performance.now()));}catch(e){} tries=0;
       setTimeout(function(){ if(clicks<2) step(); else { hideExtra(); setTimeout(hideExtra,1500); } },1800);
     }
-    window.__d12={tries:0,clicks:0,log:[]};
+    window.__d12={tries:0,clicks:0,log:[]};console.log('D12 boot '+Math.round(performance.now()));
     setTimeout(step,2500);
     var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(hideExtra,300);});
   })();
