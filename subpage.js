@@ -304,20 +304,26 @@
       })();
     };
   }
-  ready(function(){ if(!window.__dadChatScript) chatLoad(); });
+  ready(function(){ if(!window.__dadChatScript) chatLoad(); if(isProduct) loadSkuMap(); });
 
   /* ---------- item info for chat + forms ---------- */
-  var SKU_MAP=null, SKU_REQ=null;
+  var SKU_MAP=null, SKU_REQ=null, ID_SKU={};
   function loadSkuMap(){
     if(SKU_REQ) return SKU_REQ;
-    SKU_REQ=fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/age.json',{cache:'no-store'}).then(function(r){return r.json();})
-      .then(function(d){SKU_MAP=(d&&d.items)||{};return SKU_MAP;}).catch(function(){SKU_MAP={};return SKU_MAP;});
+    var url1='https://raw.githubusercontent.com/HHS604/dad-site/main/sku_map.json';
+    var url2='https://raw.githubusercontent.com/HHS604/dad-site/main/age.json';
+    SKU_REQ=fetch(url1,{cache:'no-store'}).then(function(r){return r.json();})
+      .then(function(d){ID_SKU=(d&&d.map)||{};return fetch(url2,{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {};});})
+      .then(function(d){SKU_MAP=(d&&d.items)||{};return SKU_MAP;})
+      .catch(function(){SKU_MAP={};return SKU_MAP;});
     return SKU_REQ;
   }
   function skuFromMap(){
-    if(!SKU_MAP) return '';
+    if(SKU_MAP===null&&!ID_SKU) return '';
     var segs=(location.pathname||'').split('/').filter(Boolean);
     var last=(segs[segs.length-1]||'').toLowerCase();
+    if(ID_SKU[last]) return ID_SKU[last];
+    if(!SKU_MAP) return '';
     if(SKU_MAP[last]&&SKU_MAP[last].sku) return SKU_MAP[last].sku;
     var best='', bestLen=0;
     for(var k in SKU_MAP){
