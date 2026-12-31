@@ -144,7 +144,7 @@
 .dad-deal-a{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
 .dad-deal-a:hover{color:var(--d-navy)}
 /* Deals of the Week (homepage) */
-.dad-week-top{padding:14px 0 26px!important;background:transparent!important}
+.dad-week-top{padding:6px 0 24px!important;background:transparent!important;max-width:1240px;margin:0 auto;width:calc(100% - 32px)}
 .dad-week-top .dad-week-bar{margin:0 0 14px}
 .dad-week-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#FFE07A 0%,var(--d-gold) 60%,#F5B800 100%);color:var(--d-navy);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px;box-shadow:0 3px 12px rgba(251,200,21,.25)}
 .dad-week-bar .t{font-family:var(--d-fh);font-weight:800;font-size:15px}
@@ -732,7 +732,8 @@
     if(!row){
       row=document.createElement('section'); row.id='dadWeekRow'; row.className='dad-week dad-week-top'; row.setAttribute('aria-label','Deals of the Week');
       row.innerHTML='<div class="dad-week-in"><div class="dad-week-bar"><span class="t">\u2605 Deals of the Week</span><span class="s">This week\'s picks, shown first \u2014 first come, first served.</span><button type="button" onclick="window.dadFilter&&dadFilter(\'week\')">See them all &rarr;</button></div><div class="dad-week-grid" id="dadWeekRowGrid"></div></div>';
-      root.parentNode.insertBefore(row, root);
+      var anchor=root.closest('.c-row')||root;
+      anchor.parentNode.insertBefore(row, anchor);
     }
     var g=document.getElementById('dadWeekRowGrid');
     if(g.getAttribute('data-sig')!==p.map(function(x){return x.id;}).join(',')){
@@ -752,13 +753,19 @@
     });
   }
   function watchDupes(root,p){
-    if(root.getAttribute('data-wkobs')) return;
-    root.setAttribute('data-wkobs','1');
+    var host=root.closest('.c-section')||document.body;
+    if(host.getAttribute('data-wkobs')) return;
+    host.setAttribute('data-wkobs','1');
     var t=null;
     new MutationObserver(function(){
       clearTimeout(t);
-      t=setTimeout(function(){ if(WEEK) hideWeekDupes(WEEK); },400);
-    }).observe(root,{childList:true,subtree:true});
+      t=setTimeout(function(){
+        if(!WEEK) return;
+        var row=document.getElementById('dadWeekRow');
+        if(!row){ var r2=document.getElementById('store-product-list-ZGEkzefx6u'); if(r2&&r2.parentNode){ ALL&&renderWeekHome(); } }
+        hideWeekDupes(WEEK);
+      },450);
+    }).observe(host,{childList:true,subtree:true});
   }
   function cardHTML(it){
     var badge=(it.price===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
