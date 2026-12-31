@@ -257,10 +257,24 @@
     ta.dispatchEvent(new Event('input',{bubbles:true}));
     ta.dispatchEvent(new Event('change',{bubbles:true}));
   }
+  function dadFindMsgBox(){
+    try{
+      var w=document.querySelector('chat-widget'); if(!w) return null;
+      var roots=[w.shadowRoot];
+      for(var i=0;i<roots.length;i++){
+        var r=roots[i]; if(!r) continue;
+        var t=r.getElementById?r.getElementById('msgsndr_4'):r.querySelector('#msgsndr_4');
+        if(t) return t;
+        var els=r.querySelectorAll('*');
+        for(var j=0;j<els.length;j++){ if(els[j].shadowRoot) roots.push(els[j].shadowRoot); }
+      }
+    }catch(e){}
+    return document.getElementById('msgsndr_4');
+  }
   function chatPrefill(msg){
     var n=0;
     (function tick(){
-      var ta=document.getElementById('msgsndr_4');
+      var ta=dadFindMsgBox();
       if(ta){
         if(!ta.__dadListen){ta.__dadListen=1;ta.addEventListener('input',function(){chatTyped=true;});}
         var v=(ta.value||'').trim();
@@ -430,6 +444,8 @@
     if(!window.dadContact) window.dadContact=function(topic){
       if(isProduct){window.dadOpenItemChat(topic||'Quick Question');return;}
       var goForm=function(){location.href='/contact-us'+(topic?('#topic='+encodeURIComponent(topic)):'');};
+      /* General/contact + footer "Message Deals & Delivery" -> email form page (lands in GHL). Topic buttons -> live chat. */
+      if(!topic||/general|contact/i.test(String(topic))){goForm();return;}
       if(typeof window.dadChatOpen==='function'){window.dadChatOpen((typeof window.dadChatMsg==='function')?window.dadChatMsg(topic):topic,goForm);}
       else goForm();
     };

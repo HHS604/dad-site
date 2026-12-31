@@ -525,10 +525,24 @@ if(document.readyState!=='loading')fit();else document.addEventListener('DOMCont
     ta.dispatchEvent(new Event('input',{bubbles:true}));
     ta.dispatchEvent(new Event('change',{bubbles:true}));
   }
+  function dadFindMsgBox(){
+    try{
+      var w=document.querySelector('chat-widget'); if(!w) return null;
+      var roots=[w.shadowRoot];
+      for(var i=0;i<roots.length;i++){
+        var r=roots[i]; if(!r) continue;
+        var t=r.getElementById?r.getElementById('msgsndr_4'):r.querySelector('#msgsndr_4');
+        if(t) return t;
+        var els=r.querySelectorAll('*');
+        for(var j=0;j<els.length;j++){ if(els[j].shadowRoot) roots.push(els[j].shadowRoot); }
+      }
+    }catch(e){}
+    return document.getElementById('msgsndr_4');
+  }
   function prefill(msg){
     var n=0;
     (function tick(){
-      var ta=document.getElementById('msgsndr_4');
+      var ta=dadFindMsgBox();
       if(ta){
         if(!ta.__dadListen){ta.__dadListen=1;ta.addEventListener('input',function(){typed=true;});}
         var v=(ta.value||'').trim();
