@@ -8,6 +8,15 @@
    "type": "Home Services",
    "url": "https://herculeshelpers.ca",
    "until": "2027-01-31"
+  },
+  {
+   "title": "Lawn Aeration Service",
+   "summary": "25% off fall lawn aeration. Aeration pulls small plugs from the lawn so air, water and fertilizer reach the roots. It loosens hard, compacted soil and helps your grass grow thicker, greener and healthier.",
+   "city": "Richmond",
+   "type": "Home Services",
+   "cta": "Lawn Aeration Quote",
+   "ctaLabel": "Message DealsAndDelivery.ca for a quote",
+   "until": "2027-06-30"
   }
  ]
 }

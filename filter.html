@@ -143,6 +143,8 @@
 .dad-deal p{font-size:14px;line-height:1.5;color:var(--d-mut);margin:0;flex:1}
 .dad-deal-a{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
 .dad-deal-a:hover{color:var(--d-navy)}
+.dad-deal-btn{background:var(--d-gold);color:var(--d-navy)!important;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:13.5px}
+.dad-deal-btn:hover{filter:brightness(1.04);color:var(--d-navy)!important}
 /* Deals of the Week (homepage) */
 .dad-week-top{padding:4px 0 2px!important;background:transparent!important;max-width:1240px;margin:0 auto;width:calc(100% - 32px)}
 .dad-wk-strip-h{display:flex;align-items:center;gap:10px;margin:0 0 7px}
@@ -481,6 +483,7 @@
               <option>Shipping Question</option>
               <option>Donations &amp; Removals</option>
               <option>Local Shelter / Charity Donation</option>
+              <option>Lawn Aeration Quote</option>
               <option>Deals Forum - Submit a Deal</option>
             </select>
           </div>
@@ -1130,7 +1133,7 @@
       box.innerHTML=list.map(function(d){
         return '<article class="dad-deal"><div class="dad-deal-top"><span class="dad-deal-type">'+esc(dealType(d.type))+'</span><span class="dad-deal-city"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+esc(d.city||'')+'</span></div>'+
           '<h3>'+esc(d.title||'')+'</h3><p>'+esc(d.summary||'')+'</p>'+
-          (d.url?'<a class="dad-deal-a" href="'+esc(d.url)+'" target="_blank" rel="noopener nofollow">'+(/herculeshelpers\.ca/i.test(d.url)?'Check out HerculesHelpers.ca &rarr;':'View full details &rarr;')+'</a>':'')+
+          (d.cta?'<button type="button" class="dad-deal-a dad-deal-btn" onclick="dadContact(\''+esc(String(d.cta).replace(/'/g,''))+'\')">'+esc(d.ctaLabel||'Message DealsAndDelivery.ca for a quote')+' &rarr;</button>':'')+(d.url?'<a class="dad-deal-a" href="'+esc(d.url)+'" target="_blank" rel="noopener nofollow">'+(/herculeshelpers\.ca/i.test(d.url)?'Check out HerculesHelpers.ca &rarr;':'View full details &rarr;')+'</a>':'')+
           '</article>';
       }).join('');
       dadUpdFnav();
