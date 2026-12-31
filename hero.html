@@ -89,7 +89,9 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 .dad-act.dad-tkm .dad-act-s{display:none!important}
 .dad-act.dad-tkm .dad-act-btn{display:none!important}
 .dad-act.dad-tkm .dad-act-in{justify-content:flex-start!important;overflow:hidden!important;padding:0!important;min-height:42px}
-.dad-act.dad-tkm .dad-act-tk{display:flex;width:max-content;animation:dadTk 28s linear infinite;padding:2px 0}
+.dad-act.dad-tkm .dad-act-tk{display:flex;width:max-content;animation:dadTk 40s linear infinite;padding:2px 0}
+.dad-act.dad-tkm .dad-act-tk span{font-size:13.5px}
+.dad-act.dad-tkm .dad-act-in{min-height:48px}
 @media(max-width:640px){
   .dad-act .dad-act-a{display:none!important}
   .dad-act .dad-act-s{display:none!important}
@@ -500,6 +502,6 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 (function(){function build(){var a=document.getElementById('dadAct');if(!a||a.querySelector('.dad-act-tk'))return;var inl=a.querySelector('.dad-act-in');if(!inl)return;
 var t=[];[].forEach.call(a.querySelectorAll('.dad-act-s'),function(sl){var b=sl.querySelector('b'),sp=sl.querySelector('span');if(b)t.push('<span><i>&#9670;</i>'+b.textContent+(sp?' &middot; '+sp.textContent:'')+'</span>');});
 var tk=document.createElement('div');tk.className='dad-act-tk';tk.setAttribute('aria-hidden','true');tk.innerHTML=t.join('')+t.join('');inl.appendChild(tk);}
-function fit(){build();var a=document.getElementById('dadAct');if(!a)return;var inl=a.querySelector('.dad-act-in');if(!inl)return;a.classList.remove('dad-tkm');var over=window.innerWidth<=1100;if(!over){[].forEach.call(a.querySelectorAll('.dad-act-s'),function(sl){var t=sl.querySelector('.dad-act-t'),bt=sl.querySelector('.dad-act-btn');var need=(t?t.scrollWidth:0)+(bt?bt.offsetWidth+16:0)+24;if(need>inl.clientWidth-110)over=true;});}if(over)a.classList.add('dad-tkm');}
+function fit(){build();var a=document.getElementById('dadAct');if(a)a.classList.add('dad-tkm');}
 if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);setTimeout(fit,1500);setTimeout(fit,4000);var fr;window.addEventListener('resize',function(){clearTimeout(fr);fr=setTimeout(fit,200);});})();
 </script>
