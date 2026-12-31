@@ -726,21 +726,50 @@
     if(!ALL) return;
     var p=weekPicks(); if(!p.length) return;
     var box=listContainer(); if(!box) return;
-    var wraps=getWraps(), first=box.firstElementChild;
+    var srcs=box.querySelectorAll('.dad-wk-src');
+    for(var k=0;k<srcs.length;k++){ srcs[k].style.display=''; srcs[k].classList.remove('dad-wk-src'); }
+    var clones=box.querySelectorAll('.dad-wk-card');
+    for(var k2=0;k2<clones.length;k2++){ if(clones[k2].parentNode) clones[k2].parentNode.removeChild(clones[k2]); }
+    var wraps=getWraps(), first=box.firstElementChild, made=[];
     p.forEach(function(it){
       var hit=null;
       for(var i=0;i<wraps.length;i++){ var hr=wraps[i].a.getAttribute('href')||''; if(hr.indexOf(it.id)>-1){hit=wraps[i].wrap;break;} }
-      if(!hit){ var t=document.createElement('div'); t.innerHTML=cardHTML(it); hit=t.firstChild; if(hit&&hit.nextSibling)t.removeChild(hit.nextSibling); }
-      if(!hit) return;
-      hit.classList.add('dad-wk-card');
-      var b=hit.querySelector('.dad-card-badge'); if(b) b.textContent='\u2605 DEALS OF THE WEEK';
-      box.insertBefore(hit, first);
+      var node=null;
+      if(hit){
+        hit.classList.add('dad-wk-src'); hit.style.display='none';
+        node=hit.cloneNode(true);
+        var ids=node.querySelectorAll('[id]'); for(var z=0;z<ids.length;z++) ids[z].removeAttribute('id');
+        node.classList.remove('dad-wk-src'); node.style.display='';
+      }else{
+        var t=document.createElement('div'); t.innerHTML=cardHTML(it); node=t.firstElementChild;
+      }
+      if(!node) return;
+      node.classList.add('dad-wk-card');
+      var b=node.querySelector('.dad-card-badge'); if(b) b.textContent='\u2605 DEALS OF THE WEEK';
+      made.push(node);
     });
+    for(var m=made.length-1;m>=0;m--){ box.insertBefore(made[m], first); }
     if(!document.getElementById('dadWeekBar')){
       var bar=document.createElement('div'); bar.id='dadWeekBar'; bar.className='dad-week-bar';
       bar.innerHTML='<span class="t">\u2605 Deals of the Week</span><span class="s">Shown first &mdash; first come, first served.</span><button type="button" onclick="window.dadFilter&&dadFilter(\'week\')">See them all &rarr;</button>';
       box.parentNode.insertBefore(bar, box);
     }
+    observeGrid(box);
+  }
+  /* The GHL store list re-renders itself after load; re-apply the week cards whenever it changes */
+  function observeGrid(box){
+    if(box.getAttribute('data-wkobs')) return;
+    box.setAttribute('data-wkobs','1');
+    var t=null;
+    new MutationObserver(function(){
+      clearTimeout(t);
+      t=setTimeout(function(){
+        if(!document.body.contains(box) || !WEEK) return;
+        var first=box.firstElementChild;
+        var ok=first && first.classList && first.classList.contains('dad-wk-card') && box.querySelectorAll('.dad-wk-card').length>=WEEK.length;
+        if(!ok) renderWeekHome();
+      },350);
+    }).observe(box,{childList:true});
   }
   function cardHTML(it){
     var badge=(it.price===0)?'FREE GIVEAWAY':'ONE-OFF FIND';
