@@ -144,7 +144,27 @@
 .dad-deal-a{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-fh);font-weight:700;font-size:13.5px;color:var(--d-blue2);text-decoration:none}
 .dad-deal-a:hover{color:var(--d-navy)}
 /* Deals of the Week (homepage) */
-.dad-week-top{padding:6px 0 24px!important;background:transparent!important;max-width:1240px;margin:0 auto;width:calc(100% - 32px)}
+.dad-week-top{padding:4px 0 14px!important;background:transparent!important;max-width:1240px;margin:0 auto;width:calc(100% - 32px)}
+.dad-wk-strip-h{display:flex;align-items:center;gap:10px;margin:0 0 7px}
+.dad-wk-strip-h .t{font-family:var(--d-fh);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--d-ink);display:inline-flex;align-items:center;gap:6px}
+.dad-wk-strip-h .t i{font-style:normal;color:#E0A800}
+.dad-wk-strip-h .s{font-size:12.5px;color:var(--d-mut)}
+.dad-wnav{margin-left:auto;display:inline-flex;gap:6px}
+.dad-warr{width:28px;height:28px;border-radius:50%;border:1px solid #CBD5E1;background:#fff;color:var(--d-navy);font-size:17px;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.dad-warr:hover{border-color:var(--d-gold);background:var(--d-gold)}
+.dad-wk-all{background:none;border:0;padding:0;font-family:var(--d-fh);font-weight:700;font-size:12.5px;color:var(--d-blue2);cursor:pointer}
+.dad-wnav+.dad-wk-all{margin-left:4px}
+.dad-wnav[style*="none"]+.dad-wk-all{margin-left:auto}
+.dad-wk-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 3px}
+.dad-wk-strip::-webkit-scrollbar{display:none}
+.dad-wk-t{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--d-line);border-radius:11px;overflow:hidden;text-decoration:none;box-shadow:0 1px 4px rgba(15,23,42,.05);transition:border-color .15s ease}
+.dad-wk-t:hover{border-color:var(--d-gold)}
+.dad-wk-ti{position:relative;display:block;aspect-ratio:4/3;background:#EEF2F7;overflow:hidden}
+.dad-wk-ti img{width:100%;height:100%;object-fit:cover;display:block}
+.dad-wk-ti .off{position:absolute;top:5px;left:5px;background:var(--d-gold);color:var(--d-navy);font-family:var(--d-fh);font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+.dad-wk-t b{display:block;font-family:var(--d-fh);font-weight:700;font-size:11.5px;line-height:1.25;color:var(--d-ink);padding:5px 7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dad-wk-t .pr{display:block;font-family:var(--d-fh);font-weight:800;font-size:12.5px;color:var(--d-blue);padding:1px 7px 6px}
+@media(max-width:600px){.dad-wk-strip-h .s{display:none}.dad-wk-t{flex-basis:112px}}
 .dad-week-top .dad-week-bar{margin:0 0 14px}
 .dad-week-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#FFE07A 0%,var(--d-gold) 60%,#F5B800 100%);color:var(--d-navy);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px;box-shadow:0 3px 12px rgba(251,200,21,.25)}
 .dad-week-bar .t{font-family:var(--d-fh);font-weight:800;font-size:15px}
@@ -731,17 +751,25 @@
     var row=document.getElementById('dadWeekRow');
     if(!row){
       row=document.createElement('section'); row.id='dadWeekRow'; row.className='dad-week dad-week-top'; row.setAttribute('aria-label','Deals of the Week');
-      row.innerHTML='<div class="dad-week-in"><div class="dad-week-bar"><span class="t">\u2605 Deals of the Week</span><span class="s">This week\'s picks, shown first \u2014 first come, first served.</span><button type="button" onclick="window.dadFilter&&dadFilter(\'week\')">See them all &rarr;</button></div><div class="dad-week-grid" id="dadWeekRowGrid"></div></div>';
+      row.innerHTML='<div class="dad-week-in"><div class="dad-wk-strip-h"><span class="t"><i>\u2605</i> Deals of the Week</span><span class="s">First come, first served</span><span class="dad-wnav"><button type="button" class="dad-warr" data-dir="-1" aria-label="Scroll left">&lsaquo;</button><button type="button" class="dad-warr" data-dir="1" aria-label="Scroll right">&rsaquo;</button></span><button type="button" class="dad-wk-all" onclick="window.dadFilter&&dadFilter(\'week\')">See all &rarr;</button></div><div class="dad-wk-strip" id="dadWeekRowGrid"></div></div>';
+      row.addEventListener('click',function(ev){
+        var b=ev.target.closest?ev.target.closest('[data-dir]'):null; if(!b) return;
+        var st=document.getElementById('dadWeekRowGrid'); var t=st.querySelector('.dad-wk-t');
+        var step=t?(t.getBoundingClientRect().width+10)*2:st.clientWidth;
+        st.scrollBy({left:(+b.getAttribute('data-dir'))*step,behavior:'smooth'});
+      });
       var anchor=root.closest('.c-row')||root;
       anchor.parentNode.insertBefore(row, anchor);
     }
     var g=document.getElementById('dadWeekRowGrid');
     if(g.getAttribute('data-sig')!==p.map(function(x){return x.id;}).join(',')){
-      g.innerHTML=p.map(function(it){var h=cardHTML(it);return h.replace('<div class="relative">','<div class="relative dad-wk-card">',1);}).join('');
+      g.innerHTML=p.map(function(it){
+        var pct=it.cmp?Math.round((1-it.price/it.cmp)*100):0;
+        return '<a class="dad-wk-t" href="'+esc(it.url)+'"><span class="dad-wk-ti"><img src="'+esc(it.img)+'" alt="'+esc(it.name)+'" loading="lazy">'+(pct?'<span class="off">'+pct+'% off</span>':'')+'</span><b>'+esc(it.name)+'</b><span class="pr">'+money(it.price)+'</span></a>';
+      }).join('');
       g.setAttribute('data-sig',p.map(function(x){return x.id;}).join(','));
-      [].slice.call(g.querySelectorAll('.dad-card-badge')).forEach(function(b){ b.textContent='\u2605 DEALS OF THE WEEK'; });
-      if(g.parentNode.parentNode && g.parentNode.parentNode.style.display==='none' && !CUR_FILTERED) row.style.display='';
     }
+    var nav=row.querySelector('.dad-wnav'); if(nav) nav.style.display=(g.scrollWidth>g.clientWidth+4)?'':'none';
     hideWeekDupes(p);
     watchDupes(root,p);
   }
