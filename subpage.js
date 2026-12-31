@@ -31,6 +31,7 @@
   '.dad-card .cta,.dad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--d-gold);color:var(--d-navy)!important;border:0;border-radius:10px;padding:11px 18px;font-family:var(--d-fh);font-weight:800;font-size:14px;cursor:pointer;text-decoration:none!important;margin-top:6px}'+
   '.dad-card .cta:hover,.dad-btn:hover{background:var(--d-gold-h)}'+
   '.dad-btn.navy{background:var(--d-navy)!important;color:#fff!important}.dad-btn.navy:hover{background:var(--d-blue2)!important}'+
+  '.dad-btn.gold{background:var(--d-gold)!important;color:var(--d-navy)!important;font-weight:800}.dad-btn.gold:hover{background:var(--d-gold-h)!important}'+
   '.dad-btn.blue{background:var(--d-blue2)!important;color:#fff!important}.dad-btn.blue:hover{background:var(--d-blue)!important}'+
   '.dad-btn.out{background:#F1F5F9!important;color:var(--d-navy)!important;border:1px solid #CBD5E1!important}.dad-btn.out:hover{background:#E2E8F0!important}'+
   '.dad-item-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}'+
@@ -464,12 +465,13 @@
           '<p class="dad-pk-note">Items sometimes move between our spots, so if you see two addresses, check this line: your item is at the highlighted one.</p>';
         var actHtml=locPanel+
           '<h2>Interested in this item?</h2>'+
-          '<p>Ready to grab it or have a quick question? Tap below &mdash; we\'ll automatically see which item you\'re asking about and reply right to your email or phone.</p>'+
+          '<p>Ready to grab it or have a quick question? Tap below to open our live chat &mdash; we\'ll automatically see which item you\'re asking about and reply right here.</p>'+
           '<div class="dad-item-acts">'+
+            '<button type="button" class="dad-btn gold" onclick="dadOpenItemChat(\'Availability\',\'Hi! Is this still available?\')">Is this still available?</button>'+
             '<button type="button" class="dad-btn" onclick="dadOpenItemChat(\'Book Pickup\',\'Hi! I would like to book a pickup appointment for this item.\')">Book Pickup</button>'+
             '<button type="button" class="dad-btn navy" onclick="dadOpenItemChat(\'Delivery Quote\',\'Hi! Could I get a delivery quote for this item? My city is: \')">Get Delivery Quote</button>'+
             '<button type="button" class="dad-btn out" onclick="dadOpenItemChat(\'Shipping Question\',\'Hi! Can you ship this item? My postal code is: \')">Shipping Question</button>'+
-            '<button type="button" class="dad-btn blue" onclick="dadOpenItemChat(\'Quick Question\',\'\')">Quick Chat / Ask a Question</button>'+
+            '<button type="button" class="dad-btn blue" onclick="dadOpenItemChat(\'Quick Question\',\'\')">Ask a Question</button>'+
           '</div>'+
           '<hr style="border:0;border-top:1px solid #E2E8F0;margin:20px 0 16px">'+
           '<h2 style="font-size:18px">Delivery, Pickup &amp; Shipping Details</h2>'+
@@ -478,13 +480,6 @@
         c.classList.add('dad-prodnote');
         var s=document.querySelector('section[id^="section-"]');
         if(s) s.appendChild(c);
-        if(!document.getElementById('dadChatFab')){
-          var fab=document.createElement('button');
-          fab.type='button'; fab.id='dadChatFab'; fab.className='dad-chat-fab';
-          fab.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Ask about this item</span>';
-          fab.onclick=function(){window.dadOpenItemChat('Quick Question','');};
-          document.body.appendChild(fab);
-        }
         revBanner();
       },1000);
       var hk=0; var hki=setInterval(function(){hideProdRevs();fixRelated();revBanner();if(++hk>20)clearInterval(hki);},600);
