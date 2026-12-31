@@ -739,6 +739,7 @@
     if(g.getAttribute('data-sig')!==p.map(function(x){return x.id;}).join(',')){
       g.innerHTML=p.map(function(it){var h=cardHTML(it);return h.replace('<div class="relative">','<div class="relative dad-wk-card">',1);}).join('');
       g.setAttribute('data-sig',p.map(function(x){return x.id;}).join(','));
+      [].slice.call(g.querySelectorAll('.dad-card-badge')).forEach(function(b){ b.textContent='\u2605 DEALS OF THE WEEK'; });
       if(g.parentNode.parentNode && g.parentNode.parentNode.style.display==='none' && !CUR_FILTERED) row.style.display='';
     }
     hideWeekDupes(p);
