@@ -170,7 +170,7 @@
   window.dadRevsAllClose=function(){var m=document.getElementById('dRvAll');if(m){m.classList.remove('on');document.body.style.overflow='';}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')window.dadRevsAllClose();});
   var R=[];
-  function go(){style();buildModal();fetch(SRC,{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){R=j;buildHome();}).catch(function(){});}
+  function go(){style();fetch(SRC,{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){R=j;buildModal();buildHome();}).catch(function(){});}
   if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
   window.addEventListener('load',function(){setTimeout(buildHome,1500);setTimeout(buildHome,4000);});
   })();
