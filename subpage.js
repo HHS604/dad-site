@@ -240,18 +240,93 @@
   }
 
   /* ---------- Product Page Item Quick-Chat / Inquiry Modal ---------- */
+  /* ---------- live chat engine (same widget as homepage) ---------- */
+  var CHAT_WID='6b3630c028a4f33f23b6a51e', chatTyped=false;
+  function chatLoad(){
+    if(window.__dadChatScript) return; window.__dadChatScript=1;
+    var s=document.createElement('script'); s.id='dadLcWidget';
+    s.src='https://widgets.leadconnectorhq.com/loader.js';
+    s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');
+    s.setAttribute('data-widget-id',CHAT_WID);
+    s.setAttribute('source','custom-code');
+    (document.body||document.documentElement).appendChild(s);
+  }
+  function chatSetVal(ta,v){
+    var d=Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value');
+    if(d&&d.set){d.set.call(ta,v);}else{ta.value=v;}
+    ta.dispatchEvent(new Event('input',{bubbles:true}));
+    ta.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function chatPrefill(msg){
+    var n=0;
+    (function tick(){
+      var ta=document.getElementById('msgsndr_4');
+      if(ta){
+        if(!ta.__dadListen){ta.__dadListen=1;ta.addEventListener('input',function(){chatTyped=true;});}
+        var v=(ta.value||'').trim();
+        if(!chatTyped && (v==='' || v==='I want to know more') && ta.value!==msg){
+          chatSetVal(ta,msg);
+          if(n++<6) setTimeout(tick,400);
+          return;
+        }
+        return;
+      }
+      if(n++<30) setTimeout(tick,300);
+    })();
+  }
+  if(typeof window.dadChatOpen!=='function'){
+    window.dadChatOpen=function(msg,fallback){
+      if(!window.__dadChatScript) chatLoad();
+      var tries=0;
+      (function open(){
+        var lc=window.leadConnector&&window.leadConnector.chatWidget;
+        if(lc&&typeof lc.openWidget==='function'){
+          try{ lc.openWidget(); }catch(e){ if(fallback) fallback(); return; }
+          if(msg) setTimeout(function(){chatPrefill(msg);},700);
+          return;
+        }
+        if(++tries>24){ if(fallback) fallback(); return; }
+        setTimeout(open,250);
+      })();
+    };
+  }
+  ready(function(){ if(!window.__dadChatScript) chatLoad(); });
+
+  /* ---------- item info for chat + forms ---------- */
+  var SKU_MAP=null, SKU_REQ=null;
+  function loadSkuMap(){
+    if(SKU_REQ) return SKU_REQ;
+    SKU_REQ=fetch('https://raw.githubusercontent.com/HHS604/dad-site/main/age.json',{cache:'no-store'}).then(function(r){return r.json();})
+      .then(function(d){SKU_MAP=(d&&d.items)||{};return SKU_MAP;}).catch(function(){SKU_MAP={};return SKU_MAP;});
+    return SKU_REQ;
+  }
+  function skuFromMap(){
+    if(!SKU_MAP) return '';
+    var segs=(location.pathname||'').split('/').filter(Boolean);
+    var last=(segs[segs.length-1]||'').toLowerCase();
+    if(SKU_MAP[last]&&SKU_MAP[last].sku) return SKU_MAP[last].sku;
+    var best='', bestLen=0;
+    for(var k in SKU_MAP){
+      if(!Object.prototype.hasOwnProperty.call(SKU_MAP,k)) continue;
+      if(k.length>8 && (last.indexOf(k)>=0 || k.indexOf(last)>=0) && k.length>bestLen){best=SKU_MAP[k].sku;bestLen=k.length;}
+    }
+    return best||'';
+  }
   function readItemInfo(){
     var titleEl=document.querySelector('.product-title, .hl-product-detail-product-name, section[id^="section-"] h1, section[id^="section-"] h2');
     var title=(titleEl && titleEl.innerText ? titleEl.innerText.trim() : document.title.replace(/\s*[-|].*$/,'').trim()) || 'This Item';
-    var bodyTxt=(document.querySelector('section[id^="section-"]')||document.body).innerText||'';
+    var secTxt=(document.querySelector('section[id^="section-"]')||document.body).innerText||'';
+    var bodyTxt=secTxt;
     var pm=bodyTxt.match(/CA\$\s*[\d,.]+|\$\s*[\d,.]+/);
     var price=pm?pm[0]:'';
     var imgEl=document.querySelector('section[id^="section-"] img[src*="http"]:not([src*="logo"])');
     var img=imgEl?imgEl.src:'';
+    var skuM=((title+' '+secTxt).match(/\bDAD-?\s?\d{4}\b/i)||[])[0];
+    var sku=skuM?('DAD-'+skuM.replace(/\D/g,'')):skuFromMap();
     var loc='Richmond (check item description)';
     if(/1231\s+burdette|#?b\d{2}/i.test(title+' '+bodyTxt)) loc='1231 Burdette St, Richmond (by appointment)';
     else if(/16020\s+river|16020\s+rover|north\s+fraser/i.test(bodyTxt)) loc='16020 River Road, Richmond — North Fraser Storage (by appointment)';
-    return {title:title, price:price, img:img, loc:loc, url:location.href};
+    return {title:title, price:price, img:img, loc:loc, url:location.href, sku:sku};
   }
   function ensureItemChatModal(){
     if(document.getElementById('dadItemChatMod')) return;
@@ -287,15 +362,22 @@
     if(ta){ta.value=txt;ta.focus();}
   };
   window.dadOpenItemChat=function(topic, presetMsg){
-    if(typeof window.dadChatOpen==='function'){
+    function compose(){
       var inf=readItemInfo();
-      var m='Hi! About this item: '+inf.title+(inf.price?' ('+inf.price+')':'')+' \u2014 '+inf.url+'\n';
-      if(presetMsg){m+=(topic?topic+': ':'')+presetMsg;}
-      else{m+='I have a question: ';}
-      window.dadChatOpen(m,function(){openItemChatModal(topic,presetMsg);});
-      return;
+      var m=(presetMsg||(topic?topic+':':''))||'Hi! I have a question about this item.';
+      m+='\n\n';
+      if(inf.sku) m+='Item #: '+inf.sku+'\n';
+      m+='Title: '+inf.title+'\n';
+      if(inf.price) m+='Price: '+inf.price+'\n';
+      m+='Link: '+inf.url;
+      return m;
     }
-    openItemChatModal(topic,presetMsg);
+    var go=function(){
+      if(typeof window.dadChatOpen==='function'){window.dadChatOpen(compose(),function(){openItemChatModal(topic,presetMsg);});}
+      else openItemChatModal(topic,presetMsg);
+    };
+    if(!readItemInfo().sku && !SKU_MAP){ loadSkuMap().then(function(){setTimeout(go,60);}); return; }
+    go();
   };
   function openItemChatModal(topic, presetMsg){
     ensureItemChatModal();
