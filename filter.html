@@ -206,6 +206,10 @@
 .dad-alert form{background:#fff;border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(4,12,42,.3)}
 .dad-alert .dad-row2,.dad-mod .dad-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dad-loc-l{display:grid;gap:12px;margin-bottom:6px}
+.dad-pk-group{display:grid;gap:10px;border:1px dashed #CBD5E1;border-radius:16px;padding:10px}
+.dad-pk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:2px 6px}
+.dad-pk-h b{font-family:var(--d-fh);font-size:15.5px;font-weight:800;color:var(--d-navy)}
+.dad-pk-h span{font-size:13px;color:var(--d-mut)}
 .dad-loc{border:1px solid var(--d-line);border-radius:14px;padding:15px 16px;background:#F8FAFC}
 .dad-loc.featured{background:#EFF6FF;border-color:#93C5FD}
 .dad-loc b{display:block;font-family:var(--d-fh);font-size:15.5px;font-weight:800;color:var(--d-navy)}
@@ -249,12 +253,12 @@
 </div>
 
 <div class="dad">
-  <!-- 5. Deal Forum -->
+  <!-- 5. Deals Forum -->
   <section class="dad-db" id="dad-deal-board" aria-labelledby="dad-db-title">
     <div class="dad-db-in">
       <div class="dad-faq-h">
         <div class="dad-eyebrow" style="margin:0 auto 10px">Community Board</div>
-        <h2 id="dad-db-title" style="font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em">Deal Forum</h2>
+        <h2 id="dad-db-title" style="font-family:var(--d-fh);font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--d-ink);margin:0 0 6px;letter-spacing:-.02em">Deals Forum</h2>
         <p style="color:var(--d-mut);font-size:15.5px;margin:0;max-width:640px;margin-left:auto;margin-right:auto">Garage sales, estate sales, business closings and local service deals from across the Lower Mainland &mdash; all in one place. <strong style="color:var(--d-ink)">Hosting a garage sale? Post it here for free</strong> so local shoppers can find it.</p>
       </div>
       <div class="dad-db-bar">
@@ -303,15 +307,15 @@
   <section class="dad-imp" id="giving-back" aria-label="Donations, Responsible Removal and Shelter Partnerships">
     <div class="dad-imp-h">
       <h2>Giving Back Across the Lower Mainland</h2>
-      <p>We keep good items out of the landfill through affordable, environmentally responsible removals, weekly public giveaways, and direct donations to local shelters.</p>
+      <p>We keep good items out of the landfill through affordable, environmentally responsible removals, public free giveaways, and direct donations to local shelters.</p>
     </div>
     <div class="dad-imp-in">
       <div class="dad-icard">
         <div class="dad-icard-ic" style="background:#DBEAFE;color:#1D4ED8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
         <div>
-          <span class="dad-icard-lbl">Responsible Removal &amp; Donations</span>
-          <h3>Discounted Flat-Rate Removal for Resellable Goods</h3>
-          <p>Downsizing, moving, or clearing out a home? Donate your resellable furniture and household goods and get a <strong>discounted flat-rate removal</strong> &mdash; we beat any price on items that need to be removed. Our crew sorts everything for repair, resale, recycling, or responsible disposal so usable items stay out of the landfill.</p>
+          <span class="dad-icard-lbl">Responsible Removals</span>
+          <h3>Removals That Include Resellable Goods</h3>
+          <p>Downsizing, moving, or clearing out a home? Don't call a junk removal company when you can call us. We handle <strong>removals that include resellable goods</strong> &mdash; you only pay for the service of us coming out, with <strong>no dump fees</strong>. Our crew sorts what can be repaired, resold or recycled so usable items stay out of the landfill.</p>
           <div class="dad-icard-acts">
             <button type="button" class="dad-ibtn" onclick="dadContact('Donations & Removals')">Request a Removal Quote</button>
           </div>
@@ -346,17 +350,13 @@
           <div class="dad-pname"><h3>Hercules Helpers</h3><a class="dad-plogo" href="https://herculeshelpers.ca" target="_blank" rel="noopener" aria-label="Visit HerculesHelpers.ca"><img src="https://raw.githubusercontent.com/HHS604/dad-site/main/hercules-helpers-logo.webp" alt="Hercules Helpers moving, delivery and junk removal logo" width="56" height="56" loading="lazy"></a></div>
           <p>Most of our deliveries are handled in partnership with <a href="https://herculeshelpers.ca" target="_blank" rel="noopener"><strong>HerculesHelpers.ca</strong></a> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. Whether you're right in Richmond or out on Vancouver Island, the BC Interior, or the Sunshine Coast, you get careful, professional moving and delivery for less.</p>
           <div class="dad-icard-acts">
-            <button type="button" class="dad-ibtn gold" onclick="dadContact('Delivery Quote')">Get a Delivery Quote</button>
-            <a class="dad-ibtn sec" href="https://herculeshelpers.ca" target="_blank" rel="noopener">Visit HerculesHelpers.ca &rarr;</a>
+            <a class="dad-ibtn gold" href="https://herculeshelpers.ca" target="_blank" rel="noopener">Check out HerculesHelpers.ca &rarr;</a>
           </div>
         </div>
         <div class="dad-pcard">
           <span class="badge">Richmond Storage Partner</span>
           <h3>North Fraser Storage</h3>
-          <p>Looking for secure, convenient storage in Richmond? Our local partner <strong>North Fraser Storage</strong> offers great deals for storage in the area &mdash; and hosts one of our by-appointment pickup yards right on River Road.</p>
-          <div class="dad-icard-acts">
-            <button type="button" class="dad-ibtn" onclick="dadLocations()">See Pickup &amp; Yard Info</button>
-          </div>
+          <p>Looking for secure, convenient storage in Richmond? Our local partner <strong>North Fraser Storage</strong> offers great deals for storage in the area &mdash; and hosts one of our by-appointment pickup yards right on River Road. When you call them, <strong>mention DealsAndDelivery.ca</strong> so they know we sent you.</p>
         </div>
       </div>
     </div>
@@ -368,11 +368,11 @@
       <div>
         <span class="club-tag">Free Club &bull; DealsAndDelivery.ca</span>
         <h2 id="dad-alert-title">Join <span>Deals &amp; Delivery</span> Insiders &amp; Stock Alerts</h2>
-        <p>Our deals are one-of-a-kind and move fast. Join the free DealsAndDelivery.ca Insiders list for early drops, first dibs on free giveaways, and our monthly highlights &mdash; or tell us what you're hunting for and we'll keep an eye out for you.</p>
+        <p>Our deals are one-of-a-kind and move fast. Join the free DealsAndDelivery.ca Insiders list for early drops, first dibs on free giveaways, and our monthly highlights &mdash; or tell us what you're hunting for and we'll let you know when we have something like that.</p>
         <ul>
           <li><b>&#9733;</b> Early heads-up when fresh furniture &amp; big drops land</li>
-          <li><b>&#9733;</b> Monthly newsletter + weekly free giveaway alerts</li>
-          <li><b>&#9733;</b> Tell us what you need &mdash; we'll message you when we spot it</li>
+          <li><b>&#9733;</b> Monthly newsletter + free giveaway alerts</li>
+          <li><b>&#9733;</b> Tell us what you need &mdash; we'll message you if we get it</li>
         </ul>
       </div>
       <form id="dadAlertForm" onsubmit="return dadJoinAlerts(event)">
@@ -383,7 +383,7 @@
         </div>
         <div class="dad-row2">
           <div class="dad-fld"><label for="dadAPhone">Mobile Number (optional &mdash; for text alerts)</label><input id="dadAPhone" name="phone" type="tel" placeholder="(604) 555-0123"></div>
-          <div class="dad-fld"><label for="dadASeek">What are you looking for?</label><input id="dadASeek" name="seeking" type="text" placeholder="e.g. dining table, dresser, bikes"></div>
+          <div class="dad-fld"><label for="dadASeek">Tell us what you need &mdash; we'll message you if we get it</label><input id="dadASeek" name="seeking" type="text" placeholder="e.g. dining table, dresser, bikes"></div>
         </div>
         <label class="dad-chk"><input id="dadASms" name="sms_consent" type="checkbox"><span>Yes, send me occasional text alerts for big stock drops and free giveaways (optional &mdash; reply STOP anytime; msg &amp; data rates may apply).</span></label>
         <button type="submit" class="dad-ibtn gold" style="width:100%;justify-content:center;padding:13px;font-size:15px">Join Free Stock Alerts</button>
@@ -401,12 +401,12 @@
         <p>Quick, honest answers about how pickup, delivery, shipping, and removals work.</p>
       </div>
       <details open><summary>What kind of items do you sell?</summary><p>A constantly changing mix of quality secondhand furniture, household finds, tools, decor, and unique treasures &mdash; including some pieces in brand-new or like-new condition. Almost every item is one-of-a-kind, so once it's claimed, it's gone.</p></details>
-      <details><summary>How does delivery work, and where do you deliver?</summary><p>Most deliveries are handled by our partner <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="color:var(--d-blue2);font-weight:700">Hercules Helpers</a> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. We deliver anywhere across the Lower Mainland &mdash; plus Vancouver Island, the BC Interior, the Sunshine Coast and more. Delivery is extra and quoted by the item. <strong>Lower Mainland orders (Langley to the North Shore) can have the delivery fee waived</strong>: small items over $200 by car or bike, or large item loads over $500 by cube truck, on eligible household items. <button type="button" class="dad-faq-link" onclick="dadContact('Delivery Quote')">Request a delivery quote</button> or tap the Delivery Quote button right on any item page.</p></details>
+      <details><summary>How does delivery work, and where do you deliver?</summary><p>Most deliveries are handled by our partner <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="color:var(--d-blue2);font-weight:700">Hercules Helpers</a> at a special discounted rate exclusive to DealsAndDelivery.ca shoppers. We deliver anywhere across the Lower Mainland &mdash; plus Vancouver Island, the BC Interior, the Sunshine Coast and more. Delivery is extra and quoted by the item. <strong>Lower Mainland fee waivers (Langley to the North Shore)</strong>: the delivery fee is waived on small items over $200 (by car) and on large item loads over $500 (by cube truck). Eligible household items only. Oversized, overweight or fragile items may not apply. Curbside delivery only. <button type="button" class="dad-faq-link" onclick="dadContact('Delivery Quote')">Request a delivery quote</button> or tap the Delivery Quote button right on any item page.</p></details>
       <details><summary>Where is local pickup, and do I need an appointment?</summary><p>Yes, all pickups are <strong>by appointment only</strong> so someone is ready to meet you. We have two Richmond locations (<strong>16020 River Road</strong> at North Fraser Storage, and <strong>1231 Burdette St</strong>) &mdash; each item listing tells you which spot your item is at. Travelling by transit? We also meet riders at <strong>Bridgeport SkyTrain Station</strong> for small, easy-to-carry items at no extra charge. <button type="button" class="dad-faq-link" onclick="dadLocations()">See full pickup rules &amp; map links</button>.</p></details>
       <details><summary>Do you offer shipping for smaller items?</summary><p>Yes! We ship small items and do everything we can to help long-distance buyers get our deals. Just tap <strong>Shipping Question</strong> on the item page (or <button type="button" class="dad-faq-link" onclick="dadContact('Shipping Question')">message us here</button>) with your postal code.</p></details>
       <details><summary>What payment methods do you accept?</summary><p>You can check out online directly through our store or pay by Interac e-Transfer. Exact e-Transfer instructions are shown at checkout and in your order confirmation.</p></details>
       <details><summary>Can I donate items or book a removal?</summary><p>Yes! When you donate resellable goods to us, we offer <strong>discounted flat-rate removal</strong> and beat any price on items that need to be removed. We sort out what can be repaired, resold, recycled, or responsibly disposed of. <button type="button" class="dad-faq-link" onclick="dadContact('Donations & Removals')">Ask for a removal quote here</button>.</p></details>
-      <details><summary>How are Public Free Giveaways different from Shelter Donations?</summary><p>Our weekly <strong>Public Free Giveaways</strong> are listed at $0 right on the store for anyone in the community (first come, first served). Separately, we donate clean furniture and essentials directly to <strong>local shelters and charities</strong> across the Lower Mainland. <button type="button" class="dad-faq-link" onclick="dadContact('Local Shelter / Charity Donation')">Connect a shelter or charity here</button>.</p></details>
+      <details><summary>How are Public Free Giveaways different from Shelter Donations?</summary><p>Our <strong>Public Free Giveaways</strong> are listed at $0 right on the store for anyone in the community (first come, first served). Separately, we donate clean furniture and essentials directly to <strong>local shelters and charities</strong> across the Lower Mainland. <button type="button" class="dad-faq-link" onclick="dadContact('Local Shelter / Charity Donation')">Connect a shelter or charity here</button>.</p></details>
     </div>
   </section>
 
@@ -422,11 +422,11 @@
         <ul>
           <li><a href="#available-now" data-f="all">All Available Deals</a></li>
           <li><a href="#available-now" data-f="week">Deals of the Week</a></li>
-          <li><a href="#available-now" data-f="free">Weekly Free Giveaways</a></li>
+          <li><a href="#available-now" data-f="free">Free Giveaways</a></li>
           <li><a href="#about-us" data-scroll="about-us">About Us</a></li>
           <li><a href="#giving-back" data-scroll="giving-back">Giving Back &amp; Removals</a></li>
           <li><a href="#local-partners" data-scroll="local-partners">Local Partners</a></li>
-          <li><a href="#dad-deal-board" data-scroll="dad-deal-board">Deal Forum</a></li>
+          <li><a href="#dad-deal-board" data-scroll="dad-deal-board">Deals Forum</a></li>
           <li><a href="#dad-alerts" data-scroll="dad-alerts">Stock Alerts &amp; Insiders</a></li>
         </ul>
       </div>
@@ -434,8 +434,8 @@
         <h4>Pickup, Delivery &amp; Contact</h4>
         <ul>
           <li><strong>Delivery Across BC</strong> &mdash; Exclusive DealsAndDelivery.ca rate with <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="color:var(--d-gold);font-weight:700">Hercules Helpers</a></li>
-          <li><strong>Richmond Pickup</strong> &mdash; Two locations, by appointment <button type="button" class="dad-faq-link" style="color:var(--d-gold)" onclick="dadLocations()">See details &amp; maps</button></li>
-          <li><strong>Bridgeport Station</strong> &mdash; Free meetup for small items</li>
+          <li><strong>Richmond Pickup</strong> &mdash; by appointment <button type="button" class="dad-faq-link" style="color:var(--d-gold)" onclick="dadLocations()">Learn more</button></li>
+          <li><strong>Transit users</strong> &mdash; Bridgeport Station meet-ups available</li>
           <li><strong>Shipping</strong> &mdash; Available for small items</li>
         </ul>
         <button type="button" class="dad-foot-cta" onclick="dadContact('General Inquiry')">
@@ -481,7 +481,7 @@
               <option>Shipping Question</option>
               <option>Donations &amp; Removals</option>
               <option>Local Shelter / Charity Donation</option>
-              <option>Deal Forum - Submit a Deal</option>
+              <option>Deals Forum - Submit a Deal</option>
             </select>
           </div>
           <div class="dad-row2">
@@ -510,12 +510,14 @@
           <ul>
             <li>Most deliveries are done in partnership with <a href="https://herculeshelpers.ca" target="_blank" rel="noopener" style="margin:0;display:inline">HerculesHelpers.ca</a> at a <strong>special discounted rate exclusive to DealsAndDelivery.ca shoppers</strong>.</li>
             <li>Delivery is extra and quoted by the item &mdash; message us right from any item page for a fast quote.</li>
-            <li><strong>Lower Mainland fee waivers (Langley to the North Shore):</strong> the delivery fee is waived on <strong>small items over $200</strong> (car or bike delivery) and on <strong>large item loads over $500</strong> (cube truck delivery).</li>
-            <li>Eligible household items only. Oversized, overweight or complex items &mdash; or deliveries that require stairs, elevators or disassembly &mdash; do not qualify. We reserve the right to decline the waiver on any item, and exceptions may apply at our discretion.</li>
+            <li><strong>Lower Mainland fee waivers (Langley to the North Shore):</strong> the delivery fee is waived on <strong>small items over $200</strong> (by car) and on <strong>large item loads over $500</strong> (by cube truck).</li>
+            <li>Eligible household items only. Oversized, overweight or fragile items may not apply. Curbside delivery only.</li>
           </ul>
         </div>
+        <div class="dad-pk-group">
+        <div class="dad-pk-h"><b>2. North East Richmond Pickup</b><span>See your item for exact location</span></div>
         <div class="dad-loc">
-          <b>2. Pickup &middot; 16020 River Road, Richmond (North Fraser Storage Yard)</b>
+          <b>16020 River Road, Richmond (North Fraser Storage Yard)</b>
           <span class="addr">16020 River Road, Richmond, BC V6V 1L6 &bull; Private Yard &bull; By Appointment Only</span>
           <ul>
             <li>Park on the <strong>left side of the entrance</strong> &mdash; please do not park in front of or block the gate.</li>
@@ -526,25 +528,27 @@
           <a href="https://www.google.com/maps/search/?api=1&amp;query=16020+River+Road+Richmond+BC+V6V+1L6" target="_blank" rel="noopener">Open 16020 River Road in Google Maps &rarr;</a>
         </div>
         <div class="dad-loc">
-          <b>3. Pickup &middot; 1231 Burdette St, Richmond (Private Processing Office)</b>
+          <b>1231 Burdette St, Richmond (Private Processing Office)</b>
           <span class="addr">1231 Burdette St, Richmond, BC &bull; By Appointment Only</span>
           <ul>
-            <li>Private processing office &mdash; please book your appointment before heading over.</li>
-            <li>Park at the <strong>Riverside Grand Ballroom drive, under the balcony</strong>, let us know your vehicle, and we'll come right out to you.</li>
+            <li>Bring a vehicle that fits your item plus protection (blankets, tie-downs, or cardboard).</li>
+            <li>Depending on who meets you, we'll be glad to help you load.</li>
+            <li>Park at the drive under the balcony at the event hall or close by, let us know which vehicle you're in, and we'll come right out to you.</li>
           </ul>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=1231+Burdette+St+Richmond+BC" target="_blank" rel="noopener">Open 1231 Burdette St in Google Maps &rarr;</a>
         </div>
+        </div>
         <div class="dad-loc">
-          <b>4. Bridgeport SkyTrain Station (Small Items)</b>
+          <b>3. Bridgeport SkyTrain Station (Small Items)</b>
           <span class="addr">Bridgeport Station, Richmond, BC</span>
           <ul>
-            <li>Free transit-friendly meetup for small, easy-to-carry items at no extra charge.</li>
+            <li>Transit users: Bridgeport Station meet-ups available for small, easy-to-carry items at no extra charge.</li>
             <li>Book a time with us in advance right from your item page.</li>
           </ul>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Bridgeport+Station+Richmond+BC" target="_blank" rel="noopener">Open Bridgeport Station in Google Maps &rarr;</a>
         </div>
         <div class="dad-loc">
-          <b>5. Shipping (Long-Distance Buyers)</b>
+          <b>4. Shipping (Long-Distance Buyers)</b>
           <span class="addr">Available for smaller items</span>
           <ul>
             <li>Yes! We ship small items and do everything we can to help long-distance buyers grab our deals. Just ask on the item page with your postal code.</li>
@@ -552,11 +556,6 @@
         </div>
       </div>
       <p style="font-size:13.5px;margin-top:12px;margin-bottom:0"><strong>Tip:</strong> Tap any item to see its exact pickup spot and book pickup, a delivery quote, or shipping right from that item's page.</p>
-      <div class="dad-mod-acts">
-        <button type="button" class="dad-ibtn gold" onclick="dadCloseLocations();dadContact('Delivery Quote')">Get a Delivery Quote</button>
-        <button type="button" class="dad-ibtn" onclick="dadCloseLocations();dadContact('Book Pickup')">Book Pickup</button>
-        <button type="button" class="dad-ibtn sec" onclick="dadCloseLocations();dadContact('Shipping Question')">Ask About Shipping</button>
-      </div>
     </div>
   </div>
 
@@ -581,7 +580,7 @@
         </div>
         <button type="submit" class="dad-ibtn gold" style="width:100%;justify-content:center;padding:12px;font-size:15px">Post for Review</button>
         <p class="dad-c-note">Posting is always free. Listings are checked for accuracy before they go live.</p>
-        <div class="dad-c-ok" id="dadDealOk" style="margin-top:12px"><strong>Thanks for sharing!</strong> Your listing was sent for review and will appear on the Deal Forum once approved.</div>
+        <div class="dad-c-ok" id="dadDealOk" style="margin-top:12px"><strong>Thanks for sharing!</strong> Your listing was sent for review and will appear on the Deals Forum once approved.</div>
       </form>
     </div>
   </div>
@@ -1032,7 +1031,7 @@
     document.getElementById('dadModQR').src='https://quickchart.io/qr?size=180&margin=1&dark=09153E&text='+encodeURIComponent(qrTarget);
     document.getElementById('dadModD').textContent=desc;
     var acts=document.getElementById('dadModA');
-    acts.innerHTML=(url?'<a class="dad-ibtn" href="'+url+'" target="_blank" rel="noopener">'+label+' &rarr;</a>':'')+'<button type="button" class="dad-ibtn'+(url?' sec':'')+'" onclick="dadCloseMod();dadContact(\'Deal Forum - Submit a Deal\')">Ask About This Deal</button>';
+    acts.innerHTML=(url?'<a class="dad-ibtn" href="'+url+'" target="_blank" rel="noopener">'+label+' &rarr;</a>':'')+'<button type="button" class="dad-ibtn'+(url?' sec':'')+'" onclick="dadCloseMod();dadContact(\'Deals Forum - Submit a Deal\')">Ask About This Deal</button>';
     document.getElementById('dadMod').classList.add('open');
   };
   window.dadCopyCode=function(){
@@ -1091,7 +1090,19 @@
   window.dadLocations=function(){var m=document.getElementById('dadLocMod'); if(m) m.classList.add('open');};
   window.dadCloseLocations=function(){var m=document.getElementById('dadLocMod'); if(m) m.classList.remove('open');};
 
-  /* ---------- Deal Forum (loaded from raw.githubusercontent.com) ---------- */
+  /* ---------- Store list: 12 items on desktop (8 on smaller screens) ---------- */
+  (function(){
+    function listBox(){return document.querySelector('#store-product-list-ZGEkzefx6u .product-list-container:not(#dadResults)');}
+    function hideExtra(){var c=listBox();if(!c||window.innerWidth<1100)return;[].forEach.call(c.children,function(k,i){if(i>=12)k.style.setProperty('display','none','important');});}
+    function adv(){var c=listBox();if(!c||window.innerWidth<1100||c.getAttribute('data-dad12'))return;
+      if(window.CUR_FILTERED)return;
+      var btns=[].slice.call(document.querySelectorAll('#store-product-list-ZGEkzefx6u .ec-pagination-btn'));
+      var nx=null;for(var i=0;i<btns.length;i++){if(/next/i.test(btns[i].textContent)&&!btns[i].disabled)nx=btns[i];}
+      if(!nx)return;c.setAttribute('data-dad12','1');nx.click();setTimeout(hideExtra,1800);setTimeout(hideExtra,3500);}
+    setTimeout(adv,3500);
+    var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(hideExtra,300);});
+  })();
+  /* ---------- Deals Forum (loaded from raw.githubusercontent.com) ---------- */
   var DEALS=null;
   window.dadRenderDeals=function(){
     var box=document.getElementById('dadDeals'); if(!box) return;
@@ -1104,7 +1115,7 @@
       box.innerHTML=list.map(function(d){
         return '<article class="dad-deal"><div class="dad-deal-top"><span class="dad-deal-type">'+esc(dealType(d.type))+'</span><span class="dad-deal-city"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+esc(d.city||'')+'</span></div>'+
           '<h3>'+esc(d.title||'')+'</h3><p>'+esc(d.summary||'')+'</p>'+
-          (d.url?'<a class="dad-deal-a" href="'+esc(d.url)+'" target="_blank" rel="noopener nofollow">View full details &rarr;</a>':'')+
+          (d.url?'<a class="dad-deal-a" href="'+esc(d.url)+'" target="_blank" rel="noopener nofollow">'+(/herculeshelpers\.ca/i.test(d.url)?'Check out HerculesHelpers.ca &rarr;':'View full details &rarr;')+'</a>':'')+
           '</article>';
       }).join('');
       dadUpdFnav();

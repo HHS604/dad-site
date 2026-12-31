@@ -73,13 +73,23 @@
   '.dad-chat-item b{display:block;font-family:var(--d-fh);font-size:14.5px;color:var(--d-navy);line-height:1.25}'+
   '.dad-chat-item span{display:block;font-size:13px;color:var(--d-blue);font-weight:700;margin-top:2px}'+
   '.dad-qchips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}'+
+  '.dad-pk-here{background:#EFF6FF;border:2px solid var(--d-blue);border-radius:14px;padding:12px 14px;margin:0 0 10px}'+
+  '.dad-pk-here .tag{display:inline-block;background:var(--d-blue);color:#fff;font:800 11px/1 var(--d-fh);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 9px;margin-bottom:6px}'+
+  '.dad-pk-here b{display:block;font-family:var(--d-fh);font-size:16px;color:var(--d-navy)}'+
+  '.dad-pk-here span:not(.tag){display:block;font-size:13px;color:var(--d-mut);margin-top:2px}'+
+  '.dad-pk-other{background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:10px 12px;margin:0 0 8px;color:#64748B}'+
+  '.dad-pk-other summary{cursor:pointer;font:700 13.5px var(--d-fh);color:#64748B;list-style:none}'+
+  '.dad-pk-other summary::-webkit-details-marker{display:none}.dad-pk-other summary:before{content:"+ ";font-weight:800}'+
+  '.dad-pk-other[open] summary:before{content:"\2212  "}'+
+  '.dad-pk-other p{margin:8px 0 0;font-size:13px;line-height:1.55;color:#64748B}'+
+  '.dad-pk-note{margin:0 0 14px!important;font-size:12.5px;color:var(--d-mut)}'+
   '.dad-qchip{background:#EFF6FF;border:1px solid #BFDBFE;color:var(--d-blue);border-radius:999px;padding:6px 11px;font-family:var(--d-fb);font-size:12.5px;font-weight:600;cursor:pointer}'+
   '.dad-qchip:hover{background:var(--d-gold);border-color:var(--d-gold);color:var(--d-navy)}'+
   '.dad-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
   '@media(max-width:640px){.dad-card{margin:16px 12px;padding:18px}.dad-ban{padding:24px 16px}.dad-row2{grid-template-columns:1fr}.dad-chat-fab{right:12px;bottom:14px;padding:10px 15px;font-size:13px}.dad-mod2-box{padding:0 16px 18px}}';
   CSS+='body.dad-sub #col-2n6aAHbWPT{display:none!important}';
 
-  var T=isCart?['Your Cart','Review your items, then continue to checkout. Pickup is free by appointment; delivery is extra (fee waived on qualifying Lower Mainland orders: small items over $200, or large item loads over $500).']
+  var T=isCart?['Your Cart','Review your items, then continue to checkout. Pickup is free by appointment. Delivery is extra, with Lower Mainland fee waivers (Langley to the North Shore): free delivery for small items over $200 by car, and free delivery for large item loads over $500 by cube truck.']
     :isCheckout?['Secure Checkout','Online payment or Interac e-Transfer. We confirm pickup or delivery by email after your order.']
     :isThanks?['Order Received','Thank you for shopping with Deals and Delivery!']
     :isContact?['Contact Us','Questions about an item, pickup, delivery, shipping, or removals? Send us a message and we will get right back to you.']
@@ -179,6 +189,18 @@
   function revBanner(){loadRevJs();if(/reviews/.test(location.hash)&&window.dadRevsAllOpen)setTimeout(function(){window.dadRevsAllOpen();},900);}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.dadCloseLocations&&window.dadCloseLocations();window.dadCloseItemChat&&window.dadCloseItemChat();}});
 
+  function fixRelated(){
+    if(!isProduct)return;
+    if(!document.getElementById('dadRelCss')){var st=document.createElement('style');st.id='dadRelCss';
+      st.textContent='[id^="store-pdp-v2-related-products"] .pdp-v2-related-products__heading{font-size:18px!important;margin:0 0 10px!important}'+
+      '[id^="store-pdp-v2-related-products"] img{height:140px!important;max-height:140px!important;width:100%!important;object-fit:cover!important}'+
+      '[id^="store-pdp-v2-related-products"] a,[id^="store-pdp-v2-related-products"] p,[id^="store-pdp-v2-related-products"] span{font-size:13px!important;line-height:1.35!important}';
+      (document.head||document.documentElement).appendChild(st);}
+    var rp=document.querySelector('[id^="store-pdp-v2-related-products"]');if(!rp)return;
+    var row=rp.closest('div[id^="row-"]')||rp;
+    var rev=document.getElementById('dadRevs');
+    if(rev&&rev.parentNode&&rev.nextSibling!==row){rev.parentNode.insertBefore(row,rev.nextSibling);}
+  }
   function hideProdRevs(){
     if(!isProduct)return;
     [].forEach.call(document.querySelectorAll('div[id^="row-"]'),function(r){
@@ -198,10 +220,11 @@
   }
 
   var locCardsHtml='<div class="dad-locs">'+
-    '<div class="dad-loc feat"><h3>1. Delivery (Priced by Item)</h3><p>Most deliveries are handled by <a href="https://herculeshelpers.ca" target="_blank" rel="noopener">HerculesHelpers.ca</a> at a <strong>special discounted rate exclusive to DealsAndDelivery.ca shoppers</strong>. Anywhere across the Lower Mainland, Vancouver Island, the BC Interior, Sunshine Coast &amp; more.</p></div>'+
-    '<div class="dad-loc"><h3>2. 16020 River Road, Richmond</h3><p><strong>North Fraser Storage</strong> &mdash; private yard, by appointment only. Park on the left side of the entrance (do not block the gate). 10 km/h speed limit inside. Bring a suitable vehicle plus blankets, tie-downs or cardboard &mdash; we\'ll help load when available.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=16020+River+Road+Richmond+BC+V6V+1L6">Open in Google Maps &rarr;</a></div>'+
-    '<div class="dad-loc"><h3>3. 1231 Burdette St, Richmond</h3><p>Private processing office &mdash; by appointment only. Park at the <strong>Riverside Grand Ballroom drive, under the balcony</strong>, tell us your vehicle, and we\'ll come right out to you.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1231+Burdette+St+Richmond+BC">Open in Google Maps &rarr;</a></div>'+
-    '<div class="dad-loc"><h3>4. Bridgeport Station &amp; Shipping</h3><p><strong>Transit riders:</strong> Free meetup at Bridgeport SkyTrain Station for small, easy-to-carry items.<br><strong>Shipping:</strong> Yes! We ship smaller items and help long-distance buyers grab our deals.</p></div>'+
+    '<div class="dad-loc feat"><h3>1. Delivery (Priced by Item)</h3><p>Most deliveries are handled by <a href="https://herculeshelpers.ca" target="_blank" rel="noopener">HerculesHelpers.ca</a> at a <strong>special discounted rate exclusive to DealsAndDelivery.ca shoppers</strong>. Anywhere across the Lower Mainland, Vancouver Island, the BC Interior, Sunshine Coast &amp; more.</p><p><strong>Lower Mainland fee waivers (Langley to the North Shore):</strong> the delivery fee is waived on <strong>small items over $200</strong> (by car) and on <strong>large item loads over $500</strong> (by cube truck).<br>Eligible household items only. Oversized, overweight or fragile items may not apply. Curbside delivery only.</p></div>'+
+    '<div class="dad-loc"><h3>2. North East Richmond Pickup</h3><p><strong>See your item for exact location.</strong></p>'+
+      '<p><b>16020 River Road, Richmond</b> (North Fraser Storage) &mdash; private yard, by appointment only. Park on the left side of the entrance (do not block the gate). 10 km/h speed limit inside. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=16020+River+Road+Richmond+BC+V6V+1L6">Open in Google Maps &rarr;</a></p>'+
+      '<p><b>1231 Burdette St, Richmond</b> (private processing office) &mdash; by appointment only. Bring a vehicle that fits your item plus protection (blankets, tie-downs, or cardboard). Depending on who meets you, we\'ll be glad to help you load. Park at the drive under the balcony at the event hall or close by, let us know which vehicle you\'re in, and we\'ll come right out to you. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1231+Burdette+St+Richmond+BC">Open in Google Maps &rarr;</a></p></div>'+
+    '<div class="dad-loc"><h3>3. Transit Users &amp; Shipping</h3><p><strong>Transit users:</strong> Bridgeport Station meet-ups available for small, easy-to-carry items.<br><strong>Shipping:</strong> Yes! We ship smaller items and help long-distance buyers grab our deals.</p></div>'+
     '</div>';
 
   function modals(){
@@ -393,7 +416,7 @@
       card('<h2>How pickup, delivery &amp; payment work</h2><p>Pickup is free by appointment at either Richmond location (each item lists its spot). Delivery is available across the Lower Mainland, Vancouver Island, Interior and Sunshine Coast with our partner <strong>Hercules Helpers</strong> at an exclusive DealsAndDelivery.ca customer rate. Prefer Interac e-Transfer? Complete checkout and we\'ll confirm everything by email.</p><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>');
     }
     if(isCheckout){
-      var html='<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay by card</b> in the secure form below, or by <b>Interac e-Transfer</b> to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li><b>We message you within 24 hours</b> to confirm your pickup appointment, delivery quote &amp; time, or shipping.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on your listing. In the Lower Mainland (Langley to the North Shore), the delivery fee is waived on small items over $200 or large item loads over $500.</li></ol><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>';
+      var html='<h2>Payment, pickup &amp; delivery</h2><ol><li><b>Pay by card</b> in the secure form below, or by <b>Interac e-Transfer</b> to <span class="et">info@dealsanddelivery.ca</span> with your order number in the message.</li><li><b>We message you within 24 hours</b> to confirm your pickup appointment, delivery quote &amp; time, or shipping.</li><li><b>Delivery is extra.</b> Pickup is free by appointment at the location shown on your listing. Lower Mainland fee waivers (Langley to the North Shore): free delivery for small items over $200 by car, and free delivery for large item loads over $500 by cube truck. Eligible household items only.</li></ol><button class="cta" type="button" onclick="dadLocations()">Delivery, pickup &amp; shipping details</button>';
       var tries=0;(function place(){
         if(document.getElementById('dadCoCard')) return;
         var t=document.getElementById('section-pRuAypC9AkN')||document.querySelector('section[id^="section-"]:not(#section-XaYU6EW7oT):not(#section-rXHjMJysW)');
@@ -422,7 +445,11 @@
       setTimeout(function(){
         if(document.querySelector('.dad-prodnote')) return;
         var info=readItemInfo();
-        var actHtml='<div class="dad-item-loc">&#128205; Pickup location: '+esc(info.loc)+'</div>'+
+        var isB=/1231\s+Burdette/i.test(info.loc);
+        var locPanel='<div class="dad-pk-here"><span class="tag">&#128205; Your item is here</span><b>'+(isB?'1231 Burdette St, Richmond':'16020 River Road, Richmond')+'</b><span>By appointment only. Book a time with us before you come.</span></div>'+
+          '<details class="dad-pk-other"><summary>'+(isB?'Also our North Fraser Storage yard: 16020 River Road':'Also our processing office: 1231 Burdette St')+'</summary><p>'+(isB?'Private yard, by appointment only. Park on the left side of the entrance (do not block the gate).':'Private processing office, by appointment only. Park at the drive under the balcony at the event hall or close by, and let us know which vehicle you\'re in.')+' Bring a vehicle that fits your item plus protection (blankets, tie-downs, or cardboard). Depending on who meets you, we\'ll be glad to help you load.</p></details>'+
+          '<p class="dad-pk-note">Items sometimes move between our spots, so if you see two addresses, check this line: your item is at the highlighted one.</p>';
+        var actHtml=locPanel+
           '<h2>Interested in this item?</h2>'+
           '<p>Ready to grab it or have a quick question? Tap below &mdash; we\'ll automatically see which item you\'re asking about and reply right to your email or phone.</p>'+
           '<div class="dad-item-acts">'+
@@ -447,12 +474,12 @@
         }
         revBanner();
       },1000);
-      var hk=0; var hki=setInterval(function(){hideProdRevs();revBanner();if(++hk>20)clearInterval(hki);},600);
+      var hk=0; var hki=setInterval(function(){hideProdRevs();fixRelated();revBanner();if(++hk>20)clearInterval(hki);},600);
     }
     if(isContact){
       card('<h2>Send us a message</h2><p>We usually reply within one business day &mdash; leave your email and optionally your phone number for a faster text reply.</p>'+
         '<form class="dad-form" id="dadCForm2" onsubmit="return dadSendPageContact(event)">'+
-        '<label>Topic<select id="dadPC2Topic"><option>General Inquiry</option><option>Book Pickup</option><option>Delivery Quote</option><option>Shipping Question</option><option>Donations &amp; Removals</option><option>Local Shelter / Charity Donation</option><option>Deal Forum - Submit a Deal</option><option>Report a Problem</option></select></label>'+
+        '<label>Topic<select id="dadPC2Topic"><option>General Inquiry</option><option>Book Pickup</option><option>Delivery Quote</option><option>Shipping Question</option><option>Donations &amp; Removals</option><option>Local Shelter / Charity Donation</option><option>Deals Forum - Submit a Deal</option><option>Report a Problem</option></select></label>'+
         '<label>Your Name *<input id="dadPC2Name" required autocomplete="name"></label>'+
         '<div class="dad-row2"><label>Email *<input id="dadPC2Email" type="email" required autocomplete="email"></label><label>Phone (optional)<input id="dadPC2Phone" type="tel" autocomplete="tel" placeholder="(604) 555-0123"></label></div>'+
         '<label>Message *<textarea id="dadPC2Msg" rows="5" required></textarea></label>'+

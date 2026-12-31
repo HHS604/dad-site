@@ -81,6 +81,19 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
 .dad-empty h3{font-family:var(--d-fh);font-size:20px;font-weight:800;color:var(--d-ink);margin:0 0 6px}
 .dad-empty p{color:var(--d-mut);font-size:15px;margin:0 0 18px}
 .dad-empty button{background:var(--d-gold);color:var(--d-navy);border:0;border-radius:10px;padding:11px 22px;font-family:var(--d-fh);font-weight:800;font-size:14.5px;cursor:pointer}
+/* Mobile-only news-style ticker for the top announcement bar */
+@media(max-width:640px){
+  .dad-act .dad-act-a{display:none!important}
+  .dad-act .dad-act-s{display:none!important}
+  .dad-act .dad-act-btn{display:none!important}
+  .dad-act-in{justify-content:flex-start!important;overflow:hidden!important;padding:0!important}
+  .dad-act-tk{display:flex;width:max-content;animation:dadTk 28s linear infinite;padding:2px 0}
+  .dad-act-tk:hover{animation-play-state:paused}
+  .dad-act-tk span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:800 12.5px/1.2 var(--d-fh);color:var(--d-navy);padding-right:34px}
+  .dad-act-tk span i{font-style:normal;color:#B45309}
+}
+@keyframes dadTk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.dad-act-tk{animation:none}}
 /* FCFS pill at END of hero */
 .dad-hero .dad-eyebrow{margin:18px auto 0}
 /* Light search bar (with listings) */
@@ -274,8 +287,8 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
     <div class="dad-act-in">
       <button type="button" class="dad-act-a p" onclick="dadActGo(-1)" aria-label="Previous">&#8249;</button>
       <div class="dad-act-s on"><div class="dad-act-t"><b>Delivery across the Lower Mainland</b><span>Hercules Helpers delivers for us at a special rate</span></div><button type="button" class="dad-act-btn" onclick="dadContact('Delivery Quote')">Get a quote</button></div>
-      <div class="dad-act-s"><div class="dad-act-t"><b>Free giveaways drop every week</b><span>First come, first served</span></div><button type="button" class="dad-act-btn" onclick="dadBurgerClose();dadQuick('free')">See giveaways</button></div>
-      <div class="dad-act-s"><div class="dad-act-t"><b>Pickup by appointment in Richmond</b><span>Or meet us at Bridgeport Station at no extra charge</span></div><button type="button" class="dad-act-btn" onclick="dadLocations()">Pickup info</button></div>
+      <div class="dad-act-s"><div class="dad-act-t"><b>Free giveaways drop often</b><span>First come, first served</span></div><button type="button" class="dad-act-btn" onclick="dadBurgerClose();dadQuick('free')">See giveaways</button></div>
+      <div class="dad-act-s"><div class="dad-act-t"><b>Pickup by appointment in North East Richmond</b><span>Or transit users: Bridgeport Station meet-ups available</span></div><button type="button" class="dad-act-btn" onclick="dadLocations()">Pickup info</button></div>
       <div class="dad-act-s"><div class="dad-act-t"><b>Once-in-a-lifetime deals</b><span>When they're gone, they're gone</span></div><button type="button" class="dad-act-btn" onclick="var s=document.getElementById('available-now');if(s){s.scrollIntoView({behavior:'smooth'});}else{location.href='/products-list';}">Shop deals</button></div>
       <button type="button" class="dad-act-a n" onclick="dadActGo(1)" aria-label="Next">&#8250;</button>
     </div>
@@ -474,4 +487,10 @@ body.dad-hero-lifted #section-230yKN4SEl,body.dad-hero-lifted .c-custom-code .da
     }
   },1500);
 })();
+</script>
+<script id="dadTkJS">
+(function(){function build(){var a=document.getElementById('dadAct');if(!a||a.querySelector('.dad-act-tk'))return;var inl=a.querySelector('.dad-act-in');if(!inl)return;
+var t=[];[].forEach.call(a.querySelectorAll('.dad-act-s'),function(sl){var b=sl.querySelector('b'),sp=sl.querySelector('span');if(b)t.push('<span><i>&#9670;</i>'+b.textContent+(sp?' &middot; '+sp.textContent:'')+'</span>');});
+var tk=document.createElement('div');tk.className='dad-act-tk';tk.setAttribute('aria-hidden','true');tk.innerHTML=t.join('')+t.join('');inl.appendChild(tk);}
+if(document.readyState!=='loading')build();else document.addEventListener('DOMContentLoaded',build);setTimeout(build,1500);})();
 </script>
