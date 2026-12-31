@@ -1048,15 +1048,21 @@
   };
   window.dadCloseMod=function(){document.getElementById('dadMod').classList.remove('open');};
   window.dadContact=function(topic){
-    var sel=document.getElementById('dadCTopic');
-    if(sel && topic){
-      for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===topic || sel.options[i].value===topic){sel.selectedIndex=i;break;}}
-    }
-    var f=document.getElementById('dadCForm');
-    var ok=document.getElementById('dadCOk');
-    if(f) f.style.display='block';
-    if(ok) ok.style.display='none';
-    document.getElementById('dadCMod').classList.add('open');
+    var openForm=function(){
+      var sel=document.getElementById('dadCTopic');
+      if(sel && topic){
+        for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===topic || sel.options[i].value===topic){sel.selectedIndex=i;break;}}
+      }
+      var f=document.getElementById('dadCForm');
+      var ok=document.getElementById('dadCOk');
+      if(f) f.style.display='block';
+      if(ok) ok.style.display='none';
+      document.getElementById('dadCMod').classList.add('open');
+    };
+    if(typeof window.dadChatOpen==='function'){
+      var msg=(typeof window.dadChatMsg==='function')?window.dadChatMsg(topic):topic;
+      window.dadChatOpen(msg,openForm);
+    } else { openForm(); }
   };
   window.dadCloseContact=function(){document.getElementById('dadCMod').classList.remove('open');};
   window.dadSendContact=function(ev){

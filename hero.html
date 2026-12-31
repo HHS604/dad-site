@@ -505,3 +505,69 @@ var tk=document.createElement('div');tk.className='dad-act-tk';tk.setAttribute('
 function fit(){build();var a=document.getElementById('dadAct');if(a)a.classList.add('dad-tkm');}
 if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);setTimeout(fit,1500);setTimeout(fit,4000);var fr;window.addEventListener('resize',function(){clearTimeout(fr);fr=setTimeout(fit,200);});})();
 </script>
+<script id="dadChatJS">
+(function(){
+  if(window.__dadChatInit) return; window.__dadChatInit=1;
+  var WID='6b3630c028a4f33f23b6a51e';
+  window.dadChatLoad=function(){
+    if(window.__dadChatScript) return; window.__dadChatScript=1;
+    var s=document.createElement('script'); s.id='dadLcWidget';
+    s.src='https://widgets.leadconnectorhq.com/loader.js';
+    s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');
+    s.setAttribute('data-widget-id',WID);
+    s.setAttribute('source','custom-code');
+    (document.body||document.documentElement).appendChild(s);
+  };
+  var typed=false;
+  function setVal(ta,v){
+    var d=Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value');
+    if(d&&d.set){d.set.call(ta,v);}else{ta.value=v;}
+    ta.dispatchEvent(new Event('input',{bubbles:true}));
+    ta.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function prefill(msg){
+    var n=0;
+    (function tick(){
+      var ta=document.getElementById('msgsndr_4');
+      if(ta){
+        if(!typed && !ta.value){setVal(ta,msg);ta.setAttribute('data-dad-prefilled','1');}
+        if(!ta.__dadListen){ta.__dadListen=1;ta.addEventListener('input',function(){typed=true;});}
+        if(!typed && ta.value===''){ if(n++<8) setTimeout(tick,500); } else if(!typed){setVal(ta,msg);}
+        return;
+      }
+      if(n++<30) setTimeout(tick,300);
+    })();
+  }
+  window.dadChatOpen=function(msg,fallback){
+    if(!window.__dadChatScript) window.dadChatLoad();
+    var tries=0;
+    (function open(){
+      var lc=window.leadConnector&&window.leadConnector.chatWidget;
+      if(lc&&typeof lc.openWidget==='function'){
+        try{ lc.openWidget(); }catch(e){ if(fallback) fallback(); return; }
+        if(msg) setTimeout(function(){prefill(msg);},700);
+        return;
+      }
+      if(++tries>24){ if(fallback) fallback(); return; }
+      setTimeout(open,250);
+    })();
+  };
+  var MSG={
+    'Delivery Quote':'Hi! I\u2019d like a delivery quote please. Item(s): \u2022 My city / postal code: ',
+    'Shipping Question':'Hi! Can you ship this item to me? My postal code is: ',
+    'Book Pickup':'Hi! I\u2019d like to book a pickup appointment. Item: \u2022 Preferred day/time: ',
+    'General Inquiry':'Hi! I have a question about Deals and Delivery.',
+    'Donations & Removals':'Hi! I\u2019d like a quote for donation pickup / removal. Items: \u2022 My city: ',
+    'Local Shelter / Charity Donation':'Hi! I\u2019m with a local shelter or charity and would like to connect about donations.',
+    'Deals Forum - Submit a Deal':'Hi! I\u2019d like to submit a local deal for the Deal Forum. Business: \u2022 Deal: \u2022 City: ',
+    'Lawn Aeration Quote':'Hi! I\u2019d like a quote for the 25% off lawn aeration service. My city / neighbourhood: '
+  };
+  window.dadChatMsg=function(topic){
+    if(!topic) return MSG['General Inquiry'];
+    if(MSG[topic]) return MSG[topic];
+    return 'Hi! I\u2019m interested in: '+String(topic).replace(/[\u2018\u2019]/g,"'")+'.';
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){window.dadChatLoad();});
+  else window.dadChatLoad();
+})();
+</script>

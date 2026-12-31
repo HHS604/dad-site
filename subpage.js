@@ -286,6 +286,17 @@
     if(ta){ta.value=txt;ta.focus();}
   };
   window.dadOpenItemChat=function(topic, presetMsg){
+    if(typeof window.dadChatOpen==='function'){
+      var inf=readItemInfo();
+      var m='Hi! About this item: '+inf.title+(inf.price?' ('+inf.price+')':'')+' \u2014 '+inf.url+'\n';
+      if(presetMsg){m+=(topic?topic+': ':'')+presetMsg;}
+      else{m+='I have a question: ';}
+      window.dadChatOpen(m,function(){openItemChatModal(topic,presetMsg);});
+      return;
+    }
+    openItemChatModal(topic,presetMsg);
+  };
+  function openItemChatModal(topic, presetMsg){
     ensureItemChatModal();
     var info=readItemInfo();
     var prev=document.getElementById('dadICPreview');
@@ -335,7 +346,9 @@
     if(!window.dadCloseLocations) window.dadCloseLocations=function(){var m=document.getElementById('dadLocMod2');if(m)m.classList.remove('open');};
     if(!window.dadContact) window.dadContact=function(topic){
       if(isProduct){window.dadOpenItemChat(topic||'Quick Question');return;}
-      location.href='/contact-us'+(topic?('#topic='+encodeURIComponent(topic)):'');
+      var goForm=function(){location.href='/contact-us'+(topic?('#topic='+encodeURIComponent(topic)):'');};
+      if(typeof window.dadChatOpen==='function'){window.dadChatOpen((typeof window.dadChatMsg==='function')?window.dadChatMsg(topic):topic,goForm);}
+      else goForm();
     };
   }
   function fixNav(){
