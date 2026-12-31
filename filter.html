@@ -1095,7 +1095,7 @@
     var st=0, tries=0, lastClick=0, keep=null, busy=false;
     function listBox(){return document.querySelector('#store-product-list-ZGEkzefx6u .product-list-container:not(#dadResults)');}
     function pageNum(){var p=document.querySelector('#store-product-list-ZGEkzefx6u .ec-pagination-container');if(!p)return 0;var m=/(\d+)\s*\/\s*\d+/.exec(p.innerText||p.textContent||'');return m?+m[1]:0;}
-    function hideExtra(){var c=listBox();if(!c||window.innerWidth<1100)return;[].forEach.call(c.children,function(k,i){if(i>=12)k.style.setProperty('display','none','important');else if(k.__d12h){k.style.removeProperty('display');}});}
+    function hideExtra(){var c=listBox();if(!c||window.innerWidth<1100)return;var ks=[].slice.call(c.children);ks.forEach(function(k){if(k.__d12h){k.style.removeProperty('display');k.__d12h=0;}});var n=0;ks.forEach(function(k){if(getComputedStyle(k).display==='none')return;if(n>=12){k.style.setProperty('display','none','important');k.__d12h=1;}n++;});}
     function nextBtn(){var btns=[].slice.call(document.querySelectorAll('#store-product-list-ZGEkzefx6u .ec-pagination-btn'));for(var i=0;i<btns.length;i++){if(/next/i.test(btns[i].textContent)&&!btns[i].disabled)return btns[i];}return null;}
     function finish(c){if(keep&&keep.length){for(var i=keep.length-1;i>=0;i--){var n=keep[i].cloneNode(true);c.insertBefore(n,c.firstChild);}}hideExtra();setTimeout(hideExtra,1200);setTimeout(hideExtra,3000);}
     function tick(){
