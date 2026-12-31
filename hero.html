@@ -530,9 +530,13 @@ if(document.readyState!=='loading')fit();else document.addEventListener('DOMCont
     (function tick(){
       var ta=document.getElementById('msgsndr_4');
       if(ta){
-        if(!typed && !ta.value){setVal(ta,msg);ta.setAttribute('data-dad-prefilled','1');}
         if(!ta.__dadListen){ta.__dadListen=1;ta.addEventListener('input',function(){typed=true;});}
-        if(!typed && ta.value===''){ if(n++<8) setTimeout(tick,500); } else if(!typed){setVal(ta,msg);}
+        var v=(ta.value||'').trim();
+        if(!typed && (v==='' || v==='I want to know more') && ta.value!==msg){
+          setVal(ta,msg);
+          if(n++<6) setTimeout(tick,400);
+          return;
+        }
         return;
       }
       if(n++<30) setTimeout(tick,300);
