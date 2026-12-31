@@ -310,8 +310,8 @@
   var SKU_MAP=null, SKU_REQ=null, ID_SKU={};
   function loadSkuMap(){
     if(SKU_REQ) return SKU_REQ;
-    var url1='https://raw.githubusercontent.com/HHS604/dad-site/main/sku_map.json';
-    var url2='https://raw.githubusercontent.com/HHS604/dad-site/main/age.json';
+    var BUST='?b='+Math.floor(Date.now()/300000); var url1='https://raw.githubusercontent.com/HHS604/dad-site/main/sku_map.json'+BUST;
+    var url2='https://raw.githubusercontent.com/HHS604/dad-site/main/age.json'+BUST;
     SKU_REQ=fetch(url1,{cache:'no-store'}).then(function(r){return r.json();})
       .then(function(d){ID_SKU=(d&&d.map)||{};return fetch(url2,{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {};});})
       .then(function(d){SKU_MAP=(d&&d.items)||{};return SKU_MAP;})
