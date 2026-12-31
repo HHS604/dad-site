@@ -1114,7 +1114,7 @@
     }
     setTimeout(tick,3000);
     var obs=new MutationObserver(function(){try{if(window.innerWidth<1100)return;var pg=pageNum();if(st===2){if(pg>0&&pg<3){st=0;keep=null;tries=0;setTimeout(tick,900);}else hideExtra();}else if(pg>=3&&st===1&&!busy){var c=listBox();if(c){busy=true;finish(c);st=2;busy=false;}}}catch(e){}});
-    var iv=setInterval(function(){var c=listBox();if(c){obs.observe(c.parentNode||c,{childList:true,subtree:true});clearInterval(iv);}},500);
+    var iv=setInterval(function(){var c=listBox();if(!c)return;if(st===2)hideExtra();var pn=c.parentNode||c;if(pn!==obs.__n){try{obs.disconnect();}catch(e){}obs.__n=pn;obs.observe(pn,{childList:true,subtree:true});}},1000);
     var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(hideExtra,300);});
   })();
   /* ---------- Deals Forum (loaded from raw.githubusercontent.com) ---------- */
