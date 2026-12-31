@@ -1,1 +1,1 @@
-(function(){if(window.__dadSubBoot3)return;window.__dadSubBoot3=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/HHS604/dad-site@367377b/subpage.js?v=18.5';s.async=true;document.head.appendChild(s);})();
+(function(){if(window.__dadSubBoot3)return;window.__dadSubBoot3=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/HHS604/dad-site@c45de63/subpage.js?v=18.6';s.async=true;document.head.appendChild(s);})();
